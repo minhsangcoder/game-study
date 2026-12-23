@@ -8,4 +8,5 @@ export const PATHWAY: { t: Text; keys: string[] }[] = [
   { t: ['Tuần 5 · Tự động hóa', 'Week 5 · Automation'], keys: ['ha-tang/docker', 'ha-tang/cicd', 'ha-tang/cloud', 'ha-tang/iac-k8s'] },
   { t: ['Tuần 6 · Giải thuật và xác suất', 'Week 6 · Algorithms and probability'], keys: ['nen-tang/giai-thuat', 'du-lieu-ai/thong-ke'] },
   { t: ['Tuần 7–8 · Dữ liệu và AI', 'Weeks 7–8 · Data and AI'], keys: ['du-lieu-ai/python-data', 'du-lieu-ai/etl', 'du-lieu-ai/truc-quan', 'du-lieu-ai/ml', 'du-lieu-ai/deep-learning', 'du-lieu-ai/llm'] },
+  { t: ['Khi sắp phỏng vấn · Thuật toán hay gặp', 'Before interviews · Common algorithms'], keys: ['tim-nhi-phan', 'bang-bam', 'hai-con-tro', 'cua-so-truot', 'kadane', 'noi-bot', 'sap-xep-tron', 'sap-xep-nhanh', 'ngan-xep', 'dao-danh-sach', 'duyet-cay', 'dfs', 'bfs', 'dijkstra', 'quay-lui', 'quy-hoach-dong'].map(id => `nen-tang/${id}`) },
 ];

@@ -6,6 +6,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - `src/content/`: **toàn bộ nội dung**. `types.ts` là kiểu dữ liệu (đọc file này trước khi viết bài), `index.ts` tự gom môn bằng `import.meta.glob`.
   - `<mon>/index.ts`: tên môn, chương, danh sách bài, nguồn. `<mon>/bai/<ma-bai>.ts`: nội dung một bài, chỉ tải khi mở.
   - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
+  - Bài thuật toán (`nen-tang/bai/tim-nhi-phan.ts`…) dựng bằng `nen-tang/thuat-toan.ts`: cuối dòng code ghi `@nhãn`, hàm `run` ghi từng bước theo nhãn đó để hình và dòng code sáng khớp nhau. `npm run check` chạy code thật rồi so kết quả với `run`. `features/bai-hoc/AlgoPlayer.tsx` là khung chạy.
   - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
 - `src/sections.tsx`: mục trên menu và đường dẫn. Điện thoại chỉ đủ 5 nút: mục có `more: true` nằm trong nút Thêm. `src/App.tsx`: khung web.
 - `src/features/`: `trang-chu` (`JourneyMap.tsx` là bản đồ bài học, tự chạy theo môn), `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan` (Hồ sơ, đường dẫn `/toi`), `xep-hang`, `cai-dat`.
@@ -19,6 +20,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 ## Viết bài
 - Mỗi bài giảng: mở bằng một vấn đề hoặc hình ảnh quen thuộc, có ví dụ cụ thể với con số, ít nhất một câu hỏi nhanh (`hoi`), kết bằng bài thực hành (`lam`). Khoảng 5 phút đọc.
 - Mỗi kiến thức phải có ví dụ. Bài về tài liệu thì có khối `mau` (tài liệu mẫu kèm công cụ) và cách tự định dạng bằng công cụ thật.
+- Hai mức học: phần chính của `lecture` là “Cần thiết”; phần đào sâu đặt trong khối `{ k: 'them', b: [...] }` chỉ hiện ở “Tất cả kiến thức”, và khi đó bài phải có `nho` (những điều cần nhớ nhất, hiện cuối bài).
 - Ít nhất 10 câu bài tập. `a` là vị trí đáp án đúng, lúc hiện web tự xáo. `order` viết theo đúng thứ tự.
 - Môn Game Design viết đủ `['việt', 'anh']`. Môn chỉ có tiếng Việt thì đặt `viOnly: true` và viết chuỗi thường.
 - Không bịa số liệu, nghiên cứu. Số minh họa thì nói rõ là minh họa; ý lấy từ nguồn thì thêm nguồn vào `sources`. Không gán lời bài giảng cho thầy Teddy Phan ngoài phần tóm tắt bài của thầy.

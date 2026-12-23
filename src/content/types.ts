@@ -10,7 +10,24 @@ export type Tint = 'peach' | 'rose' | 'mint' | 'lavender' | 'sky' | 'yellow';
 export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'kinh-te' | 'http';
 
 /** Khung tài liệu/mã: tên file và từng dòng. */
-export interface Doc { n: string; l: Text[] }
+export interface Doc { n: string; l: Text[]; mark?: number; from?: number }  // mark: dòng được tô sáng (từ 0), from: số của dòng đầu (mặc định 1)
+
+// --- Thuật toán chạy từng bước (src/content/nen-tang/thuat-toan.ts dựng, features/bai-hoc/AlgoPlayer.tsx hiện) ---
+/** xet: đang xét, chon: đang giữ, xong: đã chốt, bo: đã loại, sai: không hợp lệ, tuong: tường. */
+export type Tone = 'xet' | 'chon' | 'xong' | 'bo' | 'sai' | 'tuong';
+export interface ArrayView { k: 'mang'; t?: string; a: (string | number)[]; ids?: number[]; tone?: Record<number, Tone>; ptr?: Record<string, number>; cot?: boolean }  // ids: để phần tử trượt khi đổi chỗ, cot: vẽ cột cao thấp
+export interface GridView { k: 'luoi'; a: (string | number)[][]; tone: (Tone | undefined)[][] }
+export interface GraphView { k: 'do-thi'; h: number; r?: number; nodes: { id: string; x: number; y: number; t: string | number; sub?: string; tone?: Tone }[]; edges: { a: string; b: string; t?: string | number; tone?: Tone; mui?: boolean }[] }  // khung rộng 360
+export interface ChipView { k: 'hang'; t: string; a: (string | number)[]; tone?: Record<number, Tone> }
+export type View = ArrayView | GridView | GraphView | ChipView;
+/** Một bước: dòng code đang sáng, lời giải thích, hình và các biến lúc đó. */
+export interface Step { line: number; note: string; views: View[]; vars: Record<string, string | number> }
+export interface Algo {
+  file: string; fn: string; code: string[];
+  data: { t: string; args: unknown[] }[];                       // các bộ dữ liệu để chạy thử
+  run: (...args: never[]) => { steps: Step[]; kq: unknown };    // kq phải bằng kết quả chạy code thật, npm run check sẽ so
+  goi?: (f: never, ...args: never[]) => unknown;                // cách gọi code thật khi tham số không phải dữ liệu thường
+}
 
 /** Một khối trong bài giảng. */
 export type Block =
@@ -25,12 +42,15 @@ export type Block =
   | { k: 'dap'; h: Text; b: Block[] }                           // đáp án hoặc gợi ý, bấm mới mở
   | { k: 'nho'; t: Text; kind?: 'meo' | 'luu-y' }               // mẹo (mặc định) hoặc lưu ý
   | { k: 'hoi'; q: Text; o: Text[]; a: number; e: Text }        // câu hỏi nhanh giữa bài (a: vị trí đáp án đúng)
+  | { k: 'chay'; algo: Algo }                                   // thuật toán chạy từng bước cùng code
+  | { k: 'dong'; rows: [code: string, y: Text][] }              // giải thích từng dòng code
+  | { k: 'them'; b: Block[] }                                    // phần chỉ hiện khi chọn “Tất cả kiến thức”
   | { k: 'lab'; id: LabId }                                     // ô thử nghiệm tương tác
   | { k: 'mau'; id: string }                                    // tài liệu mẫu kèm công cụ format (id: tên file trong src/mau/)
   | { k: 'lam'; h: Text; steps: Text[] };                       // bài thực hành tự làm
 
 export type Exercise =
-  | { t: 'mc'; q: Text; o: Text[]; a: number; e: Text }            // chọn đáp án
+  | { t: 'mc'; q: Text; doc?: Doc; o: Text[]; a: number; e: Text } // chọn đáp án, doc: đoạn mã đang hỏi
   | { t: 'fill'; q: Text; doc: Doc; o: Text[]; a: number; e: Text } // điền chỗ trống: doc có một dòng chứa ___
   | { t: 'order'; q: Text; items: Text[]; e: Text };               // sắp xếp: items viết theo thứ tự đúng
 
@@ -44,6 +64,7 @@ export interface Unit {
   intro: Text;
   src: string[];       // mã nguồn trong Course.sources
   lecture: Block[];
+  nho?: Text[];        // những điều cần nhớ nhất, hiện cuối bài khi chọn “Tất cả kiến thức”
   notes: Note[];
   ex: Exercise[];
 }

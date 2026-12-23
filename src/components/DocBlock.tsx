@@ -8,11 +8,11 @@ export default function DocBlock({ doc, fill }: { doc: Doc; fill?: string }) {
   return (
     <figure className={css.doc}>
       <figcaption><i /><i /><i /><span>{doc.n}</span></figcaption>
-      <ol>
+      <ol start={doc.from}>
         {doc.l.map((line, i) => {
           const s = t(line).replace(/^\d+\.\s/, '');   // số thứ tự đã có ở đầu dòng
           const [a, b] = s.split('___');
-          return <li key={i}>{a}{b !== undefined && <><span className={fill ? css.filled : css.blank}>{fill ?? '\u00a0'}</span>{b}</>}</li>;
+          return <li key={i} className={i === doc.mark ? css.mark : undefined}>{a}{b !== undefined && <><span className={fill ? css.filled : css.blank}>{fill ?? '\u00a0'}</span>{b}</>}</li>;
         })}
       </ol>
     </figure>

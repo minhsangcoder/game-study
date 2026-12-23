@@ -23,6 +23,7 @@ export default function QuizRunner({ questions, exit, onDone }: { questions: Que
 
   const q = queue[pos], ex = q.ex, order = ex.t === 'order';
   const options = ex.t === 'order' ? ex.items : ex.o;
+  const code = ex.t === 'fill' && /\.js$/.test(ex.doc.n);   // điền code thì lựa chọn hiện bằng chữ code
   const ready = order ? picked.length === options.length : picked.length === 1;
 
   function pick(i: number) {
@@ -69,13 +70,14 @@ export default function QuizRunner({ questions, exit, onDone }: { questions: Que
       <div key={pos} className={css.question}>
         <span className="tag" data-tint="sky">{t(KIND[ex.t])}</span>
         <div className={css.ask}><Mascot size={60} mood={result === 'bad' ? 'sad' : result === 'ok' ? 'wow' : 'happy'} /><h1>{rich(t(ex.q))}</h1></div>
+        {ex.t === 'mc' && ex.doc && <DocBlock doc={ex.doc} />}
         {ex.t === 'fill' && <DocBlock doc={ex.doc} fill={picked.length ? t(ex.o[picked[0]]) : undefined} />}
         <div className={css.options}>
           {q.order.map((i, n) => {
             const at = picked.indexOf(i);
             const good = result && ex.t !== 'order' && i === ex.a;
             const cls = good ? css.right : at >= 0 ? (result === 'bad' ? css.wrong : css.sel) : '';
-            return <button key={i} className={cls} aria-pressed={at >= 0} disabled={!!result} onClick={() => pick(i)}><kbd>{order ? (at >= 0 ? at + 1 : '') : n + 1}</kbd><span>{rich(t(options[i]))}</span></button>;
+            return <button key={i} className={cls} aria-pressed={at >= 0} disabled={!!result} onClick={() => pick(i)}><kbd>{order ? (at >= 0 ? at + 1 : '') : n + 1}</kbd><span>{code ? <code>{t(options[i])}</code> : rich(t(options[i]))}</span></button>;
           })}
         </div>
       </div>

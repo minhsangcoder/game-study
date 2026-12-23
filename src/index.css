@@ -22,6 +22,8 @@
   --trod: #5fd487; --trod-edge: #12803a;
   --ahead: #1f3160; --ahead-edge: #2c437d;
   --frost: #6db8ff;      /* chấm trên đường đi */
+  /* Trạng thái phần tử trong hình chạy thuật toán: đang xét, đang giữ, đã chốt, không hợp lệ; chữ luôn sẫm */
+  --algo-now: #f5d75e; --algo-keep: #b3a7ff; --algo-done: #7fd99d; --algo-bad: #ff9d9d; --algo-ink: #171a24;
   --ok: #12803a;
   --ok-bg: #d9f3e1;
   --bad: #c92a2a;

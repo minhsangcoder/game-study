@@ -6,6 +6,7 @@
 .doc span { margin-left: auto; font-size: 13px; color: #b9c0d4; }
 .doc ol { margin: 0; padding: 12px 14px 14px 44px; }
 .doc li { padding-left: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc li.mark { background: rgba(245, 215, 94, 0.22); box-shadow: -40px 0 0 rgba(245, 215, 94, 0.22), 14px 0 0 rgba(245, 215, 94, 0.22); }
 .doc li::marker { color: #7f8aab; }
 .code figcaption button { margin-left: auto; min-height: 36px; padding: 4px 12px; font: 600 13px/1 var(--font); background: transparent; border-color: #56617f; color: #e8ebf5; }
 .code figcaption span + button { margin-left: 12px; }

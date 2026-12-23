@@ -9,7 +9,8 @@ const errors = [];
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const load = async f => (await server.ssrLoadModule(pathToFileURL(f).pathname)).default;
 const { TEMPLATES } = await server.ssrLoadModule(resolve('src/tool/mau.ts'));
-let units = 0, questions = 0;
+let units = 0, questions = 0, algos = 0;
+const copy = v => structuredClone(v);
 
 const checkText = (v, where, viOnly) => {
   if (typeof v === 'string') { if (!viOnly) errors.push(`${where}: thiếu bản tiếng Anh "${v.slice(0, 40)}"`); return; }
@@ -33,14 +34,28 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
       const w = `${at} câu ${i + 1}`, n = (e.t === 'order' ? e.items : e.o).length;
       checkText(e.q, w, c.viOnly); checkText(e.e, w, c.viOnly);
       if (n < 2 || n > 9) errors.push(`${w}: cần 2 đến 9 lựa chọn`);
+      if (e.t !== 'order' && new Set(e.o.map(o => [o].flat()[0])).size !== n) errors.push(`${w}: có hai lựa chọn giống nhau`);
       if (e.t !== 'order' && !(e.a >= 0 && e.a < n)) errors.push(`${w}: vị trí đáp án a = ${e.a} không có`);
       if (e.t === 'fill' && e.doc.l.filter(l => [l].flat()[0].includes('___')).length !== 1) errors.push(`${w}: khung phải có đúng một dòng chứa ___`);
     });
-    u.lecture.flatMap(b => (b.k === 'dap' ? [b, ...b.b] : [b])).forEach((b, i) => {
+    const flat = l => l.flatMap(b => (b.k === 'dap' || b.k === 'them' ? [b, ...flat(b.b)] : [b]));
+    if (u.lecture.some(b => b.k === 'them') !== !!u.nho?.length) errors.push(`${at}: có khối "them" thì phải có "nho" (tóm tắt), và ngược lại`);
+    for (const x of u.nho ?? []) checkText(x, `${at} nho`, c.viOnly);
+    flat(u.lecture).forEach((b, i) => {
       const w = `${at} khối ${i + 1} (${b.k})`;
       if (b.k === 'hoi' && !(b.a >= 0 && b.a < b.o.length)) errors.push(`${w}: vị trí đáp án không có`);
       if (b.k === 'bang' && b.rows.some(r => r.length !== b.head.length)) errors.push(`${w}: có hàng khác số cột`);
       if (b.k === 'ma' && !b.l.length) errors.push(`${w}: đoạn mã trống`);
+      if (b.k === 'chay') {
+        // Chạy code hiện trên trang rồi so với kết quả của phần hình, để hình và code không lệch nhau.
+        const { algo } = b, f = new Function(`${algo.code.join('\n')}\nreturn ${algo.fn}`)(); algos++;
+        for (const d of algo.data) {
+          const { steps, kq } = algo.run(...copy(d.args)), real = algo.goi ? algo.goi(f, ...copy(d.args)) : f(...copy(d.args));
+          if (JSON.stringify(kq) !== JSON.stringify(real)) errors.push(`${w}, dữ liệu "${d.t}": hình ra ${JSON.stringify(kq)}, code ra ${JSON.stringify(real)}`);
+          if (steps.length < 2 || steps.length > 90) errors.push(`${w}, dữ liệu "${d.t}": có ${steps.length} bước, nên từ 2 đến 90`);
+          for (const s of steps) if (!algo.code[s.line]?.trim() || !s.note) errors.push(`${w}: bước trỏ vào dòng ${s.line + 1} không có code hoặc thiếu lời`);
+        }
+      }
       if (b.k === 'mau' && !TEMPLATES.some(t => t.id === b.id)) errors.push(`${w}: không có mẫu src/mau/${b.id}.md`);
       if (b.k === 'dap') checkText(b.h, w, c.viOnly);
       if (b.k === 'p' || b.k === 'h') checkText(b.t, w, c.viOnly);
@@ -57,4 +72,4 @@ const { PATHWAY } = await server.ssrLoadModule(`${root}/lo-trinh.ts`);
 for (const k of PATHWAY.flatMap(s => s.keys)) if (!existsSync(`${root}/${k.replace('/', '/bai/')}.ts`)) errors.push(`lo-trinh: không có bài ${k}`);
 await server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${TEMPLATES.length} mẫu tài liệu.`);
+console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${algos} thuật toán chạy đúng, ${TEMPLATES.length} mẫu tài liệu.`);

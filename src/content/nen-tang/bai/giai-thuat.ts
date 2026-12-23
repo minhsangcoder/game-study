@@ -41,6 +41,7 @@ const unit: Unit = {
       'Dijkstra và A*: đường đi ngắn nhất có trọng số, A* thêm "ước lượng" để nhanh hơn, chuẩn cho AI quái trong game.',
       '**Quy hoạch động:** chia bài toán thành bài nhỏ chồng nhau và nhớ kết quả (ba lô đồ tối ưu theo cân nặng).',
     ] },
+    { k: 'nho', t: 'Hai chương sau có **16 thuật toán hay gặp khi phỏng vấn**, mỗi thuật toán một bài riêng: xem nó chạy từng bước cùng code, rồi tự điền phần code còn thiếu.' },
     { k: 'h', t: 'BFS tìm đường trên bản đồ lưới (dùng ngay cho game)' },
     { k: 'ma', l: [
       'function timDuong(map, batDau, dich) {     // map[y][x] = 1 là tường',
@@ -97,7 +98,7 @@ const unit: Unit = {
       { k: 'ma', l: [
         'function haiSach(ds, nganSach) {',
         '  const daThay = new Map();                 // giá → sách',
-        '  for (const sach of xes) {',
+        '  for (const s of ds) {',
         '    const can = nganSach - s.gia;',
         '    if (daThay.has(can)) return [daThay.get(can), s];',
         '    daThay.set(s.gia, s);',

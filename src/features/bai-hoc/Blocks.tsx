@@ -9,6 +9,7 @@ import { shuffle } from '../../lib/quiz';
 import { rich, useT } from '../../lib/text';
 import css from './BaiHoc.module.css';
 
+const AlgoPlayer = lazy(() => import('./AlgoPlayer'));
 const SampleBlock = lazy(() => import('../cong-cu/SampleBlock'));
 
 function QuickCheck({ b }: { b: Extract<Block, { k: 'hoi' }> }) {
@@ -49,6 +50,9 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
           case 'dap': return <details key={i} className={`card ${css.note}`}><summary><h3>{t(b.h)}</h3><span className="tag">{t(['Bấm để mở', 'Tap to open'])}</span></summary><Blocks blocks={b.b} /></details>;
           case 'nho': return <aside key={i} className={`card tint ${css.aside}`} data-tint={b.kind === 'luu-y' ? 'peach' : 'yellow'}>{b.kind === 'luu-y' ? <IconAlert /> : <IconBulb />}<p>{rich(t(b.t))}</p></aside>;
           case 'hoi': return <QuickCheck key={i} b={b} />;
+          case 'chay': return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><AlgoPlayer algo={b.algo} /></Suspense>;
+          case 'dong': return <dl key={i} className={css.lines}>{b.rows.map(([code, y], j) => <div key={j}><dt><code>{code.trim()}</code></dt><dd>{rich(t(y))}</dd></div>)}</dl>;
+          case 'them': return <Blocks key={i} blocks={b.b} />;
           case 'lab': return <Lab key={i} id={b.id} />;
           case 'mau': return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><SampleBlock id={b.id} /></Suspense>;
           case 'lam': return <section key={i} className={`card ${css.task}`}><h3><IconPencil />{t(b.h)}</h3><ol>{b.steps.map((x, j) => <li key={j}>{rich(t(x))}</li>)}</ol></section>;
