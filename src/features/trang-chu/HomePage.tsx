@@ -1,11 +1,22 @@
 // Trang chủ: bài học tiếp theo, tuần này học những ngày nào, và các môn.
 import { Link } from 'react-router-dom';
-import { CourseIcon, IconFire, IconNext, IconRepeat } from '../../components/Icons';
+import { CourseIcon, IconFire, IconNext, IconRepeat, IconShield } from '../../components/Icons';
 import Mascot from '../../components/Mascot';
 import { ALL_UNITS, COURSES, findByKey, unitsOf } from '../../content';
-import { dayKey, streakOf, useProgress } from '../../lib/progress';
+import { dayKey } from '../../lib/lua';
+import { useProgress } from '../../lib/progress';
 import { useT } from '../../lib/text';
+import { useFire } from '../../lib/useFire';
 import css from './Home.module.css';
+
+/** Một câu dưới dãy ngày: hôm nay đã giữ lửa chưa, còn bao lâu. */
+function FireNote({ f }: { f: ReturnType<typeof useFire> }) {
+  const t = useT();
+  if (f.today) return <p className={css.note}><IconFire />{t(['Đã giữ lửa hôm nay. Mai gặp lại nhé!', 'Fire kept for today. See you tomorrow!'])}</p>;
+  if (!f.n) return <p className={css.note}>{f.lost > 1 ? t([`Lửa ${f.lost} ngày đã tắt. Làm một lượt câu hỏi để thắp lại.`, `Your ${f.lost}-day fire went out. Finish one quiz to relight it.`]) : t(['Làm xong một lượt câu hỏi là thắp lửa cho hôm nay.', 'Finish one quiz to light today’s fire.'])}</p>;
+  const { now } = f, left = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime()) / 6e4), h = Math.floor(left / 60), m = left % 60;
+  return <p className={css.note}><IconFire />{t([`Còn ${h ? `${h} giờ ` : ''}${m} phút để giữ lửa hôm nay. Một lượt câu hỏi là đủ.`, `${h ? `${h}h ` : ''}${m}m left to keep today’s fire. One quiz is enough.`])}</p>;
+}
 
 const WEEKDAYS = [['CN', 'Su'], ['T2', 'Mo'], ['T3', 'Tu'], ['T4', 'We'], ['T5', 'Th'], ['T6', 'Fr'], ['T7', 'Sa']] as const;
 
@@ -17,7 +28,7 @@ export default function HomePage() {
   const queue = last ? [last, ...unitsOf(last.course).slice(last.index + 1), ...ALL_UNITS] : ALL_UNITS;
   const next = queue.find(r => !passed(r.key));
   const readNext = next && p.done[next.key]?.notes;
-  const streak = streakOf(p), wrong = Object.keys(p.wrong).length;
+  const f = useFire(), wrong = Object.keys(p.wrong).length;
   const fresh = p.xp === 0;
 
   return (
@@ -25,16 +36,17 @@ export default function HomePage() {
       <header className={css.hero}>
         <div className={css.inner}>
           <div>
-            <h1>{fresh ? t(['Hôm nay mình học gì?', 'What shall we learn today?']) : streak > 0 ? t([`${streak} ngày liền rồi, học tiếp nhé!`, `${streak} days in a row, keep going!`]) : t(['Chào bạn quay lại!', 'Welcome back!'])}</h1>
+            <h1>{fresh ? t(['Hôm nay mình học gì?', 'What shall we learn today?']) : f.n > 0 ? t([`Lửa cháy ${f.n} ngày rồi, học tiếp nhé!`, `${f.n}-day fire, keep it going!`]) : t(['Chào bạn quay lại!', 'Welcome back!'])}</h1>
             <ul className={css.week} aria-label={t(['7 ngày gần đây', 'Last 7 days'])}>
               {[6, 5, 4, 3, 2, 1, 0].map(back => {
                 const d = new Date(); d.setDate(d.getDate() - back);
-                const on = p.days.includes(dayKey(back));
-                return <li key={back} className={on ? css.on : undefined}><i>{on && <IconFire />}</i>{t(WEEKDAYS[d.getDay()])}<span className="sr">{on ? t([': có học', ': studied']) : t([': chưa học', ': no study'])}</span></li>;
+                const on = p.days.includes(dayKey(back)), saved = f.saved.has(dayKey(back));
+                return <li key={back} className={on ? css.on : saved ? css.saved : undefined}><i>{on ? <IconFire /> : saved && <IconShield />}</i>{t(WEEKDAYS[d.getDay()])}<span className="sr">{on ? t([': có học', ': studied']) : saved ? t([': lá chắn giữ lửa', ': saved by a shield']) : t([': chưa học', ': no study'])}</span></li>;
               })}
             </ul>
+            <FireNote f={f} />
           </div>
-          <Mascot size={132} mood={streak > 0 ? 'wow' : 'happy'} />
+          <Mascot size={132} mood={f.today ? 'wow' : 'happy'} />
         </div>
       </header>
 

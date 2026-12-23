@@ -34,3 +34,7 @@
   .foot > div > div:empty { display: none; }
   .foot button { width: 100%; }
 }
+.fire { display: flex; align-items: center; gap: 16px; text-align: left; max-width: 460px; width: 100%; }
+.fire > i { width: 60px; height: 60px; flex: none; display: grid; place-items: center; border-radius: var(--r-card); background: var(--solid); color: var(--on-solid); animation: flame 0.7s var(--ease) 0.25s backwards; }
+.fire svg { width: 38px; height: 38px; }
+@keyframes flame { 0% { scale: 0.3; rotate: -14deg; } 60% { scale: 1.18; rotate: 5deg; } }

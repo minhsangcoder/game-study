@@ -13,7 +13,7 @@ export default function ReviewPage() {
   const p = useProgress(), t = useT();
   const [course, setCourse] = useState('');
   const [quiz, setQuiz] = useState<Question[] | null>(null);
-  const [res, setRes] = useState<{ xp: number; acc: number; missed: number } | null>(null);
+  const [res, setRes] = useState<{ xp: number; acc: number; missed: number; lit: boolean } | null>(null);
   const [error, setError] = useState(false);
 
   const studied = ALL_UNITS.filter(r => p.done[r.key]?.notes || p.done[r.key]?.pass);

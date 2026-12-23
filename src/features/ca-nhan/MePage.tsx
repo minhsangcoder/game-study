@@ -1,9 +1,11 @@
 // Của tôi: số liệu học, ngôn ngữ, giao diện, chuyển tiến độ sang máy khác, nguồn tài liệu.
 import { useState } from 'react';
 import { ALL_UNITS, COURSES } from '../../content';
-import { exportCode, importCode, resetProgress, setLang, streakOf, useProgress } from '../../lib/progress';
+import { exportCode, importCode, resetProgress, setLang, useProgress } from '../../lib/progress';
 import { useT } from '../../lib/text';
 import { useTheme } from '../../lib/theme';
+import { useFire } from '../../lib/useFire';
+import FireCard from './FireCard';
 import css from './Me.module.css';
 
 function Transfer() {
@@ -36,11 +38,12 @@ export default function MePage() {
   const [theme, setTheme] = useTheme();
   const [sure, setSure] = useState(false);
   const passed = ALL_UNITS.filter(r => p.done[r.key]?.pass).length;
-  const stats = [['peach', streakOf(p), t(['ngày liên tiếp', 'day streak'])], ['yellow', p.xp, 'XP'], ['mint', `${passed}/${ALL_UNITS.length}`, t(['bài đã xong', 'lessons done'])], ['sky', p.days.length, t(['ngày đã học', 'days studied'])]] as const;
+  const stats = [['peach', useFire().n, t(['ngày giữ lửa', 'day fire'])], ['yellow', p.xp, 'XP'], ['mint', `${passed}/${ALL_UNITS.length}`, t(['bài đã xong', 'lessons done'])], ['sky', p.days.length, t(['ngày đã học', 'days studied'])]] as const;
   return (
     <div className="page">
       <h1>{t(['Của tôi', 'Me'])}</h1>
       <div className={css.stats}>{stats.map(([tint, v, label]) => <div key={tint} data-tint={tint}><b>{v}</b><span>{label}</span></div>)}</div>
+      <FireCard />
       <section className="card stack">
         <h2>{t(['Ngôn ngữ', 'Language'])}</h2>
         <div className="seg"><button aria-pressed={p.lang === 'vi'} onClick={() => setLang('vi')}>Tiếng Việt</button><button aria-pressed={p.lang === 'en'} onClick={() => setLang('en')}>English</button></div>

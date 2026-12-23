@@ -12,7 +12,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - `src/labs/`: ô thử nghiệm tương tác. Thêm ô mới: thêm mã vào `LabId` (`content/types.ts`), viết component, khai báo trong `Lab.tsx`.
 - `src/mau/*.md`: mẫu tài liệu cho công cụ format, thêm file là có mẫu mới. Đầu file: `ten`, `dung` (`việt ‖ anh`), `bai` (`<mon>/<bai>`), `thu`, `tieu-de`. Mỗi mục: `## Tên ‖ Name`, `? gợi ý ‖ hint`, `= từ khóa, cách gọi khác` để nhận ra tiêu đề trong file người dùng, rồi bài mẫu.
 - `src/tool/`: `doc.ts` đọc file thành Markdown, `xep.ts` xếp vào mục (không được làm mất chữ của người dùng), `xuat.ts` tạo Word/HTML/MD, `md.ts` bộ đọc Markdown. Giao diện ở `src/features/cong-cu/`. File xử lý trong trình duyệt, không gửi đi đâu.
-- `src/lib/`: `progress.ts` (tiến độ, XP, chuỗi ngày, câu hay sai), `quiz.ts` (xáo câu), `text.tsx` (hai ngôn ngữ, `**đậm**`), `theme.ts`.
+- `src/lib/`: `progress.ts` (tiến độ, XP, câu hay sai), `lua.ts` (giữ lửa: tính từ `days`, lá chắn, mốc; không lưu riêng số ngày lửa; không import `progress.ts` ở đây kẻo vòng lặp làm mất tiến độ lúc nạp), `quiz.ts` (xáo câu), `text.tsx` (hai ngôn ngữ, `**đậm**`), `theme.ts`.
 - `DESIGN.md`: quy tắc giao diện. Màu khai báo ở đầu `src/index.css`.
 
 ## Viết bài

@@ -4,3 +4,20 @@
 .src summary { cursor: pointer; font-weight: 600; min-height: 36px; }
 .src ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fire { display: flex; align-items: center; gap: 14px; }
+.fire > i { width: 56px; height: 56px; flex: none; border-radius: var(--r-card); display: grid; place-items: center; background: var(--surface); color: var(--muted); }
+.fire > .lit { background: var(--solid); color: var(--on-solid); }
+.fire svg { width: 34px; height: 34px; }
+.fire > div { display: grid; }
+.fire b { font-size: 26px; line-height: 1.2; }
+.month { display: flex; align-items: center; justify-content: space-between; }
+.month h3 { display: grid; justify-items: center; }
+.cal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal li { min-height: 36px; border-radius: var(--r); display: grid; place-items: center; font-size: 14px; color: var(--muted); }
+.cal .head { min-height: 24px; font-size: 13px; }
+.cal svg { width: 20px; height: 20px; }
+.cal .on { background: var(--solid); color: var(--on-solid); font-weight: 600; }
+.cal .saved { background: var(--tint); color: var(--tint-ink); }
+.cal [aria-current] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.shield { display: flex; gap: 10px; }
+.shield svg { width: 22px; height: 22px; flex: none; color: var(--solid); }

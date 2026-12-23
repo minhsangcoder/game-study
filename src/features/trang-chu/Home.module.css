@@ -10,8 +10,11 @@
 .week li { display: grid; justify-items: center; gap: 4px; font-size: 13px; color: var(--on-navy-muted); }
 .week i { width: 34px; height: 34px; border-radius: var(--r); background: var(--navy-2); display: grid; place-items: center; }
 .week svg { width: 20px; height: 20px; }
-.week .on i { background: #f5d75e; color: #523410; }
+.week .on i { background: var(--spark); color: var(--navy); }
 .week .on { color: #fff; font-weight: 600; }
+.week .saved i { background: var(--frost); color: var(--navy); }
+.note { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--on-navy); }
+.note svg { width: 20px; height: 20px; flex: none; color: var(--spark); }
 .body { margin-top: -60px; padding-top: 0; }
 .next { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: inherit; box-shadow: var(--shadow-3); padding: 24px; }
 .next h2 { margin: 8px 0 2px; }
@@ -28,6 +31,7 @@
 .course :global(.bar) { margin-top: 8px; background: color-mix(in srgb, var(--solid) 22%, transparent); }
 @media (max-width: 640px) {
   .hero { padding: calc(24px + env(safe-area-inset-top, 0px)) 16px 84px; }
+  .hero { background-position: 90% 6%, 98% 14%, 76% 9%, 97% 74%, 83% 3%, 0 0; }
   .hero svg[width="132"] { width: 92px; height: 92px; }
   .week { gap: 5px; }
   .week i { width: 27px; height: 27px; }

@@ -16,7 +16,7 @@ export default function PracticePage() {
   const { unit, failed } = useUnit(r);
   const t = useT();
   const [round, setRound] = useState(0);
-  const [res, setRes] = useState<{ xp: number; acc: number; missed: number } | null>(null);
+  const [res, setRes] = useState<{ xp: number; acc: number; missed: number; lit: boolean } | null>(null);
   // round đổi thì xáo lại đáp án cho lượt làm mới
   const questions = useMemo(() => (r && unit ? { round, list: unitQuestions(r.key, unit.ex) } : null), [r, unit, round]);
 
