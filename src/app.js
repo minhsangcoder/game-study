@@ -19,7 +19,7 @@ src:["Nguồn tài liệu","Sources"],srcP:["Mọi bài học đều dựa trên
 srcU:["Nguồn: ","Sources: "],reset:["Xóa tiến độ","Reset progress"],resetQ:["Bấm lần nữa để xác nhận xóa","Tap again to confirm reset"],
 sync:["Tiến độ được lưu vào tài khoản Claude của bạn.","Progress is saved to your Claude account."],
 local:["Tiến độ được lưu trên trình duyệt này.","Progress is saved in this browser."],
-soon:["Unit 10–15 tóm tắt bài viết của thầy Teddy Phan (group Làm Game Hiện Đại), đưa vào với sự cho phép của thầy.","Units 10–15 summarise posts by Teddy Phan (Làm Game Hiện Đại group), included with his permission."],
+soon:["Unit 10–15 tóm tắt bài viết của thầy Teddy Phan (group Làm Game Hiện Đại), đưa vào với sự cho phép của thầy. Unit 16–17 ôn phỏng vấn Game Designer theo danh sách câu hỏi của ITviec.","Units 10–15 summarise posts by Teddy Phan (Làm Game Hiện Đại group), included with his permission. Units 16–17 cover Game Designer interview prep based on ITviec's question list."],
 nbDone:["Đã đọc xong, làm bài thôi!","Done reading, let's practice!"],
 keep:["Tuyệt! Giữ chuỗi ngày học nhé.","Great! Keep your streak going."]
 };
