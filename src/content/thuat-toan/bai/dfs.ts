@@ -65,6 +65,11 @@ function run(goc: number[][]) {
 
 export default baiThuatToan({
   intro: 'Công cụ đổ màu trong Paint: bấm vào một điểm, màu lan ra khắp vùng cùng màu nối liền nhau. DFS làm việc đó, và đếm số lần phải bấm là đếm được số vùng.',
+  tu: [
+    { t: 'Đồ thị', n: 'Tập các đỉnh và các cạnh nối chúng.', dung: 'Đọc đề, tự hỏi: cái gì là đỉnh, khi nào hai đỉnh nối nhau?', vd: 'Người trong bữa tiệc là đỉnh, hai người bắt tay thì có cạnh. Bắt tay là hai chiều, còn nợ tiền là một chiều.', loi: 'Chỉ lưu một chiều cho đồ thị hai chiều.', src: ['wGraph'] },
+    { t: 'Đi sâu trước (DFS)', n: 'Đi sâu hết mức có thể, hết đường thì quay lại chỗ rẽ gần nhất.', dung: 'Dùng khi cần xem hết: đếm vùng, tìm vòng lặp.', vd: 'Đi mê cung: cứ đi tới, gặp ngõ cụt thì lùi lại ngã rẽ trước.', loi: 'Dùng DFS để tìm đường ít bước nhất. Việc đó của BFS.', src: ['cpDfs'] },
+    { t: 'Tô loang (flood fill)', n: 'Từ một ô, tìm tất cả các ô nối liền có cùng giá trị.', dung: 'Mỗi ô của lưới là một đỉnh, bốn ô kề là hàng xóm.', vd: 'Đếm số hòn đảo trên bản đồ: gặp ô đất chưa đánh dấu thì tô cả đảo, đếm thêm một.', loi: 'Quên kiểm tra ra ngoài lưới.', src: ['usFf'] },
+  ],
   baiToan: ['Bản đồ là một lưới, `1` là đất và `0` là nước. Các ô đất chạm nhau theo **trên, dưới, trái, phải** thuộc cùng một đảo. Đếm số đảo.'],
   vao: [['Hai cụm đất cách nhau bởi nước', '2', 'Chạm chéo góc không tính là nối nhau']],
   file: 'dem-dao.js', ma: m,

@@ -55,6 +55,11 @@ function run(goc: number[]) {
 
 export default baiThuatToan({
   intro: 'Thầy thể dục muốn xếp lớp theo chiều cao: chỉ một bạn làm mốc, ai thấp hơn đứng bên trái, ai cao hơn đứng bên phải. Bạn làm mốc đã đứng đúng chỗ. Rồi làm lại với từng bên.',
+  tu: [
+    { t: 'Sắp xếp nhanh', n: 'Chọn một số làm mốc, đưa số nhỏ sang một bên và số lớn sang bên kia, rồi làm tiếp với từng bên.', dung: 'Hợp khi muốn nhanh và ít tốn bộ nhớ, không cần giữ thứ tự các số bằng nhau.', vd: 'Tony Hoare nghĩ ra năm 1959, công bố năm 1961.', loi: 'Nghĩ nó luôn là O(n log n). Xấu nhất vẫn là O(n²).', src: ['wQuick'] },
+    { t: 'Chốt (pivot)', n: 'Số được chọn làm mốc để chia.', dung: 'Chọn ngẫu nhiên, hoặc lấy số ở giữa trong ba số đầu, giữa, cuối.', vd: 'Luôn lấy số cuối làm chốt mà dãy đã xếp sẵn thì mỗi lần chỉ bớt được một số.', loi: 'Nghĩ chọn chốt dở thì kết quả sai. Nó chỉ làm chậm.', src: ['wQuick'] },
+    { t: 'Phân hoạch (partition)', n: 'Bước đưa các số về đúng bên của chốt.', dung: 'Nhiều số trùng nhau thì chia ba phần: nhỏ hơn, bằng, lớn hơn.', vd: 'Cách Lomuto dùng một vị trí, dễ viết. Cách Hoare dùng hai vị trí đi vào giữa, đổi chỗ ít hơn khoảng ba lần.', loi: 'Dùng cách Lomuto cho dãy toàn số bằng nhau, thành O(n²).', src: ['wQuick'] },
+  ],
   baiToan: ['Sắp xếp mảng tăng dần **ngay trong mảng**, không tạo mảng phụ.'],
   vao: [['[6, 3, 8, 1, 7, 5]', '[1, 3, 5, 6, 7, 8]', 'Tăng dần']],
   file: 'sap-xep-nhanh.js', ma: m,

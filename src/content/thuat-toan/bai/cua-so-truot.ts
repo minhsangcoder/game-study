@@ -58,6 +58,11 @@ function run(s: string) {
 
 export default baiThuatToan({
   intro: 'Nhìn qua cửa sổ tàu hỏa, cảnh mới vào ở một bên và cảnh cũ trôi ra ở bên kia. Bạn không cần ngắm lại toàn bộ khung cảnh sau mỗi mét. Cửa sổ trượt xử lý các đoạn liên tiếp đúng theo cách đó.',
+  tu: [
+    { t: 'Cửa sổ trượt', n: 'Một đoạn liền nhau di chuyển từ trái sang phải trên dãy.', dung: 'Mỗi lần dời, thêm phần tử mới vào và bỏ phần tử cũ ra, không tính lại cả đoạn.', vd: 'Tổng 3 ngày liền: từ ngày 1–3 sang 2–4, lấy tổng cũ trừ ngày 1 cộng ngày 4.', loi: 'Tính lại tổng từ đầu ở mỗi vị trí.', src: ['usSw'] },
+    { t: 'Dãy con liền nhau (subarray)', n: 'Các phần tử đứng cạnh nhau trong dãy, không nhảy cóc.', dung: 'Đọc kỹ đề: có chữ “liên tiếp” thì mới dùng cửa sổ trượt.', vd: 'Trong dãy 5, 2, 9, 1 thì `2, 9` là dãy con liền nhau, còn `5, 9` thì không.', loi: 'Nhầm với dãy con được phép bỏ bớt phần tử ở giữa.', src: ['wKad'] },
+    { t: 'Cửa sổ co giãn', n: 'Cửa sổ không cố định độ dài: kéo dài bên phải, vượt điều kiện thì thu bên trái.', dung: 'Viết rõ điều kiện hợp lệ của cửa sổ trước khi viết code.', vd: 'Đọc được nhiều sách liên tiếp nhất trong t phút: thêm sách tới khi quá giờ thì bỏ bớt cuốn đầu.', loi: 'Dùng `if` thay vì `while` khi cần thu nhiều bước.', src: ['us2p'] },
+  ],
   baiToan: ['Cho một chuỗi. Tìm độ dài của **đoạn liên tiếp dài nhất** không có ký tự nào lặp lại.'],
   vao: [['“abcabcbb”', '3', 'Đoạn “abc”'], ['“bbbb”', '1', 'Đoạn “b”'], ['“pwwkew”', '3', 'Đoạn “wke”. “pwke” không tính vì không liền nhau']],
   file: 'cua-so-truot.js', ma: m,

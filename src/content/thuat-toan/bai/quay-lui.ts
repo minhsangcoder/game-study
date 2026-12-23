@@ -60,6 +60,11 @@ function run(a: string[]) {
 
 export default baiThuatToan({
   intro: 'Đứng trong mê cung, tới ngã rẽ bạn chọn một lối. Cụt đường thì lùi về đúng ngã rẽ đó và thử lối kia. Quay lui là thử có hệ thống: chọn, đi tiếp, rồi bỏ chọn.',
+  tu: [
+    { t: 'Quay lui', n: 'Dựng lời giải từng bước, thấy bước này không thể thành thì bỏ và thử bước khác.', dung: 'Viết theo ba nhịp: chọn, đi tiếp, bỏ chọn.', vd: 'Giải Sudoku: điền thử một số, bí thì xóa đi thử số khác. D. H. Lehmer đặt tên “backtrack” trong thập niên 1950.', loi: 'Quên bỏ chọn, bước sau bị lẫn dữ liệu của bước trước.', src: ['wBack'] },
+    { t: 'Cắt nhánh', n: 'Bỏ luôn cả một nhánh khi biết chắc nó không ra lời giải.', dung: 'Kiểm tra càng sớm càng tốt, vì cắt gần gốc thì bỏ được nhiều nhất.', vd: 'Tổng đã vượt mục tiêu mà các số còn lại đều dương thì dừng, không cần thử tiếp.', loi: 'Chỉ kiểm tra ở bước cuối cùng, thành ra thử hết mọi cách.', src: ['wBack'] },
+    { t: 'Bài toán tám quân hậu', n: 'Đặt tám quân hậu lên bàn cờ sao cho không quân nào ăn được quân nào.', dung: 'Đặt từng hàng một. Mỗi hàng chỉ thử các cột còn an toàn.', vd: 'Hai quân đầu đã ăn nhau thì bỏ ngay, không cần đặt sáu quân còn lại.', loi: 'Quên kiểm tra đường chéo.', src: ['wBack'] },
+  ],
   baiToan: ['Cho một danh sách các món khác nhau. Liệt kê **mọi cách chọn** một số món, kể cả không chọn món nào.'],
   vao: [['[A, B]', '[A, B], [A], [B], []', '2 món, mỗi món lấy hoặc không: 2 × 2 = 4 cách']],
   file: 'tap-con.js', ma: m,

@@ -40,6 +40,11 @@ function run(a: number[], tong: number) {
 
 export default baiThuatToan({
   intro: 'Một hàng người xếp theo chiều cao, bạn cần chọn hai người có tổng chiều cao đúng 3 mét 30. Bắt đầu với người thấp nhất và người cao nhất: thiếu thì đổi người thấp, thừa thì đổi người cao.',
+  tu: [
+    { t: 'Hai con trỏ', n: 'Dùng hai vị trí di chuyển trên dãy để tìm cặp hoặc đoạn thỏa điều kiện mà không cần hai vòng lặp lồng nhau.', dung: 'Mỗi bước phải trả lời được: dời bên nào, và vì sao bỏ được các cặp còn lại?', vd: 'Tìm hai số có tổng bằng x trong dãy đã xếp: tổng nhỏ quá thì dời con trỏ trái sang phải.', loi: 'Dùng cách này cho dãy chưa sắp xếp khi tìm cặp có tổng cho trước.', src: ['us2p'] },
+    { t: 'Tính đơn điệu', n: 'Đi một hướng thì giá trị chỉ tăng hoặc chỉ giảm, không lên xuống thất thường.', dung: 'Đây là điều kiện để dời con trỏ mà không sợ bỏ sót.', vd: 'Dãy đã xếp tăng: dời con trỏ trái sang phải thì tổng không bao giờ giảm.', loi: 'Có số âm mà vẫn nghĩ đoạn dài hơn thì tổng lớn hơn.', src: ['us2p'] },
+    { t: 'Thời gian tuyến tính O(n)', n: 'Dữ liệu tăng gấp đôi thì thời gian cũng tăng khoảng gấp đôi.', dung: 'Đếm tổng số lần mỗi con trỏ di chuyển, đừng chỉ đếm số vòng lặp lồng nhau.', vd: 'Mỗi con trỏ đi tối đa n bước, nên tổng cộng vẫn là O(n).', loi: 'Thấy `while` nằm trong `for` là kết luận O(n²).', src: ['us2p', 'wBigO'] },
+  ],
   baiToan: ['Cho mảng **đã sắp xếp tăng dần** và một tổng. Tìm vị trí hai số cộng lại bằng tổng đó, không dùng thêm bộ nhớ.'],
   vao: [['[1, 3, 4, 6, 8, 11], tổng 10', '[2, 3]', '4 + 6 = 10'], ['[1, 2, 3], tổng 10', 'null', 'Cặp lớn nhất chỉ được 5']],
   file: 'hai-con-tro.js', ma: m,

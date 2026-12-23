@@ -64,6 +64,11 @@ function run(luoi: number[][], [h0, c0]: number[], [h1, c1]: number[]) {
 
 export default baiThuatToan({
   intro: 'Ném một viên sỏi xuống ao, sóng lan ra thành từng vòng tròn đều nhau. Chỗ nào gần thì sóng tới trước. BFS lan trên bản đồ đúng như sóng, nên lần đầu chạm đích luôn là đường ngắn nhất.',
+  tu: [
+    { t: 'Đi rộng trước (BFS)', n: 'Xem hết các đỉnh gần trước, rồi mới tới các đỉnh xa hơn.', dung: 'Dùng khi cần ít bước nhất và mọi bước tốn như nhau.', vd: 'Giống lửa cháy lan: mỗi nhịp, lửa lan sang mọi đỉnh kề.', loi: 'Dùng khi các đoạn đường dài ngắn khác nhau. Lúc đó cần Dijkstra.', src: ['cpBfs'] },
+    { t: 'Hàng đợi (queue)', n: 'Nơi chứa mà cái vào trước được lấy ra trước.', dung: 'BFS lấy đỉnh ở đầu hàng, thêm các đỉnh kề vào cuối hàng.', vd: 'Giống xếp hàng mua vé: tới trước được mua trước.', loi: 'Lấy ở cuối thay vì đầu, thế là thành đi sâu.', src: ['cpBfs'] },
+    { t: 'Đã ghé (visited)', n: 'Dấu ghi lại đỉnh nào đã được thêm vào hàng đợi.', dung: 'Đánh dấu ngay lúc thêm vào hàng, đừng đợi lúc lấy ra.', vd: 'Đồ thị có vòng A–B–C–A mà không đánh dấu thì đi mãi không dừng.', loi: 'Đánh dấu muộn, một đỉnh nằm trong hàng nhiều lần.', src: ['cpBfs'] },
+  ],
   baiToan: ['Bản đồ là một lưới, `0` là đường đi, `1` là tường. Mỗi bước đi được một ô theo bốn hướng. Tìm **số bước ít nhất** từ điểm đầu tới đích, hoặc -1 nếu không tới được.'],
   vao: [['Lưới 3 × 4 có tường ở giữa', '5', 'Phải vòng qua tường'], ['Đích bị tường bao kín', '-1', 'Không có đường']],
   file: 'bfs.js', ma: m,

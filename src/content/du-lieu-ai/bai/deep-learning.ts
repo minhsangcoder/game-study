@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Nhận ra mặt người trong ảnh thì dễ với bạn, nhưng thử viết quy tắc cho máy xem: mắt cách nhau bao nhiêu, bóng đổ hướng nào? Mạng nơ-ron tự tìm quy tắc đó từ ví dụ.',
   src: ['b3b1', 'fastai'],
+  tu: [
+    { t: 'Xuống dốc theo độ nghiêng (gradient descent)', n: 'Cách chỉnh tham số từng bước nhỏ theo hướng làm sai số giảm nhanh nhất.', dung: 'Theo dõi đường sai số khi dạy: nó phải đi xuống.', vd: 'Giống người lạc trên núi trong sương mù: không thấy đường, chỉ dò chỗ dốc xuống nhất dưới chân rồi bước. Ý này thường được ghi cho Cauchy, năm 1847.', loi: 'Nghĩ lúc nào cũng tới được điểm thấp nhất.', src: ['wGd'] },
+    { t: 'Tốc độ học (learning rate)', n: 'Con số quyết định mỗi bước chỉnh dài bao nhiêu.', dung: 'Sai số nhảy loạn thì giảm xuống. Sai số giảm rất chậm thì tăng lên.', vd: 'Bước quá ngắn thì lâu tới nơi, bước quá dài thì nhảy qua đáy và có thể càng lúc càng xa.', loi: 'Đổi kiến trúc mạng trước khi thử chỉnh số này.', src: ['wGd', 'gMl'] },
+    { t: 'Lan truyền ngược (backpropagation)', n: 'Cách tính xem mỗi trọng số góp bao nhiêu vào sai số, đi ngược từ kết quả về đầu vào.', dung: 'Thư viện tự làm phần này. Bạn cần biết nó để hiểu khi mạng không học được.', vd: 'Đi xuôi để đoán và tính sai số, rồi đi ngược để chỉnh từng trọng số.', loi: 'Trong PyTorch, quên xóa gradient cũ trước mỗi bước.', src: ['gMl', 'skNn'] },
+    { t: 'Học chuyển tiếp (transfer learning)', n: 'Dùng lại điều mô hình đã học ở việc này cho một việc gần giống.', dung: 'Có ít dữ liệu thì bắt đầu từ mô hình đã học sẵn.', vd: 'Mô hình đã biết nhận ra ô tô thì học nhận ra xe tải nhanh hơn.', loi: 'Dạy từ đầu với vài trăm tấm ảnh.', src: ['wTransfer'] },
+  ],
   lecture: [
     { k: 'h', t: 'Mạng nơ-ron trong 5 phút' },
     { k: 'list', items: [

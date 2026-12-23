@@ -44,7 +44,7 @@ const course: Course = {
     fastcheck: { t: 'fast-check', u: 'https://fast-check.dev' },
     stryker: { t: 'Stryker Mutator', u: 'https://stryker-mutator.io' },
     gitGloss: { t: 'Git – Glossary', u: 'https://git-scm.com/docs/gitglossary' },
-    coreutils: { t: 'GNU Coreutils – File permissions', u: 'https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html' },
+    coreutils: { t: 'Linux man-pages – chmod(1)', u: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
     bashMan: { t: 'GNU Bash Reference Manual', u: 'https://www.gnu.org/software/bash/manual/bash.html' },
     manSig: { t: 'Linux man-pages – signal(7)', u: 'https://man7.org/linux/man-pages/man7/signal.7.html' },
     wSsh: { t: 'Wikipedia – Secure Shell', u: 'https://en.wikipedia.org/wiki/Secure_Shell' },

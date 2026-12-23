@@ -50,6 +50,11 @@ function run(goc: number[]) {
 
 export default baiThuatToan({
   intro: 'Xếp hàng theo chiều cao mà mỗi người chỉ được so với người đứng cạnh: cao hơn thì đổi chỗ. Đi hết hàng một lượt, người cao nhất chắc chắn về cuối hàng, như bọt khí nổi lên mặt nước.',
+  tu: [
+    { t: 'Sắp xếp nổi bọt', n: 'Đi qua dãy nhiều lượt, thấy hai số cạnh nhau sai thứ tự thì đổi chỗ.', dung: 'Dùng để học cách nghĩ. Làm thật thì dùng hàm sắp xếp có sẵn.', vd: 'Donald Knuth viết rằng nó gần như chẳng có gì đáng dùng, ngoài cái tên dễ nhớ.', loi: 'Mang vào sản phẩm thật với danh sách dài.', src: ['wBubble'] },
+    { t: 'Sắp xếp ổn định', n: 'Hai phần tử bằng nhau vẫn giữ thứ tự ban đầu.', dung: 'Cần khi sắp xếp theo nhiều tiêu chí, lần lượt từng cái.', vd: 'Xếp học sinh theo tên, rồi xếp ổn định theo lớp: trong mỗi lớp, tên vẫn theo thứ tự.', loi: 'So bằng `>=` thay vì `>` là mất tính ổn định.', src: ['wSort', 'wBubble'] },
+    { t: 'Dừng sớm', n: 'Một lượt đi qua mà không đổi chỗ lần nào thì dãy đã xong, dừng luôn.', dung: 'Đặt một biến ghi lại có đổi chỗ hay không ở mỗi lượt.', vd: 'Dãy đã xếp sẵn thì chỉ cần đi một lượt.', loi: 'Quên đặt lại biến này ở đầu mỗi lượt.', src: ['wBubble'] },
+  ],
   baiToan: ['Sắp xếp một mảng số theo thứ tự tăng dần, chỉ dùng phép so và đổi chỗ hai số đứng cạnh nhau.'],
   vao: [['[5, 2, 8, 1, 4]', '[1, 2, 4, 5, 8]', 'Tăng dần']],
   file: 'noi-bot.js', ma: m,

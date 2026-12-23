@@ -38,6 +38,11 @@ function run(a: number[]) {
 
 export default baiThuatToan({
   intro: 'Cửa hàng ghi lãi lỗ mỗi ngày: có ngày lãi, có ngày lỗ. Chuỗi ngày liền nhau nào lãi nhiều nhất? Nếu tổng tính tới hôm qua đang âm, kéo nó theo chỉ làm hôm nay tệ hơn.',
+  tu: [
+    { t: 'Bài toán dãy con lớn nhất', n: 'Tìm đoạn liền nhau có tổng lớn nhất.', dung: 'Chỉ khó khi có cả số âm và số dương. Toàn số không âm thì lấy cả dãy.', vd: 'Dãy −2, 1, −3, 4, −1, 2, 1, −5, 4 có đoạn tốt nhất là 4, −1, 2, 1, tổng 6.', loi: 'Quên hỏi có được chọn đoạn rỗng không.', src: ['wKad', 'cpKad'] },
+    { t: 'Thuật toán Kadane', n: 'Đi một lượt, luôn giữ tổng của đoạn tốt nhất kết thúc ở vị trí hiện tại.', dung: 'Phần đang cộng dồn mà âm thì bỏ, bắt đầu lại từ số tiếp theo.', vd: 'Theo Wikipedia, Jay Kadane nghĩ ra cách này trong khoảng một phút khi nghe trình bày bài toán. Trước đó đã có cách O(n²) và O(n log n).', loi: 'Đặt kết quả ban đầu bằng 0, nên dãy toàn số âm trả về sai.', src: ['wKad', 'cpKad'] },
+    { t: 'Cấu trúc con tối ưu', n: 'Lời giải tốt nhất của bài lớn được ghép từ lời giải tốt nhất của bài nhỏ.', dung: 'Thấy dấu hiệu này thì nghĩ tới quy hoạch động.', vd: 'Đoạn tốt nhất kết thúc ở vị trí i lấy từ đoạn tốt nhất kết thúc ở i − 1. Vì vậy Kadane được coi là ví dụ đơn giản của quy hoạch động.', loi: 'Lẫn “tốt nhất kết thúc ở đây” với “tốt nhất từ trước tới giờ”.', src: ['wKad', 'wDp'] },
+  ],
   baiToan: ['Cho mảng số có thể âm. Tìm **tổng lớn nhất của một đoạn liên tiếp** có ít nhất một phần tử.'],
   vao: [['[-2, 1, -3, 4, -1, 2, 1, -5, 4]', '6', 'Đoạn [4, -1, 2, 1]'], ['[-3, -1, -2]', '-1', 'Toàn số âm thì lấy số ít âm nhất']],
   file: 'kadane.js', ma: m,

@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Xuất dữ liệu chấm công từ app nội bộ công ty ra rồi phân tích "ai đi muộn nhiều nhất, tháng nào doanh số cửa hàng cao nhất", hay phân tích dữ liệu người chơi để cân bằng game. Đây cũng là nền cho Machine Learning.',
   src: ['pandas', 'kaggle', 'pandas3'],
+  tu: [
+    { t: 'Tính theo nhóm (groupby)', n: 'Chia dữ liệu thành nhóm, tính trên từng nhóm, rồi ghép kết quả lại.', dung: 'Tự hỏi: chia theo cột nào, tính gì, muốn mỗi nhóm một dòng hay giữ nguyên số dòng?', vd: '`df.groupby("the_loai")["gia"].mean()` cho giá trung bình của từng thể loại sách.', loi: 'Quên rằng mặc định các dòng trống ở cột chia nhóm bị bỏ.', src: ['pdGroup'] },
+    { t: 'Lan kích thước (broadcasting)', n: 'Cách NumPy tính giữa hai mảng khác kích thước mà không cần vòng lặp trong Python.', dung: 'So kích thước từ phải sang trái: mỗi cặp phải bằng nhau, hoặc một bên là 1.', vd: '`np.array([1, 2, 3]) * 2` nhân cả mảng với một số, ra `[2, 4, 6]`.', loi: 'Hai mảng lệch chiều mà vẫn tính được, cho ra bảng to ngoài ý muốn.', src: ['npBroad'] },
+    { t: 'Ghép nhiều với nhiều', n: 'Khi khóa lặp lại ở cả hai bảng, `merge` tạo ra mọi cặp có thể.', dung: 'Thêm `validate="one_to_many"` để pandas báo lỗi khi khóa lặp ngoài dự tính.', vd: 'Khóa A có 2 dòng bên trái và 3 dòng bên phải thì ra 6 dòng.', loi: 'Ghép xong không so lại số dòng, rồi tổng doanh thu bị nhân lên.', src: ['pdMerge'] },
+  ],
   lecture: [
     { k: 'h', t: 'NumPy: tính toán trên cả mảng' },
     { k: 'ma', l: [

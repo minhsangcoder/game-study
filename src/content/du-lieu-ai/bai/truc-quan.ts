@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Chủ cửa hàng không đọc bảng 1.000 dòng, họ cần một dashboard nhìn 5 giây là biết tháng này bán tốt hay tệ. Game designer cũng đọc biểu đồ để biết màn nào người chơi bỏ cuộc nhiều.',
   src: ['kaggle', 'streamlit', 'cleveland', 'anscombe'],
+  tu: [
+    { t: 'Bộ tứ Anscombe', n: 'Bốn bộ số có trung bình, phương sai và tương quan gần như nhau, nhưng vẽ ra thì khác hẳn.', dung: 'Vẽ dữ liệu ra xem trước khi tin vào con số tóm tắt.', vd: 'Cả bốn bộ đều có trung bình x là 9, trung bình y là 7,5, tương quan 0,816. Francis Anscombe công bố năm 1973.', loi: 'Chỉ gửi bảng trung bình cho người ra quyết định.', src: ['wAnscombe', 'anscombe'] },
+    { t: 'Mốc 0 của biểu đồ cột', n: 'Độ dài cột thể hiện giá trị, nên trục thường phải bắt đầu từ 0.', dung: 'Muốn làm rõ thay đổi nhỏ thì đổi sang biểu đồ đường, đừng cắt trục cột.', vd: 'Trục bắt đầu từ 95: cột 100 trông cao gấp năm lần cột 96, dù chỉ hơn khoảng 4%.', loi: 'Áp dụng máy móc cho nhiệt độ độ C, nơi số 0 chỉ là quy ước.', src: ['wBar'] },
+    { t: 'Thang màu', n: 'Cách gán màu cho giá trị. Dữ liệu có thứ tự dùng một màu nhạt tới đậm, dữ liệu có mốc giữa dùng hai màu tỏa ra.', dung: 'Các nhóm không có thứ tự thì dùng những màu khác hẳn nhau.', vd: 'Lãi và lỗ có mốc giữa là 0, nên dùng hai màu tỏa ra từ 0. Số khách thì dùng một màu đậm dần.', loi: 'Dùng bảy sắc cầu vồng cho dữ liệu có thứ tự.', src: ['mplCmap'] },
+  ],
   lecture: [
     { k: 'h', t: 'Chọn biểu đồ theo câu hỏi' },
     { k: 'bang', head: ['Câu hỏi', 'Biểu đồ'], rows: [

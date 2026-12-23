@@ -42,6 +42,11 @@ function run(menhGia: number[], tien: number) {
 
 export default baiThuatToan({
   intro: 'Bạn tính 1 + 1 + 1 + 1 + 1 ra 5. Thêm một số 1 nữa, bạn trả lời ngay là 6 mà không đếm lại từ đầu, vì đã nhớ kết quả cũ. Quy hoạch động là nhớ câu trả lời của bài nhỏ để ghép ra bài lớn.',
+  tu: [
+    { t: 'Quy hoạch động', n: 'Chia bài toán thành các bài nhỏ, mỗi bài nhỏ chỉ giải một lần rồi lưu kết quả.', dung: 'Viết bằng lời trước: `dp[i]` nghĩa là gì? Rồi mới tìm công thức.', vd: 'Richard Bellman phát triển cách này trong thập niên 1950.', loi: 'Viết công thức khi chưa nói rõ được `dp[i]` là gì.', src: ['cpDp', 'wDp'] },
+    { t: 'Bài toán con trùng nhau', n: 'Cùng một bài nhỏ xuất hiện nhiều lần khi giải bài lớn.', dung: 'Vẽ cây gọi hàm cho một ví dụ nhỏ, thấy nhánh lặp lại là dùng được.', vd: 'Tính số Fibonacci thứ 29 bằng đệ quy thường cần hơn một triệu lần gọi. Lưu kết quả lại thì chỉ còn 57.', loi: 'Lưu kết quả cho bài toán không có gì lặp, tốn bộ nhớ vô ích.', src: ['cpDp', 'wDp'] },
+    { t: 'Từ trên xuống và từ dưới lên', n: 'Từ trên xuống: đệ quy và lưu kết quả. Từ dưới lên: giải bài nhỏ nhất trước, điền dần vào bảng.', dung: 'Mới học thì bắt đầu bằng đệ quy có lưu, chạy đúng rồi mới chuyển sang bảng.', vd: 'Fibonacci từ dưới lên chỉ cần nhớ hai số gần nhất.', loi: 'Điền bảng sai thứ tự, dùng ô chưa được tính.', src: ['cpDp', 'wDp'] },
+  ],
   baiToan: ['Có vài mệnh giá tiền, mỗi loại dùng bao nhiêu tờ cũng được. Trả đúng một số tiền bằng **ít tờ nhất**. Không trả được thì trả về -1.'],
   vao: [['Tờ 1, 3, 4, trả 6', '2', '3 + 3. Lấy tờ lớn trước (4 + 1 + 1) lại tốn 3 tờ'], ['Tờ 2, 4, trả 5', '-1', 'Toàn số chẵn, không ghép ra số lẻ']],
   file: 'doi-tien.js', ma: m,

@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Dự đoán nhân viên có nguy cơ nghỉ việc, gợi ý sách cho khách, phát hiện người chơi gian lận, dự báo doanh số. Hiểu ML cũng giúp bạn biết khi nào không nên dùng ML (đa số bài toán quy tắc đơn giản làm tốt hơn).',
   src: ['sklearn', 'kaggle'],
+  tu: [
+    { t: 'Học vẹt (overfitting)', n: 'Mô hình nhớ luôn dữ liệu đã học nên điểm rất cao, gặp dữ liệu mới thì đoán kém.', dung: 'Luôn giữ riêng một phần dữ liệu để kiểm tra, không cho mô hình thấy khi học.', vd: 'Điểm lúc học 99%, điểm trên dữ liệu mới 70% là dấu hiệu rõ (số minh họa).', loi: 'Chấm điểm bằng chính dữ liệu đã dùng để dạy.', src: ['skCv'] },
+    { t: 'Rò rỉ dữ liệu (data leakage)', n: 'Lúc dạy mô hình lại dùng thông tin mà lúc dự đoán thật sẽ không có.', dung: 'Chia dữ liệu trước, rồi mới chuẩn hóa hay điền chỗ trống, và chỉ tính từ phần học.', vd: 'Đoán khách có hủy gói không mà lại dùng cột “lý do hủy” (ví dụ minh họa).', loi: 'Mừng vì điểm cao bất thường mà không nghi ngờ.', src: ['skPit'] },
+    { t: 'Độ chính xác (precision) và độ bao phủ (recall)', n: 'Precision: trong những cái mô hình báo “có”, bao nhiêu là đúng. Recall: trong những cái thật sự “có”, mô hình tìm ra bao nhiêu.', dung: 'Bỏ sót nguy hiểm thì ưu tiên recall. Báo nhầm gây phiền thì ưu tiên precision.', vd: '8 người bệnh, mô hình tìm ra 6 và báo nhầm 1 người khỏe. Precision là 6/7, recall là 6/8.', loi: 'Chỉ nhìn tỷ lệ đúng chung khi một nhóm rất hiếm.', src: ['skEval', 'wConf'] },
+  ],
   lecture: [
     { k: 'h', t: 'ML là gì, nói bằng một câu' },
     { k: 'p', t: 'Lập trình thường: bạn viết **quy tắc**, máy áp dụng lên dữ liệu ra kết quả. ML: bạn đưa **dữ liệu + kết quả đúng**, máy tự tìm ra quy tắc (gọi là **mô hình**).' },

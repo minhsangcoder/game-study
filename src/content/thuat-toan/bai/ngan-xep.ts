@@ -38,6 +38,11 @@ function run(s: string) {
 
 export default baiThuatToan({
   intro: 'Chồng đĩa trong bếp: đĩa đặt lên sau cùng được lấy ra đầu tiên. Ngoặc trong code cũng vậy, ngoặc mở sau cùng phải được đóng trước.',
+  tu: [
+    { t: 'Ngăn xếp (stack)', n: 'Nơi chứa mà cái vào sau cùng được lấy ra đầu tiên.', dung: 'Bài toán có “mở rồi đóng” hoặc “quay lại bước trước” thì thử ngăn xếp.', vd: 'Giống chồng đĩa: đặt lên trên, lấy từ trên.', loi: 'Dùng `shift()` để lấy. Đó là lấy ở đầu, thành hàng đợi.', src: ['wStack'] },
+    { t: 'Đẩy và lấy (push, pop)', n: 'Push thêm vào trên cùng, pop lấy cái trên cùng ra. Cả hai đều O(1).', dung: 'Kiểm tra rỗng trước khi pop.', vd: 'Kiểm tra ngoặc: gặp `(` thì push, gặp `)` thì pop và so có khớp không.', loi: 'Duyệt hết chuỗi rồi mà quên xem ngăn xếp còn sót gì không.', src: ['wStack'] },
+    { t: 'Ngăn xếp lời gọi (call stack)', n: 'Nơi chương trình nhớ hàm nào đang gọi hàm nào để biết đường quay về.', dung: 'Đọc báo lỗi thì xem danh sách hàm này để biết lỗi đến từ đâu.', vd: 'Đệ quy không có điểm dừng làm nó đầy, chương trình báo lỗi tràn ngăn xếp.', loi: 'Tăng giới hạn thay vì sửa điểm dừng.', src: ['wStack', 'wRec'] },
+  ],
   baiToan: ['Cho một chuỗi chỉ gồm các ký tự `( ) [ ] { }`. Kiểm tra mọi ngoặc có được đóng **đúng loại và đúng thứ tự** hay không.'],
   vao: [['`{[()]}`', 'true', 'Mở sau, đóng trước'], ['`([)]`', 'false', 'Ngoặc tròn đóng khi ngoặc vuông còn mở'], ['`((`', 'false', 'Còn hai ngoặc chưa đóng']],
   file: 'kiem-tra-ngoac.js', ma: m,

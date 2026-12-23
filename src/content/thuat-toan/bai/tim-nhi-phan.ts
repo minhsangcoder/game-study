@@ -48,6 +48,11 @@ function run(a: number[], can: number) {
 
 export default baiThuatToan({
   intro: 'Bạn mở từ điển giấy tìm chữ “M”: lật vào giữa, thấy chữ “K”, thế là bỏ hẳn nửa trước. Tìm kiếm nhị phân làm đúng như vậy với một mảng đã sắp xếp.',
+  tu: [
+    { t: 'Tìm nhị phân', n: 'Tìm trong dãy đã sắp xếp bằng cách mỗi lần bỏ đi một nửa.', dung: 'Hỏi trước: dữ liệu đã sắp xếp chưa? Chưa thì phải sắp xếp, hoặc dùng cách khác.', vd: 'Dãy 1.000.000 số chỉ cần khoảng 20 lần so sánh, vì 2 mũ 20 lớn hơn một triệu.', loi: 'Dùng trên dãy chưa sắp xếp: không báo lỗi, chỉ trả lời sai.', src: ['cpBin'] },
+    { t: 'Tìm lần lượt', n: 'Xem từng phần tử từ đầu tới cuối, tốn O(n).', dung: 'Dãy ngắn, hoặc chỉ tìm một lần trên dãy chưa sắp xếp thì cách này là đủ.', vd: 'Tìm một tên trong danh sách 10 người thì cứ đọc từ trên xuống.', loi: 'Sắp xếp cả dãy chỉ để tìm đúng một lần.', src: ['cpBin'] },
+    { t: 'Điều luôn đúng trong vòng lặp (bất biến)', n: 'Một câu luôn đúng ở mỗi vòng lặp, dùng để chắc rằng code không sai.', dung: 'Viết ra thành ghi chú ngay trên vòng lặp, rồi kiểm tra từng dòng có giữ nó không.', vd: 'Với tìm nhị phân: “nếu số cần tìm có trong dãy thì nó nằm giữa trái và phải”.', loi: 'Tính giữa bằng `(l + r) / 2` ở ngôn ngữ có số nguyên giới hạn. Lỗi tràn số này nằm trong JDK của Java khoảng 9 năm.', src: ['cpBin'] },
+  ],
   baiToan: ['Cho mảng số **đã sắp xếp tăng dần** và một số cần tìm. Trả về vị trí của số đó, hoặc -1 nếu không có.'],
   vao: [['[2, 5, 8, 12, 16, 23, 38, 56], tìm 23', '5', 'Số 23 nằm ở ô số 5 (đếm từ 0)'], ['[2, 5, 8, 12], tìm 7', '-1', 'Không có số 7']],
   file: 'tim-nhi-phan.js', ma: m,

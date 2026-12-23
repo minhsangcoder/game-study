@@ -47,6 +47,11 @@ function run(goc: Nut) {
 
 export default baiThuatToan({
   intro: 'Thư mục chứa thư mục con, trong thư mục con lại có thư mục con nữa. Muốn xem hết, bạn mở một nhánh tới tận cùng rồi quay ra mở nhánh kế. Duyệt cây bằng đệ quy đúng là như vậy.',
+  tu: [
+    { t: 'Cây tìm kiếm nhị phân', n: 'Cây mà số ở mỗi nút lớn hơn mọi số bên trái và nhỏ hơn mọi số bên phải.', dung: 'Tìm thì so với nút hiện tại rồi rẽ trái hoặc phải.', vd: 'Cây cân bằng thì tìm tốn O(log n). Cây lệch hẳn một bên thì tốn O(n), như danh sách.', loi: 'Thêm số đã xếp sẵn vào cây thường, cây thành một đường thẳng.', src: ['wBst'] },
+    { t: 'Duyệt trước, giữa, sau', n: 'Ba thứ tự đi qua cây, khác nhau ở lúc ghé nút gốc: trước, giữa, hay sau hai nhánh con.', dung: 'Chép cây thì duyệt trước. Lấy số theo thứ tự thì duyệt giữa. Xóa cây thì duyệt sau.', vd: 'Duyệt giữa trên cây tìm kiếm cho ra các số tăng dần.', loi: 'Học thuộc tên mà không nhớ chữ “trước, giữa, sau” nói về nút gốc.', src: ['wTree'] },
+    { t: 'Đệ quy', n: 'Hàm tự gọi lại mình với bài toán nhỏ hơn, tới khi gặp trường hợp dừng.', dung: 'Viết trường hợp dừng trước tiên.', vd: 'Giai thừa: `0! = 1` là chỗ dừng, còn lại `n! = n × (n − 1)!`.', loi: 'Quên trường hợp nút rỗng.', src: ['wRec'] },
+  ],
   baiToan: ['**Cây nhị phân** gồm các nút, mỗi nút có nhiều nhất hai con: `trai` và `phai`. Hãy đi qua mọi nút theo thứ tự **trái, giữa, phải** và ghi lại giá trị.', 'Với **cây tìm kiếm nhị phân** (bên trái nhỏ hơn, bên phải lớn hơn), thứ tự này cho ra dãy tăng dần.'],
   vao: [['Gốc 8, con trái 3 (con 1 và 6), con phải 10', '[1, 3, 6, 8, 10]', 'Cây tìm kiếm nên ra dãy tăng dần'], ['null', '[]', 'Cây rỗng']],
   file: 'duyet-cay.js', ma: m,

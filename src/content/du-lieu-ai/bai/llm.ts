@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'AI viết code cho bạn mỗi ngày, rồi thỉnh thoảng bịa ra một hàm không tồn tại rất tự tin. Hiểu nó hoạt động ra sao, bạn sẽ biết khi nào nên tin và cách kiểm soát nó trong app của mình.',
   src: ['claude'],
+  tu: [
+    { t: 'Token', n: 'Mẩu nhỏ nhất mô hình xử lý: một từ, một phần của từ, hoặc một ký tự.', dung: 'Dùng công cụ đếm token để ước tính chi phí và độ dài, đừng đếm chữ.', vd: 'Một từ dài có thể bị cắt thành nhiều token.', loi: 'Lấy cách ước tính của tiếng Anh áp cho tiếng Việt.', src: ['clGloss'] },
+    { t: 'Cửa sổ ngữ cảnh', n: 'Lượng chữ mô hình nhìn lại được khi viết câu trả lời. Có thể coi là trí nhớ ngắn hạn của nó.', dung: 'Chỉ đưa phần liên quan, đặt rõ đâu là tài liệu, đâu là câu hỏi.', vd: 'Hỏi về một chương thì gửi chương đó, không gửi cả cuốn (ví dụ minh họa).', loi: 'Nghĩ mô hình nhớ cuộc trò chuyện hôm trước. Muốn nhớ thì app phải gửi lại.', src: ['clGloss'] },
+    { t: 'Bịa (hallucination)', n: 'Mô hình đưa ra thông tin sai nhưng nói như thật.', dung: 'Yêu cầu dẫn nguồn rồi tự mở nguồn ra kiểm tra.', vd: 'Năm 2023, luật sư trong vụ Mata v. Avianca nộp sáu án lệ do ChatGPT bịa ra và bị phạt 5.000 đô. Năm 2024, Air Canada phải bồi thường vì chatbot nói sai chính sách.', loi: 'Hỏi lại “có chắc không?” rồi tin câu trả lời.', src: ['wHallu'] },
+    { t: 'Tìm rồi mới trả lời (RAG)', n: 'Tìm đoạn tài liệu liên quan trước, đưa vào cùng câu hỏi, rồi mô hình mới trả lời.', dung: 'Trả lời sai thì xem lại bước tìm trước: đoạn đúng có được tìm ra không?', vd: 'Chatbot nội quy tìm đúng điều khoản rồi trả lời kèm trích dẫn. Tên RAG có từ một bài báo năm 2020.', loi: 'Nghĩ có RAG là hết bịa. Mô hình vẫn có thể hiểu sai đoạn đúng.', src: ['wRag', 'clGloss'] },
+  ],
   lecture: [
     { k: 'h', t: 'LLM hoạt động thế nào' },
     { k: 'list', num: true, items: [

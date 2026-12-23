@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Mỗi đêm gom dữ liệu bán hàng từ cửa hàng, file Excel của kế toán và log web về một chỗ để làm báo cáo. Làm tay thì mất công và sai, pipeline làm tự động.',
   src: ['duckdb', 'dbt'],
+  tu: [
+    { t: 'ETL và ELT', n: 'ETL là lấy dữ liệu ra, biến đổi, rồi nạp vào kho. ELT nạp vào kho trước rồi mới biến đổi ở đó.', dung: 'Kho đủ mạnh thì ELT tiện hơn: còn giữ bản gốc, sai thì tính lại.', vd: 'Kho trên cloud như Snowflake và BigQuery biến đổi dữ liệu thô bằng SQL ngay trong kho.', loi: 'Biến đổi xong rồi bỏ luôn dữ liệu gốc.', src: ['wEtl'] },
+    { t: 'Bảng sự kiện (fact)', n: 'Bảng ghi việc đã xảy ra, gồm các con số đo được và khóa nối sang bảng khác.', dung: 'Chốt trước: một dòng là gì? Một đơn hàng hay một món trong đơn?', vd: '`Fact_Sales` có ngày, cửa hàng, sản phẩm và số lượng bán.', loi: 'Trộn dòng theo ngày với dòng theo tháng trong một bảng.', src: ['wStar'] },
+    { t: 'Bảng mô tả (dimension)', n: 'Bảng ghi đặc điểm để lọc và chia nhóm: tên, loại, nơi chốn, thời gian.', dung: 'Cột nào hay dùng để hỏi “theo …” thì đặt ở đây.', vd: 'Muốn biết số TV bán theo hãng và nước trong năm 1997: lọc ở bảng ngày và bảng sản phẩm, cộng ở `Fact_Sales`.', loi: 'Chép tên sản phẩm vào từng dòng bán hàng.', src: ['wStar'] },
+  ],
   lecture: [
     { k: 'h', t: 'ETL và ELT' },
     { k: 'list', items: [

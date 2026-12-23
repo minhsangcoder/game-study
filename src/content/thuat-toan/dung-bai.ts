@@ -1,5 +1,5 @@
 // Khung chung của các bài thuật toán: đọc code có nhãn dòng, ghi từng bước chạy, và dựng bài học theo cùng một bố cục.
-import type { Algo, ArrayView, Block, ChipView, Exercise, Note, Step, Unit, View } from '../types';
+import type { Algo, ArrayView, Block, ChipView, Exercise, Note, Step, Term, Unit, View } from '../types';
 
 /** Code của một thuật toán. Cuối dòng ghi @nhãn để bước chạy và câu hỏi trỏ vào dòng đó mà không phải đếm số dòng. */
 export interface Ma {
@@ -48,6 +48,7 @@ export const mang = (a: readonly (string | number)[], o: Omit<ArrayView, 'k' | '
 export const hang = (t: string, a: readonly (string | number)[], tone?: ChipView['tone']): ChipView => ({ k: 'hang', t, a: [...a], tone });
 
 interface Bai {
+  tu: Term[];                     // thuật ngữ, hiện trước bài
   intro: string;
   baiToan: string[];              // đề bài
   vao: [vao: string, ra: string, vi: string][];
@@ -98,6 +99,7 @@ export const baiThuatToan = (b: Bai): Unit => ({
     ] },
   ],
   nho: b.nho,
+  tu: b.tu,
   notes: b.notes,
   ex: b.ex,
 });

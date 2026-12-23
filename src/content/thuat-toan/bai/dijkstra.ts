@@ -64,6 +64,12 @@ const haiChieu = (ds: [string, string, number][]): Ke => { const k: Ke = {}; for
 
 export default baiThuatToan({
   intro: 'App bản đồ không chọn đường ít ngã rẽ nhất mà chọn đường nhanh nhất. Đi ba đoạn đường vắng có thể nhanh hơn một đoạn kẹt xe. Dijkstra là thuật toán nền cho kiểu câu hỏi này.',
+  tu: [
+    { t: 'Trọng số', n: 'Con số gắn với mỗi cạnh, như chi phí, độ dài hoặc sức chứa.', dung: 'Dijkstra đòi mọi trọng số không âm.', vd: 'Trên bản đồ, trọng số là số km hoặc số phút của mỗi đoạn đường.', loi: 'Dùng trọng số âm, ví dụ “được giảm giá”, rồi nhận kết quả sai.', src: ['wGraph'] },
+    { t: 'Thuật toán Dijkstra', n: 'Tìm đường ngắn nhất từ một điểm tới mọi điểm khác, mỗi lần chốt điểm gần nhất chưa chốt.', dung: 'Lưu thêm điểm đứng trước để in lại được đường đi.', vd: 'Edsger Dijkstra, nhà khoa học máy tính người Hà Lan, mô tả thuật toán này năm 1959.', loi: 'Chốt một điểm ngay khi thấy nó lần đầu, thay vì khi lấy nó ra.', src: ['cpDij'] },
+    { t: 'Nới (relax)', n: 'Thử xem đi vòng qua điểm vừa chốt có ngắn hơn đường đang biết không, ngắn hơn thì cập nhật.', dung: 'Viết một dòng: nếu `d[u] + w < d[v]` thì `d[v] = d[u] + w`.', vd: 'Đang biết tới B mất 10. Qua A mất 3, từ A tới B mất 4, vậy sửa B thành 7.', loi: 'Cập nhật khoảng cách mà quên cập nhật điểm đứng trước.', src: ['cpDij'] },
+    { t: 'Hàng đợi ưu tiên', n: 'Hàng đợi mà cái có mức ưu tiên cao nhất được lấy ra trước, không theo thứ tự vào.', dung: 'Dijkstra lấy điểm có khoảng cách nhỏ nhất. Gặp bản ghi cũ thì bỏ qua.', vd: 'Dùng đống nhị phân thì thêm và lấy đều tốn O(log n).', loi: 'Quên rằng `heapq` của Python lấy số nhỏ nhất trước.', src: ['wPq'] },
+  ],
   baiToan: ['Cho các điểm nối nhau bằng đường có **giá** (thời gian, tiền, độ dài), không giá nào âm. Tìm giá rẻ nhất từ một điểm tới **mọi** điểm khác.'],
   vao: [['A–B giá 4, A–C giá 1, C–B giá 2', 'A: 0, C: 1, B: 3', 'Tới B qua C chỉ tốn 1 + 2 = 3, rẻ hơn đi thẳng 4']],
   file: 'dijkstra.js', ma: m,

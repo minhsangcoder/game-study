@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Với game designer đây là kỹ năng số 1: tỉ lệ rơi đồ, gacha, chí mạng, độ khó. Với web: A/B test xem giao diện mới có thật sự tốt hơn không.',
   src: ['khan'],
+  tu: [
+    { t: 'Trung vị (median)', n: 'Giá trị nằm giữa khi xếp dữ liệu từ nhỏ đến lớn. Số phần tử chẵn thì lấy trung bình hai số ở giữa.', dung: 'Có vài số quá lớn hoặc quá nhỏ thì dùng trung vị thay cho trung bình.', vd: 'Dãy 1, 2, 2, 2, 3, 14 có trung vị là 2, còn trung bình là 4, lớn hơn gần hết các số trong dãy.', loi: 'Chỉ báo trung bình khi nói về thu nhập, vì vài người rất giàu kéo con số lên.', src: ['wMedian'] },
+    { t: 'Giá trị p (p-value)', n: 'Giả sử thật ra không có khác biệt, đây là xác suất gặp kết quả ít nhất cũng lệch như kết quả bạn thấy.', dung: 'Báo kèm độ lớn của khác biệt và khoảng tin cậy, đừng báo mỗi p.', vd: 'Hiệp hội Thống kê Mỹ (2016) nhắc: p không cho biết khác biệt lớn cỡ nào hay quan trọng ra sao.', loi: 'Đọc p = 0,03 thành “97% là tôi đúng”.', src: ['wPval'] },
+    { t: 'Khoảng tin cậy', n: 'Khoảng tính từ mẫu. Làm lại việc lấy mẫu nhiều lần, khoảng 95% số khoảng tính ra sẽ chứa giá trị thật.', dung: 'Khoảng càng rộng thì càng chưa chắc. Muốn hẹp lại thì lấy thêm mẫu.', vd: 'Hỏi 100 khách thì khoảng rộng, hỏi 1.000 khách thì khoảng hẹp hơn (ví dụ minh họa).', loi: 'Nói “95% dữ liệu nằm trong khoảng này”.', src: ['wCi'] },
+  ],
   lecture: [
     { k: 'h', t: 'Thống kê mô tả' },
     { k: 'list', items: [

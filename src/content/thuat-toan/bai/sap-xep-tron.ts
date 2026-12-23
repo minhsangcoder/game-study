@@ -56,6 +56,11 @@ function run(goc: number[]) {
 
 export default baiThuatToan({
   intro: 'Hai người mỗi người cầm một chồng bài thi đã xếp theo điểm. Gộp thành một chồng rất dễ: nhìn hai tờ trên cùng, lấy tờ điểm thấp hơn, lặp lại. Sắp xếp trộn dùng đúng mẹo đó, và để có hai chồng đã xếp thì nó tự chia nhỏ mãi.',
+  tu: [
+    { t: 'Sắp xếp trộn', n: 'Chia dãy làm hai, sắp xếp từng nửa, rồi trộn hai nửa lại.', dung: 'Chọn khi cần ổn định, hoặc khi cần chắc chắn không bao giờ chậm tới O(n²).', vd: 'John von Neumann nghĩ ra năm 1945.', loi: 'Quên chép phần còn dư khi một nửa đã hết.', src: ['wMerge'] },
+    { t: 'Chia để trị', n: 'Chia bài toán thành các phần nhỏ cùng loại, giải từng phần rồi ghép lại.', dung: 'Hỏi hai câu: chia thế nào, và ghép tốn bao nhiêu?', vd: 'Dãy 8 số chia thành 4 và 4, rồi 2 và 2, rồi từng số. Chỉ có 3 tầng chia.', loi: 'Chia lệch một bên gần hết, nên số tầng tăng vọt.', src: ['wMerge'] },
+    { t: 'Bộ nhớ phụ', n: 'Chỗ trống cần thêm ngoài dữ liệu ban đầu.', dung: 'Dữ liệu rất lớn thì tính cả bộ nhớ, đừng chỉ tính thời gian.', vd: 'Trộn trên mảng thường cần thêm O(n). Trên danh sách liên kết chỉ cần nối lại các nút.', loi: 'Tạo mảng mới ở mỗi lần gọi mà không để ý.', src: ['wMerge', 'wSort'] },
+  ],
   baiToan: ['Sắp xếp một mảng tăng dần trong O(n log n), **kể cả ở trường hợp xấu nhất**.'],
   vao: [['[6, 3, 8, 1, 5]', '[1, 3, 5, 6, 8]', 'Tăng dần']],
   file: 'sap-xep-tron.js', ma: m,

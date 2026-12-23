@@ -47,6 +47,11 @@ function run(a: number[], tong: number) {
 
 export default baiThuatToan({
   intro: 'Khách có thẻ quà tặng 100 nghìn và muốn mua đúng hai cuốn sách cho vừa hết thẻ. So từng cặp thì lâu. Nhớ lại những giá đã xem thì chỉ cần đi qua kệ một lần.',
+  tu: [
+    { t: 'Hàm băm', n: 'Hàm đổi khóa thành một con số, dùng làm vị trí trong bảng.', dung: 'Khóa phải không đổi trong lúc nằm trong bảng.', vd: 'Trong Python, chuỗi và số làm khóa của `dict` được, còn danh sách thì không.', loi: 'Dùng đối tượng làm khóa `Map` trong JavaScript rồi mong hai đối tượng giống nội dung là một.', src: ['wHash'] },
+    { t: 'Va chạm (collision)', n: 'Hai khóa khác nhau rơi vào cùng một ô.', dung: 'Thư viện tự xử lý. Bạn chỉ cần nhớ nó là lý do trường hợp xấu nhất chậm.', vd: 'Một cách xử lý là mỗi ô giữ một danh sách. Cách khác là dò sang ô kế tiếp còn trống.', loi: 'Nghĩ va chạm làm mất dữ liệu.', src: ['wHash'] },
+    { t: 'Hệ số tải (load factor)', n: 'Số phần tử chia cho số ô.', dung: 'Tự viết bảng băm thì tăng số ô khi hệ số vượt mức.', vd: '12 phần tử trong 16 ô là 0,75. Với cách dò ô trống, mức tối đa chấp nhận được là khoảng 0,6 đến 0,75.', loi: 'Để bảng đầy dần mà không mở rộng, tra cứu ngày càng chậm.', src: ['wHash'] },
+  ],
   baiToan: ['Cho một mảng số và một tổng. Tìm **vị trí của hai số** cộng lại đúng bằng tổng đó. Đây là bài số 1 trên LeetCode, tên là Two Sum.'],
   vao: [['[11, 4, 7, 2, 15], tổng 9', '[2, 3]', '7 + 2 = 9'], ['[3, 3], tổng 6', '[0, 1]', 'Hai số bằng nhau ở hai ô khác nhau vẫn được']],
   file: 'two-sum.js', ma: m,

@@ -54,6 +54,11 @@ function run(a: number[]) {
 
 export default baiThuatToan({
   intro: 'Trò chơi truy tìm kho báu: mỗi mẩu giấy ghi chỗ của mẩu tiếp theo. Muốn đi ngược từ kho báu về đầu, bạn phải sửa từng mẩu để nó chỉ về mẩu trước. Sửa mà chưa nhớ mẩu kế tiếp ở đâu là lạc luôn.',
+  tu: [
+    { t: 'Danh sách liên kết', n: 'Chuỗi các nút, mỗi nút giữ dữ liệu và chỉ tới nút kế tiếp.', dung: 'Hợp khi hay thêm bớt ở chỗ đã biết. Cần lấy theo số thứ tự thì dùng mảng.', vd: 'Muốn tới phần tử thứ 100 phải đi qua 99 nút trước đó.', loi: 'Nghĩ nó luôn nhanh hơn mảng. Duyệt mảng thường nhanh hơn trên máy thật.', src: ['wLinked'] },
+    { t: 'Nút (node)', n: 'Một mắt xích gồm dữ liệu và liên kết tới mắt xích sau.', dung: 'Vẽ ra giấy: ô vuông là nút, mũi tên là liên kết. Sửa từng mũi tên.', vd: '`{ giaTri: 1, sau: { giaTri: 2, sau: null } }`', loi: 'Đổi `sau` trước khi lưu lại nút kế tiếp, mất luôn phần đuôi.', src: ['wLinked'] },
+    { t: 'Đầu danh sách (head)', n: 'Nút đầu tiên. Giữ được nó là giữ được cả danh sách.', dung: 'Sau khi đảo, nút cuối cũ trở thành đầu mới, nhớ trả về nút này.', vd: 'Đảo 1 → 2 → 3 thì đầu mới là 3.', loi: 'Trả về đầu cũ, chỉ còn đúng một phần tử.', src: ['wLinked'] },
+  ],
   baiToan: ['**Danh sách liên kết** gồm các nút, mỗi nút giữ một giá trị (`gt`) và mũi tên tới nút kế tiếp (`ke`). Nút cuối trỏ tới `null`. Hãy đảo ngược danh sách mà không tạo nút mới.'],
   vao: [['1 → 2 → 3 → 4', '4 → 3 → 2 → 1', 'Mọi mũi tên quay ngược lại'], ['null', 'null', 'Danh sách rỗng']],
   file: 'dao-danh-sach.js', ma: m,

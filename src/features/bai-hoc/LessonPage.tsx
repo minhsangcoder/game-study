@@ -89,7 +89,7 @@ export default function LessonPage() {
           {unit.tu && (
             <section className="stack" id="thuat-ngu">
               <h2>{t(['Thuật ngữ trong bài', 'Terms in this lesson'])}</h2>
-              <p className="muted small">{t(['Đọc lướt nghĩa trước. Bấm vào từ nào để xem thêm. Nghĩa và ví dụ có nguồn kèm theo, còn cách dùng và lỗi hay gặp là lời khuyên của bài.', 'Skim the meanings first, then open a term for more. Meanings and examples have sources; how-to-use and mistakes are this lesson’s advice.'])}</p>
+              <p className="muted small">{t(['Đọc lướt nghĩa trước. Bấm vào từ nào để xem thêm. Nghĩa, và ví dụ có tên thật hoặc năm tháng, lấy từ nguồn kèm theo. Đoạn code và tình huống nhỏ là minh họa. Cách dùng và lỗi hay gặp là lời khuyên của bài.', 'Skim the meanings first, then open a term for more. Meanings, and examples with real names or dates, come from the listed sources. Code snippets and small scenarios are illustrations. How to use and common mistakes are this lesson’s advice.'])}</p>
               <div className={css.terms}>
                 {unit.tu.map((x, i) => (
                   <details key={i}>
