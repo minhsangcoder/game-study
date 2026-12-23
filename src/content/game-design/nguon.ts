@@ -51,6 +51,7 @@ export const SOURCES: Record<string, Source> = {
   mini: { t: 'Supercell – Clash Mini ending development (3/2024)', u: 'https://supercell.com/en/news/clash-mini-ending-development/' },
   astro: { t: 'Game Developer – Fortnite’s Travis Scott gig: 12.3 million concurrent players (4/2020)', u: 'https://gamedeveloper.com/business/-i-fortnite-s-i-virtual-travis-scott-gig-attracted-a-record-12-3-million-concurrent-players' },
   aristotle: { t: 'Aristotle – Poetics, bản dịch S. H. Butcher (Project Gutenberg): chương 7, 9', u: 'https://gutenberg.org/files/1974/1974-h/1974-h.htm' },
+  spine: { t: 'NPR – Meet the creator of the Story Spine (phỏng vấn Kenn Adams, 6/2026)', u: 'https://www.wfae.org/npr-arts-life/2026-06-23/meet-the-creator-of-the-story-spine-an-8-sentence-tool-to-create-and-analyze-stories' },
   coats: { t: 'Emma Coats – 22 lời khuyên kể chuyện, đăng trên Twitter (Gizmodo tổng hợp, 2012)', u: 'https://gizmodo.com/5916970/the-22-rules-of-storytelling-according-to-pixar' },
   oh: { t: 'Gabriel Oh – Kishōtenketsu and its potential applications to prose writing (TEXT, tập 29 số 2, 2025)', u: 'https://textjournal.scholasticahq.com/article/146391-kishotenketsu-and-its-potential-applications-to-prose-writing/attachment/308900.pdf' },
   vogler: { t: 'Christopher Vogler – A Practical Guide to The Hero with a Thousand Faces (bản ghi nhớ gốc)', u: 'https://publish.obsidian.md/xybre/3.+Reference/Creative/Writing/_attachments/A+Practical+Guide+to+The+Hero+with+a+Thousand+Faces' },

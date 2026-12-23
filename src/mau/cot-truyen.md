@@ -22,7 +22,7 @@ Vy, 19 tuổi, trông hải đăng thay bà trong mùa bão, và phát hiện b�
 = cốt truyện, plot, story, synopsis, summary, tóm tắt, nội dung truyện
 Đèn hỏng ngay đêm đầu, **nên** Vy phải mở phòng kho của bà. **Nhưng** cầu dao đã bị dán ở nấc tắt. **Vì thế** Vy bắt đầu hỏi bác Tư, người luôn lảng chuyện tầng hầm.
 
-Kết thúc: trong đêm bão, Vy giữ đèn sáng tới sáng rồi chọn kể cho bà nghe đến đâu.
+Kết thúc: trong đêm bão, Vy phải chọn giữ đèn sáng hay rời đèn ra cứu thuyền bác Tư. Sáng hôm sau, Vy chọn kể cho bà nghe đến đâu.
 
 ## Nhân vật ‖ Characters
 ? Muốn gì, sợ gì, ý kiến mạnh, giọng nói. ‖ Wants, fears, strong opinions, voice.

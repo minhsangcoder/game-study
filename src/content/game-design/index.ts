@@ -43,7 +43,7 @@ const course: Course = {
       tint: 'yellow',
       units: [
         { id: 'u18', title: ['Kể chuyện qua lối chơi', 'Storytelling through play'], sub: ['Lựa chọn, nhánh, môi trường biết nói', 'Choices, branches, rooms that speak'] },
-        { id: 'u21', title: ['Cấu trúc cốt truyện', 'Plot structure'], sub: ['Ba hồi, Kishōtenketsu, hành trình anh hùng', 'Three acts, Kishōtenketsu, the hero’s journey'] },
+        { id: 'u21', title: ['Cấu trúc cốt truyện', 'Plot structure'], sub: ['Story Spine, sườn 12 bước, ba hồi, Kishōtenketsu', 'Story Spine, a 12-step skeleton, three acts, Kishōtenketsu'] },
         { id: 'u22', title: ['Nhân vật và lời thoại', 'Characters and dialogue'], sub: ['Ẩn ý, ba kiểu đáp, NPC có đời riêng', 'Subtext, three replies, NPCs with lives'] },
         { id: 'u23', title: ['Lựa chọn và nhánh', 'Choices and branches'], sub: ['Lựa chọn có chủ ý, hình dạng nhánh, storylet', 'Intentional choices, branching shapes, storylets'] },
         { id: 'u24', title: ['Kể qua không gian và hệ thống', 'Story through space and systems'], sub: ['Căn phòng đọc được, luật chơi không nói ngược', 'Readable rooms, rules that agree'] },
