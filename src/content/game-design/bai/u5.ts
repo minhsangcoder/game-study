@@ -14,6 +14,34 @@ const unit: Unit = {
     ['Người chơi chọn đường ít tốn sức nhất, hãy làm đường đó vui.', 'Players take the easiest path, so make that path fun.'],
     ['Mỗi lần chỉ đổi một luật rồi nhìn hành vi.', 'Change one rule at a time and watch behaviour.'],
   ],
+  hoiDap: [
+    { q: ['MDA có những cảm xúc nào cần để ý?', 'Which feelings does MDA list?'], b: [
+      { k: 'p', t: ['Bài MDA gốc (Hunicke, LeBlanc, Zubek, 2004) liệt kê tám loại, và nói rõ danh sách này chưa đầy đủ:', 'The original MDA paper (Hunicke, LeBlanc, Zubek, 2004) lists eight and says the list is not complete:'] },
+      { k: 'bang', head: [['Loại', 'Kind'], ['Người chơi thấy', 'Players feel'], ['Game thật', 'Real game']], rows: [
+        ['Sensation', ['Đã mắt, đã tai', 'A treat for the senses'], 'Tetris Effect'],
+        ['Fantasy', ['Được là người khác', 'Being someone else'], 'Skyrim'],
+        ['Narrative', ['Bị cuốn vào câu chuyện', 'Pulled into a story'], 'The Last of Us'],
+        ['Challenge', ['Vượt được cái khó', 'Overcoming difficulty'], 'Celeste'],
+        ['Fellowship', ['Gắn bó với người khác', 'Bonding with others'], 'It Takes Two'],
+        ['Discovery', ['Tìm ra điều mới', 'Finding something new'], 'Outer Wilds'],
+        ['Expression', ['Thể hiện bản thân', 'Expressing yourself'], 'Minecraft'],
+        ['Submission', ['Thư giãn, giết thời gian', 'Relaxing, passing time'], 'Stardew Valley'],
+      ] },
+      { k: 'p', t: ['**Cột game là gợi ý của bài, không có trong bài gốc**, và mỗi game chạm nhiều loại cùng lúc. Bài gốc xếp The Sims vào Discovery, Fantasy, Expression và Narrative. Sợ, buồn, có lỗi, tự hào là cảm xúc cụ thể hơn, bạn cứ đặt làm mục tiêu riêng.', '**The game column is our suggestion, not in the paper**, and each game touches several. The paper lists The Sims under Discovery, Fantasy, Expression and Narrative. Fear, sadness, guilt and pride are more specific; feel free to aim for them.'] },
+    ] },
+    { q: ['“Luật” trong MDA là gì?', 'What counts as a “rule” in MDA?'], b: [
+      { k: 'p', t: ['Là mọi thứ **bạn đặt ra trực tiếp**: việc người chơi được làm, con số, điều kiện thắng thua, cách hệ thống đáp lại. Không chỉ là “luật chơi” in trong sách hướng dẫn.', 'Everything **you set directly**: allowed actions, numbers, win conditions, how systems respond. It is more than the rulebook.'] },
+      { k: 'bang', head: [['', ''], 'Poker', ['Game kinh dị', 'Horror game']], rows: [
+        [['Luật (M)', 'Rules (M)'], ['Giấu bài, được cược thêm', 'Hidden cards, raising'], ['Đạn ít, đèn pin hết pin', 'Little ammo, a dying torch']],
+        [['Hành vi (D)', 'Behaviour (D)'], ['Nói dối, dò xét nhau', 'Bluffing, reading each other'], ['Né tránh, đi rón rén', 'Avoiding, sneaking']],
+        [['Cảm xúc (A)', 'Feeling (A)'], ['Hồi hộp, đấu trí', 'Suspense, a battle of wits'], ['Sợ, thấy mình yếu', 'Fear, weakness']],
+      ] },
+      { k: 'p', t: ['Bạn chỉ sửa được hàng đầu. Muốn hết sợ thì cho thêm đạn, chứ không phải viết thêm lời thoại “đừng sợ”.', 'You can only edit the top row. To remove fear, hand out ammo; do not write “don’t be scared”.'] },
+    ] },
+    { q: ['Phải chọn những gì để luật, cảm xúc và truyện khớp nhau?', 'What should I choose so rules, feelings and story fit?'], b: [
+      { k: 'p', t: ['Theo MDA, người thiết kế đi từ luật, còn người chơi gặp cảm xúc trước. Vì vậy hãy chọn cảm xúc trước, luật sau, truyện phục vụ cả hai. Bảng ghép đầy đủ nằm ở cuối bài **Kể chuyện qua lối chơi**, chương Viết truyện cho game.', 'Per MDA, designers start from rules while players meet the feeling first. So choose the feeling first, then rules, with the story serving both. The full matching table is at the end of **Storytelling through play** in the story chapter.'] },
+    ] },
+  ],
   notes: [
     {
       h: ['M – D – A', 'M – D – A'],

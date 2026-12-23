@@ -3,7 +3,7 @@
 Web tự học nhiều môn, chạy trên điện thoại và máy tính. Mỗi bài có bài giảng, ô thử nghiệm tương tác, thẻ ghi nhớ và bài tập ngắn (chọn đáp án, điền chỗ trống, sắp xếp).
 
 ## Môn đang có
-- **Game Design**: 25 bài, Việt và Anh. Tài liệu thiết kế, MDA, tâm lý người chơi, kể chuyện và viết truyện cho game, cân bằng, dựng màn, làm nghề ở studio, vận hành game lâu năm (GaaS), phỏng vấn.
+- **Game Design**: 26 bài, Việt và Anh. Tài liệu thiết kế, MDA, tâm lý người chơi, kể chuyện và viết truyện cho game, cân bằng, dựng màn, làm nghề ở studio, vận hành game lâu năm (GaaS), phỏng vấn.
 - **Nền tảng lập trình**: 7 bài. Linux, Git, giải thuật, web nâng cao, di động, kiểm thử.
 - **Web Backend**: 10 bài. HTTP, REST API, SQL, Redis, bảo mật.
 - **Dữ liệu và AI**: 7 bài. Thống kê, Pandas, ETL, biểu đồ, học máy, LLM.

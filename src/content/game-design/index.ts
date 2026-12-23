@@ -1,4 +1,4 @@
-// Môn Game Design: 25 bài chia 6 chương.
+// Môn Game Design: 26 bài chia 6 chương.
 import type { Course } from '../types';
 import { SOURCES } from './nguon';
 
@@ -44,6 +44,7 @@ const course: Course = {
       units: [
         { id: 'u18', title: ['Kể chuyện qua lối chơi', 'Storytelling through play'], sub: ['Lựa chọn, nhánh, môi trường biết nói', 'Choices, branches, rooms that speak'] },
         { id: 'u21', title: ['Cấu trúc cốt truyện', 'Plot structure'], sub: ['Story Spine, sườn 12 bước, ba hồi, Kishōtenketsu', 'Story Spine, a 12-step skeleton, three acts, Kishōtenketsu'] },
+        { id: 'u26', title: ['Bối cảnh và thế giới game', 'Settings and game worlds'], sub: ['Luật, giới hạn, lore và hình dạng bản đồ', 'Rules, limits, lore and map shapes'] },
         { id: 'u22', title: ['Nhân vật và lời thoại', 'Characters and dialogue'], sub: ['Ẩn ý, ba kiểu đáp, NPC có đời riêng', 'Subtext, three replies, NPCs with lives'] },
         { id: 'u23', title: ['Lựa chọn và nhánh', 'Choices and branches'], sub: ['Lựa chọn có chủ ý, hình dạng nhánh, storylet', 'Intentional choices, branching shapes, storylets'] },
         { id: 'u24', title: ['Kể qua không gian và hệ thống', 'Story through space and systems'], sub: ['Căn phòng đọc được, luật chơi không nói ngược', 'Readable rooms, rules that agree'] },

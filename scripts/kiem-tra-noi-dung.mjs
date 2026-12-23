@@ -9,7 +9,8 @@ const errors = [];
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const load = async f => (await server.ssrLoadModule(pathToFileURL(f).pathname)).default;
 const { TEMPLATES } = await server.ssrLoadModule(resolve('src/tool/mau.ts'));
-let units = 0, questions = 0, algos = 0;
+let units = 0, questions = 0, algos = 0, terms = 0, faqs = 0;
+const noTerms = [];
 const copy = v => structuredClone(v);
 
 const checkText = (v, where, viOnly) => {
@@ -30,6 +31,10 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
     for (const s of u.src) if (!c.sources[s]) errors.push(`${at}: nguồn "${s}" chưa có trong sources`);
     if (!u.lecture.length || !u.notes.length || !u.ex.length) errors.push(`${at}: cần có bài giảng, thẻ ghi nhớ và bài tập`);
     checkText(u.intro, at, c.viOnly);
+    if (u.tu && u.tu.length < 3) errors.push(`${at}: thuật ngữ cần từ 3 mục trở lên`);
+    for (const x of u.tu ?? []) for (const k of ['t', 'n', 'dung', 'vd', 'loi']) { terms += k === 't'; checkText(x[k], `${at} thuật ngữ "${[x.t].flat()[0]}" (${k})`, c.viOnly); }
+    for (const x of u.tu ?? []) for (const s of x.src) if (!c.sources[s]) errors.push(`${at} thuật ngữ "${[x.t].flat()[0]}": nguồn "${s}" chưa có trong sources`);
+    if (!u.tu) noTerms.push(at);
     u.ex.forEach((e, i) => {
       const w = `${at} câu ${i + 1}`, n = (e.t === 'order' ? e.items : e.o).length;
       checkText(e.q, w, c.viOnly); checkText(e.e, w, c.viOnly);
@@ -41,7 +46,8 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
     const flat = l => l.flatMap(b => (b.k === 'dap' || b.k === 'them' ? [b, ...flat(b.b)] : [b]));
     if (u.lecture.some(b => b.k === 'them') !== !!u.nho?.length) errors.push(`${at}: có khối "them" thì phải có "nho" (tóm tắt), và ngược lại`);
     for (const x of u.nho ?? []) checkText(x, `${at} nho`, c.viOnly);
-    flat(u.lecture).forEach((b, i) => {
+    for (const x of u.hoiDap ?? []) { faqs++; checkText(x.q, `${at} hỏi đáp`, c.viOnly); if (!x.b.length || x.b.some(b => b.k === 'h' || b.k === 'them')) errors.push(`${at} hỏi đáp "${[x.q].flat()[0]}": cần có câu trả lời, không dùng khối h và them`); }
+    flat([...u.lecture, ...(u.hoiDap ?? []).flatMap(x => x.b)]).forEach((b, i) => {
       const w = `${at} khối ${i + 1} (${b.k})`;
       if (b.k === 'hoi' && !(b.a >= 0 && b.a < b.o.length)) errors.push(`${w}: vị trí đáp án không có`);
       if (b.k === 'bang' && b.rows.some(r => r.length !== b.head.length)) errors.push(`${w}: có hàng khác số cột`);
@@ -72,4 +78,5 @@ const { PATHWAY } = await server.ssrLoadModule(`${root}/lo-trinh.ts`);
 for (const k of PATHWAY.flatMap(s => s.keys)) if (!existsSync(`${root}/${k.replace('/', '/bai/')}.ts`)) errors.push(`lo-trinh: không có bài ${k}`);
 await server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${algos} thuật toán chạy đúng, ${TEMPLATES.length} mẫu tài liệu.`);
+console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${terms} thuật ngữ, ${faqs} câu hỏi thường gặp, ${algos} thuật toán chạy đúng, ${TEMPLATES.length} mẫu tài liệu.`);
+if (noTerms.length) console.log(`${noTerms.length} bài chưa có thuật ngữ: ${noTerms.join(', ')}`);

@@ -57,14 +57,29 @@ export type Exercise =
 /** Thẻ ghi nhớ: phần tóm tắt cuối bài. */
 export interface Note { h: Text; tag: Text; p: Text; tip?: Text; ex?: Doc }
 
+/** Thuật ngữ của bài: hiện ngay trước bài giảng, bấm vào để xem cách dùng, ví dụ thật và lỗi hay gặp. */
+export interface Term {
+  t: Text;     // tên: 'Tên Việt (English)' hoặc ['Tên Việt (English)', 'English']
+  n: Text;     // nghĩa, một hai câu
+  dung: Text;  // dùng khi nào, dùng thế nào
+  vd: Text;    // ví dụ có thật
+  loi: Text;   // lỗi hay gặp
+  src: string[];  // nguồn của nghĩa và ví dụ (mã trong Course.sources). Để trống thì trang ghi rõ là chưa có nguồn
+}
+
+/** Câu hỏi thường gặp của bài, hiện sau bài giảng. Câu người học đã hỏi thật thì thêm vào đây. Không dùng khối 'h' và 'them' bên trong. */
+export interface Faq { q: Text; b: Block[] }
+
 export interface Source { t: string; u?: string }
 
 /** Nội dung một bài, nằm ở src/content/<mon>/bai/<ma-bai>.ts và chỉ tải khi mở bài đó. */
 export interface Unit {
   intro: Text;
   src: string[];       // mã nguồn trong Course.sources
+  tu?: Term[];         // thuật ngữ trong bài, từ 3 mục trở lên
   lecture: Block[];
   nho?: Text[];        // những điều cần nhớ nhất, hiện cuối bài khi chọn “Tất cả kiến thức”
+  hoiDap?: Faq[];
   notes: Note[];
   ex: Exercise[];
 }

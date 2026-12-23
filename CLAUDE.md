@@ -21,6 +21,9 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - Mỗi bài giảng: mở bằng một vấn đề hoặc hình ảnh quen thuộc, có ví dụ cụ thể với con số, ít nhất một câu hỏi nhanh (`hoi`), kết bằng bài thực hành (`lam`). Khoảng 5 phút đọc.
 - Mỗi kiến thức phải có ví dụ. Bài về tài liệu thì có khối `mau` (tài liệu mẫu kèm công cụ) và cách tự định dạng bằng công cụ thật.
 - Hai mức học: phần chính của `lecture` là “Cần thiết”; phần đào sâu đặt trong khối `{ k: 'them', b: [...] }` chỉ hiện ở “Tất cả kiến thức”, và khi đó bài phải có `nho` (những điều cần nhớ nhất, hiện cuối bài). Mọi bài hiện đã có đủ hai mức, bài mới cũng viết như vậy.
+- Thuật ngữ `tu` (≥3 từ, hiện trước bài): nghĩa, cách dùng, ví dụ từ game hoặc sản phẩm thật, lỗi hay gặp, và `src` là mã nguồn của nghĩa và ví dụ. Mỗi ví dụ đều phải tra nguồn trước khi viết; không tìm được nguồn thì bỏ. `npm run check` in ra các bài chưa có `tu`.
+- Câu hỏi thường gặp `hoiDap` (cuối bài): câu người học thật sự đã hỏi. Bảng chọn, cách xếp, con số do bài tự nghĩ ra thì ghi rõ “Gợi ý do bài tự tổng hợp, không có nguồn”.
+- Dạy lý thuyết chung, ví dụ lấy từ nhiều game thật khác nhau, không dồn cả bài vào một game tưởng tượng.
 - Ít nhất 10 câu bài tập. `a` là vị trí đáp án đúng, lúc hiện web tự xáo. `order` viết theo đúng thứ tự.
 - Môn Game Design viết đủ `['việt', 'anh']`. Môn chỉ có tiếng Việt thì đặt `viOnly: true` và viết chuỗi thường.
 - Không bịa số liệu, nghiên cứu. Số minh họa thì nói rõ là minh họa; ý lấy từ nguồn thì thêm nguồn vào `sources`. Không gán lời bài giảng cho thầy Teddy Phan ngoài phần tóm tắt bài của thầy.
