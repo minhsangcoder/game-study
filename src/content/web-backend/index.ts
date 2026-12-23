@@ -42,10 +42,13 @@ const course: Course = {
   sources: {
     mdn: { t: 'MDN Web Docs – HTTP', u: 'https://developer.mozilla.org/en-US/docs/Web/HTTP' },
     rfc: { t: 'RFC 9110 – HTTP Semantics (IETF, 2022)', u: 'https://www.rfc-editor.org/rfc/rfc9110' },
+    query: { t: 'RFC 10008 – The HTTP QUERY Method (IETF, 2026)', u: 'https://www.rfc-editor.org/rfc/rfc10008.html' },
     rfc9457: { t: 'RFC 9457 – Problem Details for HTTP APIs', u: 'https://www.rfc-editor.org/rfc/rfc9457' },
     openapi: { t: 'OpenAPI – Learn', u: 'https://learn.openapis.org' },
     pg: { t: 'PostgreSQL Docs', u: 'https://www.postgresql.org/docs/current/' },
     redis: { t: 'Redis Learn', u: 'https://redis.io/learn' },
+    nist: { t: 'NIST SP 800-63B-4 – Authentication', u: 'https://pages.nist.gov/800-63-4/sp800-63b.html' },
+    hanchungchi: { t: 'DigiCert – TLS certificate validity', u: 'https://www.digicert.com/faq/tls-ssl-certificate-validity' },
     owasp: { t: 'OWASP Top 10:2025', u: 'https://owasp.org/Top10/2025/' },
     sheets: { t: 'OWASP Cheat Sheet Series', u: 'https://cheatsheetseries.owasp.org/' },
     portswigger: { t: 'PortSwigger Web Security Academy', u: 'https://portswigger.net/web-security' },
