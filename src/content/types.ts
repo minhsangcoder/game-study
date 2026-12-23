@@ -7,7 +7,7 @@ export type Text = string | readonly [vi: string, en: string];
 export type Tint = 'peach' | 'rose' | 'mint' | 'lavender' | 'sky' | 'yellow';
 
 /** Các ô thử nghiệm tương tác có trong src/labs/. */
-export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'http';
+export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'kinh-te' | 'http';
 
 /** Khung tài liệu/mã: tên file và từng dòng. */
 export interface Doc { n: string; l: Text[] }

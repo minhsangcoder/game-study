@@ -1,4 +1,4 @@
-// Môn Game Design: 19 bài chia 5 chương.
+// Môn Game Design: 20 bài chia 5 chương.
 import type { Course } from '../types';
 import { SOURCES } from './nguon';
 
@@ -84,6 +84,11 @@ const course: Course = {
           id: 'u14',
           title: ['Kiếm tiền và giữ chân', 'Monetization & retention'],
           sub: ['Ads, gói nạp, Gacha, Leaderboard', 'Ads, IAP packs, gacha, leaderboards'],
+        },
+        {
+          id: 'u20',
+          title: ['Game sống lâu năm (GaaS)', 'Games that live for years (GaaS)'],
+          sub: ['Vòng lặp, kinh tế, Battle Pass, meta, LiveOps', 'Loops, economy, Battle Pass, meta, LiveOps'],
         },
         {
           id: 'u15',

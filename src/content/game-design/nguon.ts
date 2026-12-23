@@ -42,4 +42,12 @@ export const SOURCES: Record<string, Source> = {
   nunes: { t: 'Nunes & Drèze – The Endowed Progress Effect (Journal of Consumer Research, 2006)' },
   ink: { t: 'inkle – Writing with ink', u: 'https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md' },
   celeste: { t: 'Maddy Thorson – Celeste & Forgiveness', u: 'https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html' },
+  resin: { t: 'Charlie Intel – Genshin Impact 4.7 patch notes (trần nhựa 200, La Hoàn Thâm Cảnh làm mới mỗi tháng)', u: 'https://charlieintel.com/genshin-impact/genshin-impact-version-4-7-patch-notes-new-banner-mode-more-317091' },
+  wish: { t: 'Genshin Impact Wiki – Wish (tỉ lệ và bảo hiểm; soft pity do người chơi thống kê)', u: 'https://genshin-impact.fandom.com/wiki/Wish' },
+  cr16: { t: 'Supercell – Clash Royale: Coming in the next update (cấp 16, bỏ Elite Wild Card, 11/2025)', u: 'https://supercell.com/en/games/clashroyale/blog/news/coming-in-the-next-update/' },
+  fnpass: { t: 'Dot Esports – Fortnite raises V-Bucks prices, lowers Battle Pass cost (3/2026)', u: 'https://dotesports.com/fortnite/news/fortnite-raises-v-bucks-prices-lowers-battle-pass-cost' },
+  lolpatch: { t: 'Riot Games – Patch Schedule, League of Legends', u: 'https://support.riotgames.com/en-us/leagueoflegends/gameplay/patch-schedule-league-of-legends' },
+  bw: { t: 'TL.net – The myth of a long patch history in SC:BW (bản cân bằng cuối 1.08, 2001)', u: 'https://tl.net/forum/starcraft-2/157178-the-myth-of-a-long-patch-history-in-scbw' },
+  mini: { t: 'Supercell – Clash Mini ending development (3/2024)', u: 'https://supercell.com/en/news/clash-mini-ending-development/' },
+  astro: { t: 'Game Developer – Fortnite’s Travis Scott gig: 12.3 million concurrent players (4/2020)', u: 'https://gamedeveloper.com/business/-i-fortnite-s-i-virtual-travis-scott-gig-attracted-a-record-12-3-million-concurrent-players' },
 };
