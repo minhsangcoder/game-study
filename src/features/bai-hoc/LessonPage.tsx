@@ -95,7 +95,7 @@ export default function LessonPage() {
                   <details key={i}>
                     <summary><b>{rich(t(x.t))}</b><span>{rich(t(x.n))}</span></summary>
                     <dl>
-                      {([[['Cách dùng', 'How to use'], x.dung], [['Ví dụ thật', 'Real example'], x.vd], [['Lỗi hay gặp', 'Common mistake'], x.loi]] as const).map(([h, v]) => <div key={h[1]}><dt>{t(h)}</dt><dd>{rich(t(v))}</dd></div>)}
+                      {([[['Cách dùng', 'How to use'], x.dung], [['Ví dụ', 'Example'], x.vd], [['Lỗi hay gặp', 'Common mistake'], x.loi]] as const).map(([h, v]) => <div key={h[1]}><dt>{t(h)}</dt><dd>{rich(t(v))}</dd></div>)}
                       <div className="small"><dt>{t(['Nguồn', 'Sources'])}</dt><dd>{x.src.length ? <Sources course={r.course} keys={x.src} /> : t(['Bài tự tổng hợp, chưa có nguồn.', 'This lesson’s own summary, no source yet.'])}</dd></div>
                     </dl>
                   </details>
