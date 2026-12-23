@@ -1,40 +1,61 @@
-/* Dải navy có các mẩu giấy ghi chú màu rải quanh, theo DESIGN.md */
-.hero { background:
-    linear-gradient(#f5d75e, #f5d75e) 64% 10% / 14px 14px, linear-gradient(#ff64c8, #ff64c8) 99% 12% / 10px 10px, linear-gradient(#2a9d99, #2a9d99) 67% 58% / 16px 16px,
-    linear-gradient(#dd5b00, #dd5b00) 98% 60% / 12px 12px, linear-gradient(#6db8ff, #6db8ff) 80% 4% / 8px 8px, var(--navy);
-  background-repeat: no-repeat; color: var(--on-navy); padding: calc(36px + env(safe-area-inset-top, 0px)) 32px 92px; }
-.hero h1 { color: inherit; font-size: clamp(28px, 6vw, 46px); line-height: 1.12; letter-spacing: -1px; max-width: 16ch; }
-.inner { max-width: 1016px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.inner > div { display: grid; gap: 20px; }
-.week { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
-.week li { display: grid; justify-items: center; gap: 4px; font-size: 13px; color: var(--on-navy-muted); }
-.week i { width: 34px; height: 34px; border-radius: var(--r); background: var(--navy-2); display: grid; place-items: center; }
-.week svg { width: 20px; height: 20px; }
-.week .on i { background: var(--spark); color: var(--navy); }
-.week .on { color: #fff; font-weight: 600; }
-.week .saved i { background: var(--frost); color: var(--navy); }
-.note { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--on-navy); }
-.note svg { width: 20px; height: 20px; flex: none; color: var(--spark); }
-.body { margin-top: -60px; padding-top: 0; }
-.next { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: inherit; box-shadow: var(--shadow-3); padding: 24px; }
-.next h2 { margin: 8px 0 2px; }
-.next > :global(.btn) { flex: none; }
-.wrong { display: flex; align-items: center; gap: 12px; text-decoration: none; padding-block: 14px; }
-.wrong svg { width: 22px; height: 22px; flex: none; }
-.wrong svg:last-child { margin-left: auto; }
-.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.course { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; text-decoration: none; transition: translate 0.2s var(--ease), box-shadow 0.2s; }
-.course:hover { translate: 0 -3px; box-shadow: var(--shadow-2); }
-.course > i { width: 48px; height: 48px; border-radius: var(--r-card); background: var(--solid); color: var(--on-solid); display: grid; place-items: center; }
-.course > i svg { width: 28px; height: 28px; }
-.course h3 { font-size: 22px; }
-.course :global(.bar) { margin-top: 8px; background: color-mix(in srgb, var(--solid) 22%, transparent); }
-@media (max-width: 640px) {
-  .hero { padding: calc(24px + env(safe-area-inset-top, 0px)) 16px 84px; }
-  .hero { background-position: 90% 6%, 98% 14%, 76% 9%, 97% 74%, 83% 3%, 0 0; }
-  .hero svg[width="132"] { width: 92px; height: 92px; }
-  .week { gap: 5px; }
-  .week i { width: 27px; height: 27px; }
-  .inner { gap: 8px; }
-  .next { display: grid; justify-content: stretch; padding: 18px; }
+/* Bản đồ hành trình trên nền navy, theo DESIGN.md. Đường đi ngang hay dọc tùy bề ngang của .hero, không phải của màn hình. */
+.hero { container-type: inline-size; overflow: hidden; background: var(--navy); color: var(--on-navy); }
+.inner { max-width: 1080px; margin: 0 auto; padding: calc(36px + env(safe-area-inset-top, 0px)) 32px 28px; display: grid; justify-items: center; }
+.inner > * { width: 100%; }
+.top { display: flex; align-items: end; justify-content: space-between; gap: 20px; position: relative; z-index: 1; }
+.title { display: grid; justify-items: start; gap: 10px; }
+.title h1 { color: inherit; font-size: clamp(28px, 4.4cqw, 42px); letter-spacing: -1px; }
+.title p { color: var(--on-navy-muted); }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border-radius: var(--pill); background: var(--navy-2); color: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.chip svg { color: var(--spark); }
+.play { flex: none; background: var(--on-navy); border-color: var(--on-navy); color: var(--navy); font-size: 17px; min-height: 54px; padding: 12px 26px; }
+.play:hover { background: var(--spark) !important; border-color: var(--spark); }
+.inner > .all { width: auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--on-navy); font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+
+.across, .down { position: relative; }
+.down { display: none; }
+.across > svg, .down > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.across > svg path, .down > svg path { fill: none; stroke: var(--navy-2); stroke-width: 24px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.across > svg .dots, .down > svg .dots { stroke: var(--frost); stroke-width: 4px; stroke-dasharray: 1 15; opacity: 0.7; }
+.across ol, .down ol { list-style: none; margin: 0; padding: 0; }
+.across li, .down li { position: absolute; width: min(152px, 16cqw); translate: -50% -36px; }
+.down li { width: 132px; }
+.across li a, .down li a { position: relative; display: grid; justify-items: center; gap: 14px; color: var(--on-navy-muted); font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; text-wrap: balance; }
+.across li i, .down li i { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 25px; font-weight: 700; font-style: normal; background: var(--ahead); box-shadow: 0 8px 0 var(--ahead-edge); transition: translate 0.15s var(--ease), box-shadow 0.15s var(--ease); }
+.across li a:hover i, .down li a:hover i { translate: 0 4px; box-shadow: 0 4px 0 var(--ahead-edge); }
+.across li i svg, .down li i svg { width: 34px; height: 34px; stroke-width: 3; }
+.across .done, .down .done { color: var(--on-navy); }
+.across .done i, .down .done i { background: var(--trod); color: var(--navy); box-shadow: 0 8px 0 var(--trod-edge); }
+.across .done:hover i, .down .done:hover i { box-shadow: 0 4px 0 var(--trod-edge); }
+.across .here, .down .here { color: var(--on-navy); margin-top: -10px; }
+.across .here i, .down .here i { width: 92px; height: 92px; font-size: 32px; background: var(--spark); color: var(--navy); box-shadow: 0 9px 0 var(--spark-edge); }
+.across .here:hover i, .down .here:hover i { box-shadow: 0 5px 0 var(--spark-edge); }
+.guide { position: absolute; bottom: calc(100% - 9px); animation: hop 2.6s ease-in-out infinite; pointer-events: none; }
+.across .guide svg, .down .guide svg { width: 84px; height: 84px; display: block; }
+@keyframes hop { 50% { transform: translateY(-9px); } }
+
+.rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px; }
+.rail button { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; justify-content: stretch; gap: 6px; padding: 16px; text-align: left; font-size: 14px; font-weight: 400; background: var(--tint); color: var(--tint-ink); border: 0; border-radius: var(--r-card); outline-offset: 3px; transition: translate 0.2s var(--ease); }
+.rail button:hover { background: var(--tint) !important; translate: 0 -3px; }
+.rail button[aria-pressed=true] { outline: 3px solid var(--ink); }
+.rail button:focus-visible { outline: 3px solid var(--primary); }
+.rail b { color: inherit; font-size: 16px; line-height: 1.3; }
+.rail button > i { width: 46px; height: 46px; margin-bottom: 6px; border-radius: 10px; background: var(--solid); color: var(--on-solid); display: grid; place-items: center; }
+.rail button > i svg { width: 27px; height: 27px; }
+.rail :global(.bar) { width: 100%; background: color-mix(in srgb, var(--solid) 22%, transparent); }
+.go { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.go a { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; transition: border-color 0.15s; }
+.go a:hover { border-color: var(--primary); }
+.go svg { width: 26px; height: 26px; color: var(--primary); }
+.go span { display: grid; }
+
+@container (max-width: 700px) {
+  .inner { padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 16px; }
+  .top { display: grid; align-items: stretch; justify-content: stretch; gap: 16px; }
+  .across { display: none; }
+  .down { display: block; max-width: 420px; }
+}
+@media (max-width: 896px) {
+  .rail { display: flex; overflow-x: auto; margin: 0 -16px; padding: 10px 16px 12px; scroll-snap-type: x proximity; scroll-padding: 16px; scrollbar-width: none; }
+  .rail button { flex: 0 0 142px; scroll-snap-align: start; }
 }
