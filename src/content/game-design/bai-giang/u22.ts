@@ -1,0 +1,102 @@
+// Bài giảng: Nhân vật và lời thoại.
+import type { Block } from '../../types';
+
+const lecture: Block[] = [
+  { k: 'h', t: ['Người chơi tua thoại không phải vì lười', 'Players skip dialogue for a reason'] },
+  { k: 'p', t: ['Người chơi thử game của bạn, bấm liên tục cho qua đoạn thoại, rồi hỏi: “Giờ đi đâu?”. Nhà viết game Jon Ingold (studio inkle, nơi làm ra Heaven’s Vault) có một bài nói về việc này. Theo ghi chép của Robert Yang, nhiều cảnh thoại trong game chỉ lặp lại thông tin, nên người chơi đã **quen lướt để tìm chỉ dẫn** và bỏ qua ẩn ý.', 'A tester mashes through your dialogue, then asks “Where do I go?”. Game writer Jon Ingold (of inkle, the studio behind Heaven’s Vault) gave a talk on this. In Robert Yang’s notes, many game scenes only repeat facts, so players have **learned to skim for instructions** and ignore subtext.'] },
+  { k: 'p', t: ['Bài này đi từ người nói đến lời nói: nhân vật muốn gì, họ nói ra bao nhiêu, và người chơi đáp lại thế nào.', 'This lesson goes from speaker to speech: what characters want, how much they admit, and how the player answers.'] },
+
+  { k: 'h', t: ['Bốn câu để có một nhân vật', 'Four questions make a character'] },
+  { k: 'bang', head: [['Câu hỏi', 'Question'], ['Vy', 'Vy'], ['Bác Tư', 'Old Tu']], rows: [
+    [['Muốn gì ngay lúc này?', 'What do they want now?'], ['Sửa đèn trước khi trời tối', 'Fix the lamp before dark'], ['Vy đừng xuống tầng hầm', 'Keep Vy out of the cellar']],
+    [['Sợ điều gì?', 'What do they fear?'], ['Làm hỏng thứ bà giữ cả đời', 'Ruining her grandmother’s life work'], ['Vy ghét bà ngoại mình', 'Vy hating her own grandmother']],
+    [['Có ý kiến gì mạnh?', 'What strong opinion?'], ['“Hỏng thì sửa, không vái.”', '“Broken things get fixed, not prayed over.”'], ['“Biển cho thì nhận, biển lấy thì thôi.”', '“Take what the sea gives, let go what it takes.”']],
+    [['Giỏi gì, và khổ vì gì?', 'Good at, bad at?'], ['Giỏi máy móc, dở hỏi thăm', 'Great with machines, bad at asking after people'], ['Giỏi kể chuyện, dở nói thật', 'Great storyteller, bad at the truth']],
+  ] },
+  { k: 'p', t: ['Hai dòng cuối dựa trên lời khuyên của Emma Coats. Số 13: hãy cho nhân vật **có ý kiến**, vì nhân vật gì cũng gật thì dễ viết nhưng người xem chán. Số 6: tìm điều nhân vật giỏi và thấy thoải mái, rồi **ném vào mặt họ điều ngược lại**. Vy giỏi máy, nên thử thách khó nhất của Vy là một cuộc nói chuyện.', 'The last two rows follow Emma Coats. Tip 13: give characters **opinions**, since passive ones are easy to write but “poison to the audience”. Tip 6: find what they are good at, then **throw the polar opposite at them**. Vy is good with machines, so her hardest challenge is a conversation.'] },
+  { k: 'nho', t: ['Lời khuyên số 1 của Coats: ta mến nhân vật vì họ **cố gắng**, hơn là vì họ thành công. Cho người chơi thấy Vy sửa hỏng hai lần.', 'Coats’s tip 1: we admire characters for **trying** more than for succeeding. Let players see Vy fail twice.'] },
+
+  { k: 'h', t: ['Ẩn ý: điều không được nói ra', 'Subtext: what goes unsaid'] },
+  { k: 'p', t: ['Ẩn ý xuất hiện khi điều nhân vật **muốn** khác với điều họ **nói**. Trước khi viết một cảnh, ghi ra giấy cả hai.', 'Subtext appears when what a character **wants** differs from what they **say**. Write both down before the scene.'] },
+  { k: 'so', badH: ['Nói hết ra', 'All on the surface'], goodH: ['Có điều giấu', 'Something hidden'], bad: ['“Cháu đừng xuống hầm. Dưới đó có nhật ký về đêm bà cháu tắt đèn, bác sợ cháu buồn.”', '“Do not go to the cellar. There is a log of the night your grandmother switched the light off, and I fear it will hurt you.”'], good: ['“Hầm ngập đấy, xuống làm gì.” Bác Tư nhìn đôi ủng khô của mình. “Mà cháu ăn gì chưa?”', '“Cellar’s flooded. Nothing down there.” Old Tu looks at his dry boots. “Have you eaten?”'] },
+  { k: 'p', t: ['Bản sau ngắn hơn mà nhiều chuyện hơn: đôi ủng khô tố cáo lời nói dối, còn câu hỏi ăn chưa cho thấy bác nói dối vì thương. Người chơi tự bắt được nên thấy mình tinh ý.', 'The second is shorter yet says more: the dry boots expose the lie, and the last question shows he lies out of care. Players catch it themselves and feel clever.'] },
+  { k: 'hoi', q: ['Câu nào có ẩn ý rõ nhất, khi Vy giận bác Tư vì đã giấu chuyện?', 'Vy is angry that old Tu hid the truth. Which line has subtext?'], o: [['“Cháu giận bác vì bác giấu cháu.”', '“I am angry because you hid it.”'], ['“Cháu rất thất vọng.”', '“I am very disappointed.”'], ['“Rổ cá sáng nay, bác mang về đi. Hầm ngập, cháu không có chỗ để.”', '“Take this morning’s fish back. The cellar’s flooded, I have nowhere to keep it.”']], a: 2, e: ['Vy nhắc lại đúng lời nói dối của bác để cho bác biết mình đã biết. Hai câu kia đọc tên cảm xúc ra.', 'Vy repeats his own lie to show she knows. The other two just name the feeling.'] },
+
+  { k: 'h', t: ['Ba kiểu đáp cho người chơi', 'Three kinds of player reply'] },
+  { k: 'p', t: ['Cũng trong bài nói đó, Ingold thích đưa **ba** lựa chọn. Hai thì giống câu đúng sai, bốn thì loãng. Ba lựa chọn khác nhau ở **thái độ**, không phải ở thông tin:', 'In the same talk Ingold favours **three** options. Two feels like right or wrong, four lacks focus. They differ in **attitude**, not information:'] },
+  { k: 'bang', head: [['Kiểu', 'Type'], ['Nghĩa', 'Meaning'], ['Khi bác Tư nói “Hầm ngập đấy”', 'When old Tu says “Cellar’s flooded”']], rows: [
+    [['Thuận (accept)', 'Accept'], ['Theo chủ đề, hợp tác', 'Follow the topic, cooperate'], ['“Vậy cháu mượn cái bơm nhé?”', '“Can I borrow a pump, then?”']],
+    [['Chống (reject)', 'Reject'], ['Đẩy lại, tấn công', 'Push back, attack'], ['“Ủng bác khô mà.”', '“Your boots are dry.”']],
+    [['Lảng (deflect)', 'Deflect'], ['Né, đổi chủ đề mà không phá không khí', 'Dodge without breaking the mood'], ['“Bà cháu có hay xuống đó không?”', '“Did Grandma go down there much?”']],
+  ] },
+  { k: 'p', t: ['Cả ba đều dẫn tới tầng hầm, nên bạn không phải viết ba cốt truyện. Nhưng mỗi câu cho thấy một Vy khác nhau, và bác Tư nhớ câu bạn đã chọn.', 'All three lead to the cellar, so you do not need three plots. But each shows a different Vy, and old Tu remembers which you chose.'] },
+
+  { k: 'h', t: ['NPC cũng có đời riêng', 'NPCs have lives too'] },
+  { k: 'p', t: ['Meg Jayanth, người viết game 80 Days, có bài nói ở GDC cho rằng game hay trao cho người chơi quá nhiều quyền và lấy hết quyền của người khác. Trong 80 Days bạn có thể ủng hộ một cuộc cách mạng hoặc không, nhưng bạn **không được dẫn dắt nó**, vì đó là chuyện của người trong cuộc.', 'Meg Jayanth, writer of 80 Days, argued at GDC that games give players too much power and everyone else too little. In 80 Days you can support a revolution or not, but you **do not get to lead it**, because it belongs to those living it.'] },
+  { k: 'list', items: [
+    ['NPC nên **từ chối** được: bác Tư không kể hết dù bạn chọn khéo đến đâu.', 'Let NPCs **refuse**: old Tu will not tell all, however well you choose.'],
+    ['NPC nên **tự hành động**: sáng hôm sau bác đã tự xuống hầm lấy cuốn nhật ký.', 'Let NPCs **act**: next morning he has taken the log himself.'],
+    ['NPC nên có việc **không liên quan tới người chơi**: bác đang vá lưới cho đám cưới cháu gái.', 'Give them business **unrelated to the player**: he is mending nets for his niece’s wedding.'],
+  ] },
+
+  { k: 'them', b: [
+    { k: 'h', t: ['Làm mỗi người một giọng', 'Giving each character a voice'] },
+    { k: 'bang', head: [['Núm chỉnh', 'Dial'], ['Vy', 'Vy'], ['Bác Tư', 'Old Tu']], rows: [
+      [['Độ dài câu', 'Sentence length'], ['Cụt, 3 đến 6 từ', 'Clipped, 3–6 words'], ['Dài, vòng vo', 'Long and winding']],
+      [['Hình ảnh hay dùng', 'Images'], ['Ốc vít, dầu, điện', 'Bolts, oil, wiring'], ['Gió, nước, cá', 'Wind, water, fish']],
+      [['Khi bối rối', 'When cornered'], ['Im, rồi làm việc tay chân', 'Goes silent, busies her hands'], ['Hỏi đã ăn chưa', 'Asks if you have eaten']],
+      [['Không bao giờ nói', 'Never says'], ['“Cháu sợ”', '“I’m scared”'], ['“Bác không biết”', '“I don’t know”']],
+    ] },
+    { k: 'p', t: ['Cách kiểm tra: che tên người nói, đưa mười câu cho người khác đoán. Đoán sai nhiều nghĩa là hai nhân vật đang nói bằng giọng của bạn.', 'Test: hide the names and let someone guess who says each of ten lines. Many misses mean both speak in your voice.'] },
+    { k: 'h', t: ['Câu buột miệng: chọn câu khớp nhất', 'Barks: the most specific line wins'] },
+    { k: 'p', t: ['Câu ngắn nhân vật tự nói khi chơi gọi là **bark**. Làm sao để chúng đúng lúc? Elan Ruskin (Valve) trình bày ở GDC 2012 cách dùng trong Left 4 Dead 2: mỗi câu thoại có một danh sách điều kiện. Câu nào có điều kiện sai thì loại. Trong các câu còn lại, câu có **nhiều điều kiện nhất** thắng, vì nó hợp tình huống nhất. Bằng nhau thì chọn ngẫu nhiên cho đa dạng.', 'Short lines spoken during play are **barks**. How do they land at the right time? Elan Ruskin (Valve) showed at GDC 2012 how Left 4 Dead 2 does it: each line has a list of conditions. Any failed condition removes it. Among the rest, the line with the **most conditions** wins, being the most specific. Ties are random, for variety.'] },
+    { k: 'ma', n: 'chon-cau.js', l: [
+      'const lines = [',
+      "  { say: 'Đèn sáng rồi.', when: { event: 'lamp_on' } },",
+      "  { say: 'Sáng rồi. Bão cũng chịu thua.', when: { event: 'lamp_on', weather: 'storm' } },",
+      "  { say: 'Bà ơi, đèn của bà đây.', when: { event: 'lamp_on', weather: 'storm', readLog: true } },",
+      '];',
+      '',
+      'function pick(lines, now) {',
+      '  const fits = lines.filter(l => Object.entries(l.when).every(([k, v]) => now[k] === v));',
+      '  const top = Math.max(...fits.map(l => Object.keys(l.when).length));',
+      '  const best = fits.filter(l => Object.keys(l.when).length === top);',
+      '  return best[Math.floor(Math.random() * best.length)]?.say;',
+      '}',
+      '',
+      "pick(lines, { event: 'lamp_on', weather: 'storm', readLog: false });",
+      "// 'Sáng rồi. Bão cũng chịu thua.'",
+    ] },
+    { k: 'p', t: ['Lợi ích cho người viết: bắt đầu bằng vài câu chung chung, rồi thêm câu riêng khi có thời gian. Thêm câu mới không làm hỏng câu cũ. Greg Kasavin kể rằng hệ thống thoại của Hades cũng “đơn giản ở phần lõi”, đội chỉ liên tục thêm loại điều kiện để kiểm tra.', 'For writers, this means starting with a few general lines and adding specific ones over time without breaking the old. Greg Kasavin says the Hades dialogue system was likewise “a simple system at heart”; the team just kept adding condition types.'] },
+    { k: 'h', t: ['Vòng lặp và cửa sập', 'Loops and trapdoors'] },
+    { k: 'p', t: ['Hai khái niệm khác trong bài nói của Ingold. **Vòng lặp:** cuộc nói chuyện xoay ở cùng một mức căng, người chơi hỏi thêm được. **Cửa sập:** một lựa chọn cắt ngang, đẩy cảnh đi tiếp ngay. Người chơi muốn nghe thì ở lại vòng lặp, người vội thì rơi qua cửa sập, và cả hai đều hợp vai.', 'Two more ideas from Ingold’s talk. A **loop** keeps the talk circling at one intensity, so players can ask more. A **trapdoor** is an option that cuts through and moves the scene on. Curious players stay in the loop, hurried ones drop through, and both stay in character.'] },
+    { k: 'ma', n: 'bac-tu.ink', l: [
+      '-> hoi_chuyen',
+      '',
+      '=== hoi_chuyen ===',
+      '{Bác Tư vá lưới, không ngẩng lên.|Bác xỏ thêm một mũi.|Bác thở dài, đặt kim xuống.}',
+      '* [Hỏi chuyện bà]',
+      '  "Bà cháu á? Pha trà đặc lắm."',
+      '  -> hoi_chuyen',
+      '* [Hỏi chuyện biển]',
+      '  "Năm nay gió về sớm."',
+      '  -> hoi_chuyen',
+      '+ ["Ủng bác khô mà."]',
+      '  Kim đâm vào ngón tay. "Chìa khóa trong hũ gạo."',
+      '  -> tang_ham',
+      '',
+      '=== tang_ham ===',
+      'Cửa hầm mở ra. Khô ráo.',
+      '-> END',
+    ] },
+    { k: 'p', t: ['Hai dấu `*` là vòng lặp, chọn một lần rồi biến mất. Dấu `+` là cửa sập, luôn có sẵn. Câu mở đầu trong ngoặc nhọn đổi theo số lần quay lại.', 'The two `*` options are the loop and vanish once used. The `+` is the trapdoor, always there. The opening line in braces changes with each return.'] },
+    { k: 'hoi', q: ['Có 3 câu khớp tình huống, số điều kiện lần lượt là 1, 3 và 3. Hệ thống kiểu Ruskin chọn thế nào?', 'Three lines fit, with 1, 3 and 3 conditions. What does a Ruskin-style system do?'], o: [['Luôn câu có 1 điều kiện', 'Always the 1-condition line'], ['Đọc cả ba', 'Plays all three'], ['Ngẫu nhiên giữa hai câu có 3 điều kiện', 'Random between the two with 3'], ['Báo lỗi', 'Reports an error']], a: 2, e: ['Nhiều điều kiện nhất thì thắng, bằng nhau thì ngẫu nhiên.', 'Most conditions win; ties are random.'] },
+  ] },
+  { k: 'lam', h: ['Thực hành: một cảnh có điều giấu', 'Practice: a scene with a secret'], steps: [
+    ['Trả lời bốn câu hỏi ở bảng đầu bài cho hai nhân vật của bạn.', 'Answer the four questions for two of your characters.'],
+    ['Viết cảnh 8 câu. Một người giấu một điều, và không được nói điều đó ra. Đặt một chi tiết để người chơi bắt được.', 'Write an 8-line scene. One hides something and never says it. Plant one detail that gives it away.'],
+    ['Thêm một lượt cho người chơi với đủ thuận, chống, lảng.', 'Add one player turn with accept, reject and deflect.'],
+    ['Đưa cho một người đọc. Hỏi: “Người này đang giấu gì?”. Họ đoán đúng mà không được mách là đạt.', 'Let someone read it. Ask “What is this person hiding?”. A right guess without hints means it works.'],
+  ] },
+];
+export default lecture;

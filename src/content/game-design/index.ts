@@ -1,4 +1,4 @@
-// Môn Game Design: 20 bài chia 5 chương.
+// Môn Game Design: 25 bài chia 6 chương.
 import type { Course } from '../types';
 import { SOURCES } from './nguon';
 
@@ -36,7 +36,18 @@ const course: Course = {
           sub: ['Game được làm từ gì?', 'What is a game made of?'],
         },
         { id: 'u7', title: ['Tâm lý người chơi', 'Player psychology'], sub: ['Flow, niềm vui và kiểu người chơi', 'Flow, fun and player types'] },
+      ],
+    },
+    {
+      title: ['Viết truyện cho game', 'Writing stories for games'],
+      tint: 'yellow',
+      units: [
         { id: 'u18', title: ['Kể chuyện qua lối chơi', 'Storytelling through play'], sub: ['Lựa chọn, nhánh, môi trường biết nói', 'Choices, branches, rooms that speak'] },
+        { id: 'u21', title: ['Cấu trúc cốt truyện', 'Plot structure'], sub: ['Ba hồi, Kishōtenketsu, hành trình anh hùng', 'Three acts, Kishōtenketsu, the hero’s journey'] },
+        { id: 'u22', title: ['Nhân vật và lời thoại', 'Characters and dialogue'], sub: ['Ẩn ý, ba kiểu đáp, NPC có đời riêng', 'Subtext, three replies, NPCs with lives'] },
+        { id: 'u23', title: ['Lựa chọn và nhánh', 'Choices and branches'], sub: ['Lựa chọn có chủ ý, hình dạng nhánh, storylet', 'Intentional choices, branching shapes, storylets'] },
+        { id: 'u24', title: ['Kể qua không gian và hệ thống', 'Story through space and systems'], sub: ['Căn phòng đọc được, luật chơi không nói ngược', 'Readable rooms, rules that agree'] },
+        { id: 'u25', title: ['Tài liệu truyện và quy trình', 'Story documents and process'], sub: ['Tóm tắt, dàn ý, bảng thoại, chơi thử', 'Summary, outline, dialogue sheet, playtests'] },
       ],
     },
     {
