@@ -3,6 +3,7 @@
 import { lazy, type ComponentType, type ReactNode } from 'react';
 import { IconBook, IconFile, IconHome, IconRepeat, IconUser } from './components/Icons';
 import type { Text } from './content/types';
+import { ACCOUNT_ON } from './dong-bo/account';
 import HomePage from './features/trang-chu/HomePage';
 
 export const APP_NAME = 'Study Gym';
@@ -10,7 +11,7 @@ export const APP_NAME = 'Study Gym';
 export interface Section { path: string; label: Text; icon: ReactNode; page: ComponentType; sub?: [string, ComponentType][] }
 
 export const SECTIONS: Section[] = [
-  { path: '/', label: ['Trang chủ', 'Home'], icon: <IconHome />, page: HomePage },
+  { path: '/', label: ['Trang chủ', 'Home'], icon: <IconHome />, page: HomePage, sub: ACCOUNT_ON ? [['/xep-hang', lazy(() => import('./features/xep-hang/RankPage'))]] : [] },
   {
     path: '/mon', label: ['Môn học', 'Subjects'], icon: <IconBook />, page: lazy(() => import('./features/mon-hoc/SubjectsPage')),
     sub: [

@@ -1,0 +1,10 @@
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.board li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+.board .me { border: 2px solid var(--primary); }
+.place { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: var(--r); background: var(--tint, var(--surface)); color: var(--tint-ink, var(--text)); }
+.who { flex: 1; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.who i { margin-left: 8px; font-style: normal; background: var(--surface); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.val svg { width: 20px; height: 20px; color: var(--fire); }
+.big { width: 48px; height: 48px; color: var(--muted); }
+.name { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }

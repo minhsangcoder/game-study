@@ -6,9 +6,11 @@ import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import './index.css';
 import App from './App';
+import { startAccount } from './dong-bo/account';
 import { initTheme } from './lib/theme';
 
 initTheme();
+startAccount();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

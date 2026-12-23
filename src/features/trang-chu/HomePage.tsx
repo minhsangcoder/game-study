@@ -1,8 +1,9 @@
 // Trang chủ: bài học tiếp theo, tuần này học những ngày nào, và các môn.
 import { Link } from 'react-router-dom';
-import { CourseIcon, IconFire, IconNext, IconRepeat, IconShield } from '../../components/Icons';
+import { CourseIcon, IconFire, IconNext, IconRepeat, IconShield, IconTrophy } from '../../components/Icons';
 import Mascot from '../../components/Mascot';
 import { ALL_UNITS, COURSES, findByKey, unitsOf } from '../../content';
+import { ACCOUNT_ON } from '../../dong-bo/account';
 import { dayKey } from '../../lib/lua';
 import { useProgress } from '../../lib/progress';
 import { useT } from '../../lib/text';
@@ -65,6 +66,8 @@ export default function HomePage() {
         {wrong > 0 && (
           <Link to="/on-tap" className={`card tint ${css.wrong}`} data-tint="yellow"><IconRepeat /><b>{t([`${wrong} câu hay sai đang chờ ôn lại`, `${wrong} missed questions to review`])}</b><IconNext /></Link>
         )}
+
+        {ACCOUNT_ON && <Link to="/xep-hang" className={`card tint ${css.wrong}`} data-tint="lavender"><IconTrophy /><b>{t(['Bảng xếp hạng chuỗi lửa và kinh nghiệm', 'Fire and XP leaderboard'])}</b><IconNext /></Link>}
 
         <section className="stack">
           <h2>{t(['Môn học', 'Subjects'])}</h2>

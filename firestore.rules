@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // Tiến độ học: chỉ chủ tài khoản đọc và ghi được.
+    match /progress/{uid} {
+      allow read, delete: if me(uid);
+      allow create, update: if me(uid)
+        && request.resource.data.keys().hasOnly(['data', 'rev', 'at'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 300000
+        && request.resource.data.rev is string && request.resource.data.rev.size() < 100
+        && request.resource.data.at == request.time;
+    }
+
+    // Bảng xếp hạng: ai đăng nhập cũng xem được, mỗi người chỉ ghi dòng của mình.
+    // Chỉ có tên hiển thị và điểm, không có email.
+    match /ranks/{uid} {
+      allow get, list: if request.auth != null;
+      allow delete: if me(uid);
+      allow create, update: if me(uid)
+        && request.resource.data.keys().hasOnly(['name', 'xp', 'fire', 'until', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 24
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp < 1000000
+        && request.resource.data.fire is int && request.resource.data.fire >= 0 && request.resource.data.fire < 5000
+        && request.resource.data.until is int && request.resource.data.until < request.time.toMillis() + 5 * 86400000
+        && request.resource.data.at == request.time;
+    }
+  }
+}

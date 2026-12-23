@@ -35,7 +35,23 @@ Chép một file trong `src/mau/`, sửa phần đầu và các mục, rồi ch�
 Tạo thư mục `src/content/<ma-mon>/` có `index.ts` và `bai/` như trên. Web tự nhận môn mới, không phải sửa chỗ nào khác. Nhờ AI làm thì bảo nó đọc `CLAUDE.md` trước.
 
 ## Tiến độ học
-Lưu trong trình duyệt của từng máy. Muốn mang sang máy khác: mục **Của tôi → Chép mã tiến độ**, rồi dán ở máy kia. Đã mở bài nào thì mất mạng vẫn xem lại được bài đó.
+Luôn lưu trong trình duyệt của từng máy, nên không đăng nhập vẫn học được. Đăng nhập thì tiến độ được gộp giữa các máy. Không muốn tạo tài khoản: mục **Của tôi → Chép mã tiến độ**, rồi dán ở máy kia. Đã mở bài nào thì mất mạng vẫn xem lại được bài đó.
+
+**Giữ lửa**: làm xong một lượt câu hỏi là giữ được lửa hôm đó, theo giờ trên máy. Cứ 7 ngày lửa được một lá chắn (tối đa 2), lỡ một ngày thì tự dùng một lá.
+
+## Bật đăng nhập và bảng xếp hạng
+Dùng Firebase gói Spark (miễn phí, không cần thẻ). Khi `src/dong-bo/config.ts` còn để `null` thì web ẩn các phần này.
+1. Vào https://console.firebase.google.com, tạo dự án mới (không cần Google Analytics).
+2. Trang tổng quan: bấm biểu tượng Web `</>`, đặt tên, **Register app**. Chép đoạn `firebaseConfig`.
+3. **Security → Authentication → Sign-in method**: bật **Google** và **Email/Password**.
+4. **Authentication → Settings → Authorized domains**: thêm tên miền của web, ví dụ `<tên>.github.io`.
+5. **Databases & Storage → Firestore → Create database**: chọn vị trí gần (Singapore là `asia-southeast1`), chế độ **Production**.
+6. Trong Firestore, mở tab **Rules**, thay toàn bộ bằng nội dung [`firestore.rules`](firestore.rules), rồi **Publish**.
+7. Điền `apiKey`, `authDomain`, `projectId`, `appId` vào `src/dong-bo/config.ts`. Bốn giá trị này công khai được; dữ liệu được bảo vệ bằng quy tắc ở bước 6.
+
+Điểm trên bảng do trình duyệt gửi lên nên người rành kỹ thuật có thể gian lận trong giới hạn của quy tắc. Muốn gỡ một dòng: xóa tài liệu trong bộ `ranks` ở Firebase Console.
+
+Thử ở máy với Firebase giả lập (cần Java): `npx firebase-tools emulators:start --project demo-study-gym`, rồi `VITE_FB_GIA_LAP=1 npm run dev`.
 
 ## Nguồn
 Danh sách đầy đủ ở mục **Của tôi → Nguồn tài liệu**. Chương “Làm nghề ở studio” của môn Game Design tóm tắt bài viết của thầy Teddy Phan (group Làm Game Hiện Đại), đưa vào với sự cho phép của thầy. Hai bài phỏng vấn dựa trên danh sách câu hỏi của ITviec. Phần bài giảng do Claude soạn thêm.

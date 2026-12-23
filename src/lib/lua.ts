@@ -38,3 +38,11 @@ export function fire(days: readonly string[], now = dayKey()): Fire {
   gap(end);
   return { n, best, shields, today: prev === end && n > 0, saved, lost };
 }
+
+/** Lúc lửa sẽ tắt nếu không học thêm (ms): hết ngày kế tiếp, cộng thêm một ngày cho mỗi lá chắn. */
+export function fireEnds(days: readonly string[], now = dayKey()): number {
+  const last = [...days].filter(d => d <= now).sort().pop();
+  if (!last) return 0;
+  const [y, m, d] = last.split('-').map(Number);
+  return new Date(y, m - 1, d + fire(days, last).shields + 2).getTime();
+}

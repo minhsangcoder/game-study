@@ -8,11 +8,12 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
   - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
   - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
 - `src/sections.tsx`: mục trên menu và đường dẫn. `src/App.tsx`: khung web.
-- `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan`.
+- `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan`, `xep-hang`.
 - `src/labs/`: ô thử nghiệm tương tác. Thêm ô mới: thêm mã vào `LabId` (`content/types.ts`), viết component, khai báo trong `Lab.tsx`.
 - `src/mau/*.md`: mẫu tài liệu cho công cụ format, thêm file là có mẫu mới. Đầu file: `ten`, `dung` (`việt ‖ anh`), `bai` (`<mon>/<bai>`), `thu`, `tieu-de`. Mỗi mục: `## Tên ‖ Name`, `? gợi ý ‖ hint`, `= từ khóa, cách gọi khác` để nhận ra tiêu đề trong file người dùng, rồi bài mẫu.
 - `src/tool/`: `doc.ts` đọc file thành Markdown, `xep.ts` xếp vào mục (không được làm mất chữ của người dùng), `xuat.ts` tạo Word/HTML/MD, `md.ts` bộ đọc Markdown. Giao diện ở `src/features/cong-cu/`. File xử lý trong trình duyệt, không gửi đi đâu.
 - `src/lib/`: `progress.ts` (tiến độ, XP, câu hay sai), `lua.ts` (giữ lửa: tính từ `days`, lá chắn, mốc; không lưu riêng số ngày lửa; không import `progress.ts` ở đây kẻo vòng lặp làm mất tiến độ lúc nạp), `quiz.ts` (xáo câu), `text.tsx` (hai ngôn ngữ, `**đậm**`), `theme.ts`.
+- `src/dong-bo/`: tài khoản, đồng bộ, xếp hạng (Firebase). `config.ts` (để `null` là ẩn hết), `firebase.ts` là file duy nhất gọi SDK và chỉ được tải lười, `account.ts` quyết định khi nào đồng bộ. Gộp hai máy ở `mergeSync` trong `progress.ts`. Đổi trường ghi lên mạng thì sửa cả `firestore.rules`, và chủ dự án phải dán lại quy tắc vào Firebase Console. Bảng xếp hạng chỉ chứa tên hiển thị và điểm, không bao giờ có email.
 - `DESIGN.md`: quy tắc giao diện. Màu khai báo ở đầu `src/index.css`.
 
 ## Viết bài
@@ -27,6 +28,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 
 ## Không được làm
 - **Không đổi mã bài, mã môn, khóa `gdlearn-v1`**: tiến độ của người học gắn với chúng. `legacyKeys` chỉ dành cho Game Design.
+- Thêm trường vào `Progress` thì thêm cả ở `parseProgress`, `mergeProgress` và `sameProgress`, không thì mất khi đồng bộ.
 - Thêm câu bài tập thì thêm vào **cuối** mảng `ex`: danh sách câu hay sai nhớ theo số thứ tự câu.
 - Không viết mã màu ngoài `index.css` (trừ canvas và hình vẽ), phải có cả bản sáng và tối.
 

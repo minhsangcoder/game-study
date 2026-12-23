@@ -117,6 +117,9 @@ export function mergeSync(base: Progress | null, mine: Progress, theirs: Progres
   }
   return { ...mergeProgress(mine, theirs), xp: Math.max(0, mine.xp + theirs.xp - from.xp), wrong };
 }
+const flat = (p: Progress) => JSON.stringify([p.xp, p.epoch ?? 0, [...p.days].sort(), Object.entries(p.wrong).sort(), Object.entries(p.done).map(([k, v]) => [k, !!v.notes, v.best ?? 0, !!v.pass]).sort()]);
+/** Hai bản có cùng nội dung học không. Bỏ qua ngôn ngữ và bài mở gần nhất vì mỗi máy một khác. */
+export const sameProgress = (a: Progress, b: Progress) => flat(a) === flat(b);
 /** Thay toàn bộ tiến độ đang dùng: sau khi đồng bộ hoặc đổi tài khoản. */
 export const replaceProgress = (p: Progress) => set(p);
 export const onProgress = subscribe;
