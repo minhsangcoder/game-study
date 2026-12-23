@@ -54,6 +54,47 @@ const lecture: Block[] = [
     ] },
   { k: 'h', t: ['Khắc chế vòng tròn, có con số', 'Rock-paper-scissors with numbers'] },
   { k: 'p', t: ['Kiếm thắng cung, cung thắng giáo, giáo thắng kiếm. Nếu bên khắc chế thắng 100%, trận đấu quyết định từ lúc chọn quân. Cho bên khắc chế lợi khoảng 60 đến 70% thì người chơi giỏi vẫn lật được. Con số đúng phải tìm bằng chơi thử.', 'Sword beats bow, bow beats spear, spear beats sword. If counters win 100% of the time, the match ends at army selection. Give the counter roughly a 60 to 70% edge and skill can still flip it. The right figure comes from playtests.'] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Ngân sách sức mạnh: định giá mọi thứ', 'Power budget: put a price on everything'] },
+    { k: 'p', t: ['Cho mỗi thuộc tính một giá, rồi mỗi món đồ cùng bậc có tổng bằng nhau. Số minh họa:', 'Give each stat a price, then keep equal totals within a tier. Illustrative:'] },
+    { k: 'bang', head: [['Món', 'Item'], ['Sát thương (1 điểm = 1)', 'Damage (1 pt = 1)'], ['Tốc độ (10% = 3)', 'Speed (10% = 3)'], ['Máu (10 = 2)', 'Health (10 = 2)'], ['Tổng', 'Total']], rows: [
+      [['Rìu', 'Axe'], ['12', '12'], ['0', '0'], ['0', '0'], ['12', '12']],
+      [['Dao găm', 'Dagger'], ['6', '6'], ['6', '6'], ['0', '0'], ['12', '12']],
+      [['Khiên gai', 'Spiked shield'], ['4', '4'], ['0', '0'], ['8', '8'], ['12', '12']],
+    ] },
+    { k: 'p', t: ['Bảng cho bạn điểm **xuất phát** công bằng, không phải đáp án. Hiệu ứng ghép (đốt cháy cộng làm chậm) thường mạnh hơn tổng từng phần, nên vẫn phải chơi thử.', 'This gives a fair **starting point**, not the answer. Combined effects are often stronger than their sum, so you still playtest.'] },
+    { k: 'h', t: ['Tuyến tính, giảm dần, có trần', 'Linear, diminishing, capped'] },
+    { k: 'bang', head: [['Giáp', 'Armour'], ['Trừ thẳng 1% mỗi điểm', 'Flat 1% each'], ['100 ÷ (100 + giáp)', '100 ÷ (100 + armour)']], rows: [
+      [['50', '50'], ['chịu 50%', 'takes 50%'], ['chịu 67%', 'takes 67%']],
+      [['90', '90'], ['chịu 10%', 'takes 10%'], ['chịu 53%', 'takes 53%']],
+      [['100', '100'], ['**bất tử**', '**immortal**'], ['chịu 50%', 'takes 50%']],
+      [['300', '300'], ['hỏng công thức', 'formula breaks'], ['chịu 25%', 'takes 25%']],
+    ] },
+    { k: 'p', t: ['Công thức thứ hai không bao giờ chạm 0. Mỗi điểm giáp vẫn thêm cùng một lượng máu hiệu quả, nên luôn đáng mua mà không phá game.', 'The second never reaches zero. Each point still adds the same effective health, so it stays worth buying without breaking the game.'] },
+    { k: 'hoi', q: ['Giảm hồi chiêu cộng thẳng, mỗi món 20%, không có trần. Người chơi gom đủ 5 món. Chuyện gì xảy ra?', 'Cooldown reduction stacks flat, 20% per item, no cap. A player collects 5. What happens?'], o: [['Chiêu hồi nhanh gấp đôi', 'Skills recharge twice as fast'], ['Chiêu không còn hồi, dùng liên tục', 'No cooldown at all, endless casting'], ['Hồi chiêu còn 20%', '20% of the cooldown remains']], a: 1, e: ['5 × 20% = 100%. Cộng thẳng theo phần trăm luôn cần trần, hoặc nhân dồn: 0,8 mũ 5 còn khoảng 33%.', '5 × 20% = 100%. Flat percentages need a cap, or multiply instead: 0.8 to the 5th leaves about 33%.'] },
+    { k: 'h', t: ['Tỉ lệ chọn và tỉ lệ thắng, đọc cùng nhau', 'Read pick rate and win rate together'] },
+    { k: 'bang', head: [['So sánh', 'Compare'], ['Thắng nhiều', 'Wins a lot'], ['Thắng ít', 'Wins little']], rows: [
+      [['Nhiều người chọn', 'Popular'], ['Quá mạnh, giảm nhẹ', 'Too strong, nerf gently'], ['Vui hoặc dễ hiểu, giữ sức hút', 'Fun or simple, keep its charm']],
+      [['Ít người chọn', 'Rare'], ['Khó dùng, chỉ người giỏi chơi. Coi chừng', 'Specialists only, careful'], ['Yếu hoặc khó hiểu, làm lại', 'Weak or unclear, rework']],
+    ] },
+    { k: 'p', t: ['Luôn tách theo **trình độ**. Một nhân vật có thể thắng 58% ở bậc thấp và 45% ở bậc cao: tăng hay giảm đều làm hỏng một nhóm, phải đổi cách nó hoạt động.', 'Always split by **skill tier**. A hero may win 58% at low rank and 45% at high rank: any buff or nerf hurts one group, so change how it works.'] },
+    { k: 'h', t: ['Xúc xắc và độ dao động', 'Dice and variance'] },
+    { k: 'p', t: ['Cùng trung bình, cảm giác khác hẳn:', 'Same average, very different feel:'] },
+    { k: 'bang', head: [['Cách gieo', 'Roll'], ['Trung bình', 'Average'], ['Khoảng', 'Range'], ['Cảm giác', 'Feels']], rows: [
+      [['1d12 + 1', '1d12 + 1'], ['7,5', '7.5'], ['2–13', '2–13'], ['Thất thường', 'Swingy']],
+      [['3d4', '3d4'], ['7,5', '7.5'], ['3–12, hay ra 7–8', '3–12, mostly 7–8'], ['Đáng tin', 'Dependable']],
+      [['Luôn 7 hoặc 8', 'Always 7 or 8'], ['7,5', '7.5'], ['7–8', '7–8'], ['Tính trước được', 'Predictable']],
+    ] },
+    { k: 'p', t: ['Nhiều xúc xắc nhỏ thì kết quả dồn về giữa. Vũ khí hạng nặng hợp với dao động lớn, đồ cho game chiến thuật hợp với dao động nhỏ.', 'Several small dice cluster in the middle. Heavy weapons suit big swings, tactics games suit small ones.'] },
+    { k: 'h', t: ['Cân bằng kinh tế thời gian', 'Balancing time'] },
+    { k: 'p', t: ['Quy mọi thứ ra **phút chơi**. Thưởng 50 vàng cho nhiệm vụ 2 phút là 25 vàng một phút. Nhiệm vụ 10 phút cho 100 vàng chỉ 10 vàng một phút, và sẽ bị bỏ. Lập một cột “vàng mỗi phút” cho mọi hoạt động, chỗ nào vọt lên chính là chỗ mọi người sẽ cày.', 'Convert everything to **minutes played**. 50 gold for 2 minutes is 25 per minute. 100 gold for 10 minutes is only 10 and will be ignored. Add a gold-per-minute column for every activity: the spike is where everyone will farm.'] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**Bạn cân bằng một vũ khí mới thế nào?** Nói rõ vai trò, so với một món chuẩn, tính TTK, chơi thử, rồi nhìn số liệu theo trình độ.', '**How do you balance a new weapon?** State its role, compare with a baseline, compute TTK, playtest, then check data by skill tier.'],
+      ['**Tăng cái yếu hay giảm cái mạnh?** Thường tăng cái yếu, vì mất đồ thì đau. Khi một thứ phá cả hệ thống thì phải giảm, và giải thích.', '**Buff or nerf?** Usually buff, since losing power hurts. When something breaks the whole system, nerf it and explain.'],
+      ['**Cân bằng hoàn hảo có tốt không?** Không hẳn. Lệch một chút tạo chuyện để bàn, miễn là có cách khắc chế.', '**Is perfect balance good?** Not really. Slight imbalance gives people something to solve, as long as counters exist.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: bảng cân bằng đầu tiên', 'Practice: a first balance sheet'], steps: [['Mở Google Sheets, tạo 4 vũ khí với sát thương, tốc độ, giá.', 'In Google Sheets create 4 weapons with damage, speed and price.'], ['Thêm cột DPS và cột TTK với 3 loại địch: 50, 120, 300 máu.', 'Add DPS and TTK columns for 3 enemies: 50, 120 and 300 HP.'], ['Tìm vũ khí nào không bao giờ là tốt nhất, rồi cho nó một lý do để tồn tại.', 'Find the weapon that is never best and give it a reason to exist.']] },
 ];
 export default lecture;

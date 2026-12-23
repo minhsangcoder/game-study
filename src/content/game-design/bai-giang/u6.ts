@@ -35,6 +35,47 @@ const lecture: Block[] = [
   { k: 'h', t: ['Kiểm tra một quyết định bằng 3 câu hỏi', 'Test a decision with 3 questions'] },
   { k: 'list', items: [['**Có đủ thông tin để đoán không?** Không biết gì thì chỉ là tung xu.', '**Is there enough information to guess?** With none it is a coin flip.'], ['**Có cái giá không?** Chọn bên nào cũng được cả thì không cần nghĩ.', '**Is there a cost?** If you get everything either way there is nothing to think about.'], ['**Kết quả có thấy được không?** Không thấy khác biệt thì lần sau chọn bừa.', '**Is the result visible?** If you cannot see a difference you choose at random next time.']] },
   { k: 'vd', h: ['Hai cánh cửa', 'Two doors'], t: [['Bản A: hai cửa giống hệt. Không có thông tin, nên không phải quyết định.', 'Version A: identical doors. No information, so no decision.'], ['Bản B: cửa trái nghe tiếng thở của quái, bên dưới khe cửa có ánh vàng. Cửa phải im lặng. Giờ người chơi cân giữa thưởng và nguy hiểm.', 'Version B: breathing behind the left door and a golden glow under it. The right one is silent. Now players weigh reward against danger.']] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Ngẫu nhiên trước và ngẫu nhiên sau', 'Input and output randomness'] },
+    { k: 'bang', head: [['So sánh', 'Compare'], ['Ngẫu nhiên trước khi chọn', 'Before the choice'], ['Ngẫu nhiên sau khi chọn', 'After the choice']], rows: [
+      [['Ví dụ', 'Example'], ['Rút 5 lá rồi tính cách đánh', 'Draw 5 cards, then plan'], ['Bắn 85% trúng, và trượt', 'An 85% shot that misses']],
+      [['Cảm giác', 'Feels like'], ['Bài toán mới mỗi lượt', 'A fresh puzzle'], ['Hồi hộp, dễ ức chế', 'Tense, sometimes unfair']],
+      [['Hợp với', 'Suits'], ['Game chiến thuật', 'Strategy'], ['Khoảnh khắc kịch tính', 'Dramatic moments']],
+    ] },
+    { k: 'p', t: ['Muốn giữ kịch tính mà bớt ức chế: cho thấy trước xác suất, cho cách giảm rủi ro, và để thất bại vẫn được một phần.', 'To keep drama with less frustration: show the odds, offer ways to lower risk, and let failure still give something.'] },
+    { k: 'h', t: ['Bao nhiêu thông tin là đủ?', 'How much information is enough?'] },
+    { k: 'list', items: [
+      ['**Thấy hết** (cờ vua): thắng thua do tính toán. Dễ bị “tê liệt vì nghĩ”.', '**Everything visible** (chess): pure calculation, with a risk of analysis paralysis.'],
+      ['**Giấu một phần** (bài tây): có chỗ cho đoán ý và lừa nhau.', '**Partly hidden** (poker): room for reading and bluffing.'],
+      ['**Giấu hết:** chỉ còn may rủi.', '**All hidden:** just luck.'],
+    ] },
+    { k: 'p', t: ['Chiến thuật hay thường nằm ở giữa: biết đủ để đoán, chưa đủ để chắc.', 'Good strategy usually sits in the middle: enough to guess, not enough to be sure.'] },
+    { k: 'h', t: ['Chiến thuật luôn thắng, tìm bằng bảng', 'Finding a dominant strategy with a table'] },
+    { k: 'p', t: ['Ghi kết quả khi chiến thuật ở hàng gặp chiến thuật ở cột. Số là tỉ lệ thắng, minh họa.', 'Win rate when the row meets the column. Illustrative.'] },
+    { k: 'bang', head: [['So sánh', 'Compare'], ['Tấn công sớm', 'Rush'], ['Phát triển', 'Expand'], ['Phòng thủ', 'Defend']], rows: [
+      [['Tấn công sớm', 'Rush'], ['50%', '50%'], ['65%', '65%'], ['35%', '35%']],
+      [['Phát triển', 'Expand'], ['35%', '35%'], ['50%', '50%'], ['65%', '65%']],
+      [['Phòng thủ', 'Defend'], ['65%', '65%'], ['35%', '35%'], ['50%', '50%']],
+    ] },
+    { k: 'p', t: ['Bảng này khỏe: mỗi cách thắng một cách và thua một cách. Nếu có một hàng **không số nào dưới 50%**, đó là chiến thuật luôn tốt, và hai hàng kia sẽ biến mất khỏi game.', 'This table is healthy: each beats one and loses to one. A row with **nothing under 50%** is dominant, and the other two will vanish from play.'] },
+    { k: 'hoi', q: ['Hàng “Phòng thủ” đổi thành 65%, 55%, 50%. Chuyện gì sẽ xảy ra?', 'The Defend row becomes 65%, 55%, 50%. What happens?'], o: [['Game đa dạng hơn', 'The game gets more varied'], ['Mọi người đều phòng thủ, trận đấu dài và chán', 'Everyone defends and matches turn long and dull'], ['Không đổi gì vì chênh rất ít', 'Nothing, the gap is small']], a: 1, e: ['Phòng thủ không thua ai nữa. Người chơi giỏi nhận ra trong vài ngày, rồi mọi người chép theo.', 'Defending no longer loses to anything. Good players notice in days and everyone copies them.'] },
+    { k: 'h', t: ['Quá tải lựa chọn', 'Too many choices'] },
+    { k: 'list', num: true, items: [
+      ['Đưa ra **ba** lựa chọn khác nhau hẳn thay vì mười cái na ná.', 'Offer **three** truly different options instead of ten similar ones.'],
+      ['Mở dần: mỗi lúc thêm một loại quyết định.', 'Unlock gradually, one kind of decision at a time.'],
+      ['Có lựa chọn mặc định an toàn cho người chưa muốn nghĩ.', 'Provide a safe default for people who do not want to think yet.'],
+      ['Cho đổi ý với giá rẻ ở đầu game, đắt dần về sau.', 'Make changing your mind cheap early and costlier later.'],
+    ] },
+    { k: 'h', t: ['Luật nổi: ít luật, nhiều tình huống', 'Emergence: few rules, many situations'] },
+    { k: 'p', t: ['Lửa đốt cỏ. Nước dập lửa. Điện truyền qua nước. Gió đẩy lửa. Bốn luật nhỏ tạo ra hàng chục cách giải mà bạn không phải viết từng cái.', 'Fire burns grass. Water puts out fire. Electricity runs through water. Wind pushes fire. Four small rules create dozens of solutions you never scripted.'] },
+    { k: 'p', t: ['Bí quyết: luật tác động lên **thuộc tính** (cháy được, dẫn điện), không lên từng món đồ. Thêm một món mới, nó tự khớp với mọi luật cũ. Cái giá là phải thử nhiều hơn, vì người chơi sẽ tìm ra thứ bạn không ngờ.', 'The trick: rules act on **properties** (flammable, conductive), not on named items. A new item then fits every old rule. The cost is more testing, because players will find things you did not expect.'] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**Lựa chọn thế nào là có ý nghĩa?** Hiểu được, có đánh đổi, và thấy hậu quả.', '**What makes a choice meaningful?** You understand it, it costs something, and you see the result.'],
+      ['**Core loop của game bạn thích?** Vẽ ba mũi tên: làm gì, được gì, dùng cái đó để làm gì tiếp.', '**Core loop of a game you like?** Three arrows: do what, gain what, spend it on what.'],
+      ['**May rủi có làm game mất công bằng không?** Không, nếu người giỏi vẫn thắng nhiều hơn qua nhiều ván và người chơi có cách xử lý khi xui.', '**Does luck make a game unfair?** Not if skill still wins over many rounds and players have tools against bad luck.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: sửa trò oẳn tù tì', 'Practice: fix rock-paper-scissors'], steps: [['Oẳn tù tì gần như chọn mù. Thêm đúng một luật để người chơi có thông tin mà suy luận.', 'Rock-paper-scissors is nearly a blind choice. Add exactly one rule that gives players something to reason about.'], ['Gợi ý: thắng bằng Búa được 3 điểm, thắng bằng Kéo hoặc Bao được 1 điểm.', 'Hint: winning with Rock is worth 3 points, others 1.'], ['Chơi 10 lượt với một người bạn, ghi lại lúc cả hai bắt đầu đoán ý nhau.', 'Play 10 rounds and note when you start reading each other.']] },
 ];
 export default lecture;

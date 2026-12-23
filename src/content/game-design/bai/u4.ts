@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Cách Đại học Tartu dạy sinh viên viết GDD ngắn gọn cho dự án đầu tay.', 'How the University of Tartu teaches a short GDD for a first project.'],
   src: ['ut'],
   lecture,
+  nho: [
+    ['Một trang canvas làm mâu thuẫn hiện ra sớm.', 'A one-page canvas exposes contradictions early.'],
+    ['MVP là thí nghiệm có câu hỏi, không phải game bị cắt bớt.', 'An MVP is an experiment with a question, not a cut-down game.'],
+    ['Bản thử nào cũng chỉ trả lời một câu.', 'One prototype, one question.'],
+    ['Viết điều kiện dừng trước khi thử.', 'Write the stop condition before testing.'],
+    ['Cắt trên giấy rẻ hơn cắt ở tháng cuối.', 'Cutting on paper is cheaper than cutting in the last month.'],
+    ['Ước lượng ba con số, rồi cộng thêm phần sửa lỗi.', 'Estimate with three numbers, then add bug time.'],
+  ],
   notes: [
     {
       h: ['Tóm tắt bằng 6 câu hỏi', 'Summary in 6 questions'],

@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['MDA là khung phân tích game được trích dẫn nhiều nhất. Nắm nó là nói chuyện được với mọi designer.', 'MDA is the most-cited game analysis framework. Know it and you can talk with any designer.'],
   src: ['mda'],
   lecture,
+  nho: [
+    ['Bạn chỉ viết được luật. Hành vi và cảm xúc tự nảy ra.', 'You only write rules. Behaviour and feelings emerge.'],
+    ['Thiết kế đi từ cảm xúc về luật, kiểm tra đi từ luật tới cảm xúc.', 'Design from feeling back to rule, test from rule to feeling.'],
+    ['Chọn một cảm xúc chính, một hai cảm xúc phụ.', 'Pick one main feeling and one or two support ones.'],
+    ['Vòng dương kết thúc trận, vòng âm giữ hy vọng.', 'Positive loops end matches, negative loops keep hope.'],
+    ['Người chơi chọn đường ít tốn sức nhất, hãy làm đường đó vui.', 'Players take the easiest path, so make that path fun.'],
+    ['Mỗi lần chỉ đổi một luật rồi nhìn hành vi.', 'Change one rule at a time and watch behaviour.'],
+  ],
   notes: [
     {
       h: ['M – D – A', 'M – D – A'],

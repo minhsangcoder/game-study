@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Ba nguồn kinh điển: Fullerton, Salen & Zimmerman và Sid Meier.', 'Three classics: Fullerton, Salen & Zimmerman and Sid Meier.'],
   src: ['fullerton', 'rules', 'meier'],
   lecture,
+  nho: [
+    ['Tám yếu tố hình thức là bảng kiểm khi game có gì đó sai.', 'The formal elements are a checklist when something feels off.'],
+    ['Quyết định cần thông tin, cái giá và hậu quả.', 'A decision needs information, a cost and a consequence.'],
+    ['Ngẫu nhiên trước khi chọn tạo bài toán, sau khi chọn tạo hồi hộp.', 'Randomness before a choice makes puzzles, after it makes tension.'],
+    ['Hàng nào không thua ai thì các hàng khác sẽ biến mất.', 'A row that never loses erases the others.'],
+    ['Ba lựa chọn khác hẳn nhau hơn mười lựa chọn na ná.', 'Three distinct options beat ten similar ones.'],
+    ['Đổi một yếu tố của game quen là cách rẻ nhất để có ý mới.', 'Changing one element of a known game is the cheapest new idea.'],
+  ],
   notes: [
     {
       h: ['8 yếu tố hình thức', '8 formal elements'],

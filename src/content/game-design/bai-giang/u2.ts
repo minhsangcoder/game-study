@@ -21,6 +21,48 @@ const lecture: Block[] = [
   { k: 'h', t: ['Viết một câu giới thiệu trong 4 bước', 'Write a one-liner in 4 steps'] },
   { k: 'list', num: true, items: [['**Ai:** người chơi là ai trong game? “Người lái phà”.', '**Who:** who are you in the game? “A ferry pilot”.'], ['**Làm gì:** động từ chính. “Xếp hành khách vào ghế”.', '**Does what:** the main verb. “Seats passengers”.'], ['**Để làm gì:** mục tiêu thấy được. “Cho phà không nghiêng”.', '**Why:** a visible goal. “So the ferry stays level”.'], ['**Có gì lạ:** chi tiết khiến người nghe hỏi thêm. “Không ai ngồi cạnh người mình đang giận”.', '**Twist:** the detail that makes people ask more. “And nobody sits beside someone they are angry with”.']] },
   { k: 'so', bad: ['Một game giải đố độc đáo với đồ họa đẹp và cốt truyện cảm động.', 'A unique puzzle game with beautiful art and a moving story.'], good: ['Bạn lái chuyến phà cuối ngày, xếp khách sao cho phà không nghiêng và không ai ngồi cạnh người mình đang giận.', 'You pilot the last ferry of the day, seating passengers so it stays level and nobody sits by someone they are angry with.'] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Chọn giữa năm ý tưởng bằng bảng điểm', 'Choosing between ideas with a scorecard'] },
+    { k: 'p', t: ['Chấm từ 1 đến 5, nhân trọng số, cộng lại. Số dưới đây là minh họa.', 'Score 1 to 5, multiply by weight, add up. Illustrative numbers.'] },
+    { k: 'bang', head: [['Tiêu chí', 'Criterion'], ['Trọng số', 'Weight'], ['Lái phà', 'Ferry'], ['Nuôi rồng', 'Dragons']], rows: [
+      [['Hành động cốt lõi hấp dẫn', 'Core action appeals'], ['3', '3'], ['4', '4'], ['3', '3']],
+      [['Nhóm làm được', 'Team can build it'], ['3', '3'], ['5', '5'], ['2', '2']],
+      [['Dễ hiểu trong 5 giây', 'Clear in 5 seconds'], ['2', '2'], ['4', '4'], ['5', '5']],
+      [['Mình muốn làm một năm', 'We would enjoy a year on it'], ['2', '2'], ['3', '3'], ['5', '5']],
+      [['**Tổng**', '**Total**'], ['10', '10'], ['**41**', '**41**'], ['**35**', '**35**']],
+    ] },
+    { k: 'p', t: ['Điểm không quyết định thay bạn. Nó làm lộ chỗ hai người đang chấm khác nhau, và đó là thứ cần nói chuyện.', 'The score does not decide for you. It shows where two people disagree, and that is what to discuss.'] },
+    { k: 'h', t: ['Hook: vì sao người ta dừng ngón tay lại?', 'The hook: why would a thumb stop scrolling?'] },
+    { k: 'list', items: [
+      ['**Đảo vai:** bạn là người dọn dẹp sau trận đánh, không phải anh hùng.', '**Flip the role:** you clean up after the battle, you are not the hero.'],
+      ['**Trộn hai thứ quen:** bài tây với đánh trùm.', '**Mix two familiar things:** poker hands and boss fights.'],
+      ['**Một luật lạ:** thời gian chỉ chạy khi bạn di chuyển.', '**One strange rule:** time moves only when you do.'],
+      ['**Một cảm xúc hiếm:** dọn đồ vào nhà mới và đọc ra cuộc đời một người.', '**A rare feeling:** unpacking boxes and reading a life from them.'],
+    ] },
+    { k: 'p', t: ['Hook phải **thấy được trong hình hoặc video ngắn**. Nếu phải giải thích ba câu thì nó là tính năng hay, chưa phải hook.', 'A hook must **show in a picture or short clip**. If it takes three sentences to explain, it is a nice feature, not a hook.'] },
+    { k: 'h', t: ['Đọc thị trường mà không bị lừa', 'Reading the market without fooling yourself'] },
+    { k: 'list', num: true, items: [
+      ['Tìm 10 game gần giống, gồm cả game **thất bại**. Chỉ nhìn game thành công thì ý nào cũng có vẻ hay.', 'Find 10 similar games, including **failures**. Looking only at hits makes every idea look good.'],
+      ['Ghi giá, ngày ra, số đánh giá, điểm khen chê.', 'Note price, release date, review count and what people praise or hate.'],
+      ['Đọc 20 đánh giá tiêu cực của game đứng đầu, gom thành 3 nhóm phàn nàn.', 'Read 20 negative reviews of the leader and group them into 3 complaints.'],
+      ['Hỏi: mình chữa được nhóm nào, với nguồn lực mình có?', 'Ask which group you can fix with the resources you have.'],
+    ] },
+    { k: 'p', t: ['Số đánh giá chỉ cho biết **cỡ** của thành công, không cho ra số bản bán chính xác. Tỉ lệ người viết đánh giá khác nhau nhiều giữa các game.', 'Review counts show the **scale** of success, not exact sales. The share of buyers who review varies a lot.'] },
+    { k: 'hoi', q: ['Bạn thấy 5 game cùng thể loại đều bán rất chạy. Kết luận nào thận trọng nhất?', 'Five games in a genre all sold very well. What is the careful conclusion?'], o: [['Thể loại này chắc thắng', 'This genre is a sure win'], ['Phải tìm thêm những game cùng thể loại đã thất bại rồi so', 'Look for games in the genre that failed, then compare'], ['Thể loại này đã bão hòa', 'The genre is saturated']], a: 1, e: ['Năm game đó là những người sống sót. Bạn chưa thấy năm mươi game khác đã chìm.', 'Those five are survivors. You have not seen the fifty that sank.'] },
+    { k: 'h', t: ['Bảng rủi ro: phần người duyệt đọc kỹ', 'The risk table reviewers actually read'] },
+    { k: 'bang', head: [['Rủi ro', 'Risk'], ['Khả năng', 'Likelihood'], ['Hậu quả', 'Impact'], ['Cách thử sớm', 'Early test']], rows: [
+      [['Hành động cốt lõi không vui', 'Core action is not fun'], ['Vừa', 'Medium'], ['Chết dự án', 'Kills it'], ['Bản thử 1 tuần, 5 người chơi', '1-week prototype, 5 players']],
+      [['Mạng nhiều người quá khó', 'Multiplayer is too hard'], ['Cao', 'High'], ['Trễ 3 tháng', '3 months late'], ['Làm thử phần đồng bộ trước', 'Prototype the sync first']],
+      [['Họa sĩ chính bận', 'Lead artist unavailable'], ['Thấp', 'Low'], ['Trễ 1 tháng', '1 month late'], ['Hướng dẫn phong cách và 10 hình mẫu', 'Style guide plus 10 samples']],
+    ] },
+    { k: 'p', t: ['Xếp việc theo rủi ro: thứ dễ giết dự án nhất phải được thử **đầu tiên**, không phải thứ dễ làm nhất.', 'Order work by risk: test what could kill the project **first**, not what is easiest.'] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**Kể ý tưởng game của bạn trong 30 giây.** Người chơi là ai, làm gì, vì sao khó, vì sao khác. Dừng ở đó và để họ hỏi.', '**Pitch your game in 30 seconds.** Who you are, what you do, why it is hard, why it is different. Then stop and let them ask.'],
+      ['**Ý tưởng của bạn giống game X.** Đừng chối. “Đúng, em thích X ở điểm này, và em đổi điểm kia vì…”', '**Your idea is just game X.** Do not deny it. “Yes, I love this part of X, and I changed that part because…”'],
+      ['**Khi nào nên bỏ một ý tưởng?** Khi đã thử đúng câu hỏi quan trọng nhất và câu trả lời là không. Đặt điều kiện bỏ trước khi thử.', '**When do you kill an idea?** When the most important question got a clear no. Set that condition before testing.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: Concept trong 20 phút', 'Practice: a concept in 20 minutes'], steps: [['Viết 5 động từ, gạch đi 2 động từ yếu nhất.', 'Write 5 verbs, cross out the 2 weakest.'], ['Viết một câu giới thiệu dưới 30 chữ, dùng ngôi “bạn”.', 'Write a pitch line under 30 words using “you”.'], ['Viết 3 tính năng mà nếu bỏ đi thì game không còn là nó.', 'Write 3 features without which it is a different game.'], ['Đọc to cho người khác, hỏi họ nghĩ mình sẽ làm gì trong phút đầu.', 'Read it aloud and ask what they think they would do in minute one.']] },
 ];
 export default lecture;

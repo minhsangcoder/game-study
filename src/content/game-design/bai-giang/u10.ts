@@ -36,6 +36,52 @@ const lecture: Block[] = [
       ['3:10', ['Quảng cáo đầu tiên', 'First ad'], ['Hơi khựng', 'A small jolt'], ['Sao đặt sau màn 5?', 'Why after level 5?']],
     ] },
   { k: 'nho', t: ['Chép bảng này vào Google Sheets, mỗi game một trang tính. Sau 10 game bạn sẽ có một kho so sánh thật của riêng mình để kể khi phỏng vấn.', 'Copy this into Google Sheets, one tab per game. After 10 games you own a real comparison set to talk about in interviews.'] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Một tuần thật của người mới', 'A real week for a newcomer'] },
+    { k: 'bang', head: [['Ngày', 'Day'], ['Việc', 'Work'], ['Kỹ năng ẩn', 'Hidden skill']], rows: [
+      [['Thứ Hai', 'Mon'], ['Nhận 8 level cần chỉnh, hỏi lại mục tiêu', 'Get 8 levels to tune, confirm the goal'], ['Hỏi đúng câu', 'Asking the right question']],
+      [['Thứ Ba', 'Tue'], ['Chơi, ghi số lần thử, chỉnh lần 1', 'Play, log attempts, first pass'], ['Ghi chép đều', 'Steady notes']],
+      [['Thứ Tư', 'Wed'], ['Nhập bảng số, soát với dev', 'Enter data, check with the developer'], ['Cẩn thận', 'Care']],
+      [['Thứ Năm', 'Thu'], ['Tháo một game đối thủ, viết một trang', 'Tear down a competitor, one page'], ['Viết ngắn', 'Writing short']],
+      [['Thứ Sáu', 'Fri'], ['Trình bày 5 phút, nhận góp ý, sửa', 'Present 5 minutes, take feedback, fix'], ['Nghe mà không cãi', 'Listening']],
+    ] },
+    { k: 'h', t: ['Ba tháng đầu: đặt mục tiêu thấy được', 'First three months: visible goals'] },
+    { k: 'list', num: true, items: [
+      ['**Tháng 1:** làm việc nhỏ không sai. Biết ai lo việc gì, file nằm đâu, bản game chạy thế nào.', '**Month 1:** small tasks without mistakes. Know who does what, where files live, how to run the build.'],
+      ['**Tháng 2:** làm trọn một phần có người kèm, ví dụ một cụm 10 level.', '**Month 2:** own one supervised piece, such as a set of 10 levels.'],
+      ['**Tháng 3:** tự đề xuất một cải tiến nhỏ, có số trước và sau.', '**Month 3:** propose one small improvement with before and after numbers.'],
+    ] },
+    { k: 'p', t: ['Cuối mỗi tuần, viết 3 dòng: làm gì, học gì, kẹt gì. Tới kỳ đánh giá bạn có sẵn bằng chứng, không phải nhớ lại.', 'Each week write 3 lines: did, learned, stuck. At review time you have evidence instead of memories.'] },
+    { k: 'h', t: ['Nhận góp ý mà không mất tinh thần', 'Taking feedback without losing heart'] },
+    { k: 'bang', head: [['Họ nói', 'They say'], ['Đừng', 'Avoid'], ['Nên', 'Try']], rows: [
+      [['“Level này chán.”', '“This level is boring.”'], ['“Tại em chưa có hình.”', '“The art is not in yet.”'], ['“Anh thấy chán từ đoạn nào ạ?”', '“From which moment did it get dull?”']],
+      [['“Thêm quái đi.”', '“Add enemies.”'], ['Thêm luôn', 'Just adding them'], ['“Mình muốn đoạn này căng hơn, đúng không ạ?”', '“We want more tension here, right?”']],
+      [['“Làm lại hết.”', '“Redo it all.”'], ['Im lặng làm lại', 'Silently redoing it'], ['“Cho em giữ lại điều gì? Mục tiêu mới là gì?”', '“What should I keep, and what is the new goal?”']],
+    ] },
+    { k: 'hoi', q: ['Trưởng nhóm bảo “đổi nút sang màu đỏ”. Bạn nghĩ vấn đề là nút khó thấy. Phản ứng tốt nhất?', 'The lead says “make the button red”. You think the issue is visibility. Best response?'], o: [['Đổi sang đỏ, không nói gì', 'Make it red, say nothing'], ['Từ chối vì đỏ không hợp phong cách', 'Refuse, red breaks the style'], ['Hỏi “có phải vì khó thấy không ạ?”, đưa bản đỏ và một bản khác to hơn, sáng hơn để so', 'Ask “is it hard to see?”, bring the red version and a bigger, brighter one to compare']], a: 2, e: ['Lời đề nghị thường là một giải pháp cho vấn đề chưa nói ra. Tìm ra vấn đề, rồi đưa lựa chọn nhìn thấy được.', 'A request is often a solution to an unspoken problem. Find the problem, then show visible options.'] },
+    { k: 'h', t: ['Hỏi thế nào để được trả lời nhanh', 'Asking so you get a fast answer'] },
+    { k: 'ma', n: 'message.txt', l: [
+      '[Level 24] Need a decision today.',
+      'Goal: 60% first-try wins. Now: 41% (12 testers).',
+      'A) +2 moves      -> about 58%, 5 minutes',
+      'B) remove 1 lock -> clearer, 30 minutes',
+      'I suggest A now, B next sprint. OK?',
+    ] },
+    { k: 'p', t: ['Có bối cảnh, có số, có lựa chọn, có đề xuất. Người bận chỉ cần trả lời một chữ.', 'Context, numbers, options, a recommendation. A busy person can answer with one word.'] },
+    { k: 'h', t: ['Học đều khi đã đi làm', 'Keep learning on the job'] },
+    { k: 'list', items: [
+      ['**Mỗi tuần** tháo một game, một trang.', '**Weekly:** tear down one game, one page.'],
+      ['**Mỗi tháng** làm một bản thử nhỏ ngoài giờ hoặc một game jam.', '**Monthly:** one tiny prototype or a game jam.'],
+      ['**Bảng tính** trước, rồi tới một chút script. Người đọc được code sẽ hỏi được câu hỏi tốt hơn.', '**Spreadsheets** first, then a little scripting. People who read code ask better questions.'],
+      ['Chơi cả game mình **không thích**, để hiểu vì sao người khác thích.', 'Play games you **dislike** to learn why others love them.'],
+    ] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**Vì sao chọn nghề này?** Đừng chỉ nói “em thích chơi game”. Nói về một lần bạn tự sửa hay tự làm luật chơi.', '**Why this job?** Not just “I love games”. Talk about a time you changed or made rules.'],
+      ['**Gần đây bạn chơi gì, thấy gì?** Chuẩn bị một game, một quan sát cụ thể có mốc thời gian, một đề xuất.', '**What are you playing?** Have one game, one timed observation, one suggestion ready.'],
+      ['**Việc lặp lại có làm bạn chán không?** Trả lời thật, và kể cách bạn làm nó nhanh hơn hoặc học được gì từ nó.', '**Does repetitive work bore you?** Be honest, and say how you speed it up or learn from it.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: hồ sơ một game', 'Practice: a game file'], steps: [['Chọn một game đang trong top thể loại bạn muốn làm.', 'Pick a top game in the genre you want to work in.'], ['Chơi 20 phút mỗi ngày trong 5 ngày, ghi 10 phút.', 'Play 20 minutes a day for 5 days, with 10 minutes of notes.'], ['Viết một trang theo khuôn ở trên. Đây là món đầu tiên cho portfolio.', 'Write one page using the format above. That is your first portfolio piece.']] },
 ];
 export default lecture;

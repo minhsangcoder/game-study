@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Trước khi có GDD, ý tưởng phải qua 2 cửa: Concept và Proposal.', 'Before a GDD, an idea passes two gates: Concept and Proposal.'],
   src: ['ryan1'],
   lecture,
+  nho: [
+    ['Ý tưởng tả thế giới, Concept tả người chơi làm gì.', 'An idea describes a world, a concept describes what players do.'],
+    ['Bắt đầu từ động từ, không từ cốt truyện.', 'Start from verbs, not from story.'],
+    ['Hook phải thấy được trong một hình hoặc một đoạn ngắn.', 'A hook must show in one picture or a short clip.'],
+    ['Nghiên cứu cả game thất bại.', 'Study the failures too.'],
+    ['Doanh thu trình bày ba kịch bản kèm giả định.', 'Show revenue as three scenarios with assumptions.'],
+    ['Thử rủi ro lớn nhất trước tiên.', 'Test the biggest risk first.'],
+  ],
   notes: [
     {
       h: ['Tài liệu để làm gì?', 'Why document at all?'],

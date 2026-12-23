@@ -6,6 +6,15 @@ const unit: Unit = {
   intro: ['Màn chơi hay được dựng từ những khối xám xấu xí. Bài này đi từ tờ giấy phác tới một nhiệm vụ mà người chơi muốn làm.', 'Great levels start as ugly grey blocks. This lesson goes from a paper sketch to a quest people want to do.'],
   src: ['schell', 'fullerton', 'bartle'],
   lecture,
+  nho: [
+    ['Khối xám vui rồi mới vẽ đẹp.', 'Fun in grey boxes first, art later.'],
+    ['Nhịp căng và nghỉ xen nhau, đỉnh sau cao hơn đỉnh trước.', 'Alternate tension and rest, with rising peaks.'],
+    ['Mọi khoảng cách dựa vào bộ thước đo của nhân vật.', 'Every distance comes from the character’s metrics.'],
+    ['Vật mốc giúp người chơi tự biết đường.', 'Landmarks let players navigate alone.'],
+    ['Trận hay ghép nhiều vai quái, không chỉ thêm số lượng.', 'Good fights mix enemy roles, not just numbers.'],
+    ['Kiểm tra mọi chỗ có thể kẹt vĩnh viễn.', 'Check everywhere players could get stuck forever.'],
+    ['Nhiệm vụ cần lý do, lựa chọn và dư âm.', 'Quests need a reason, a choice and an echo.'],
+  ],
   notes: [
     { h: ['Greybox', 'Greybox'], tag: ['Quy trình', 'Process'], p: ['Dựng bằng khối xám, chơi thử tới khi vui rồi mới làm hình. Sửa lúc này rẻ nhất.', 'Build from grey blocks, test until fun, then make art. Changes are cheapest now.'] },
     { h: ['Sóng căng và thả', 'Tension and release'], tag: ['Nhịp độ', 'Pacing'], p: ['Đỉnh sau thường cao hơn đỉnh trước, giữa các đỉnh có điểm nghỉ.', 'Each peak usually tops the last, with rest points in between.'] },

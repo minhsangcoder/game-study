@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Người đọc GDD là Code, Art, Tester, PM chứ không phải người chơi.', 'GDD readers are coders, artists, testers and PMs, not players.'],
   src: ['teddy'],
   lecture,
+  nho: [
+    ['Tách file theo người đọc: luật, giao diện, hình âm, số, sơ đồ.', 'Split files by reader: rules, UI, art and sound, data, flows.'],
+    ['GDD ghi tên biến, bảng số giữ con số.', 'The GDD names variables, the sheet holds numbers.'],
+    ['Một vật một tên, dùng khắp nơi.', 'One thing, one name, everywhere.'],
+    ['Chữ hiển thị nằm trong bảng có khóa.', 'Display text lives in a keyed table.'],
+    ['Làm tròn một lần ở cuối.', 'Round once, at the end.'],
+    ['Thay đổi có ngày, lý do, và báo người liên quan.', 'Changes have a date, a reason and a heads-up.'],
+  ],
   notes: [
     {
       h: ['Bộ GDD 6 file', 'The 6-file GDD set'],

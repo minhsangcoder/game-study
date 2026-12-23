@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Bạn quên lời thoại rất nhanh, nhưng nhớ mãi lần tự tay chọn sai. Bài này dạy cách để lối chơi kể chuyện thay cho chữ.', 'You forget dialogue quickly but remember the time you chose wrong. This lesson lets gameplay tell the story instead of text.'],
   src: ['schell', 'sdt', 'itviec', 'ink'],
   lecture,
+  nho: [
+    ['Người chơi nhớ việc mình làm hơn điều mình xem.', 'Players remember what they did more than what they watched.'],
+    ['Tụ nhánh lại và dùng biến để đáp lại.', 'Rejoin branches and use flags to respond.'],
+    ['Lựa chọn hay là hai điều tốt chọi nhau.', 'Good choices pit two good things against each other.'],
+    ['Đáp lại ngay, sau vài cảnh, và ở cuối.', 'Respond now, a few scenes later, and at the end.'],
+    ['Đồ vật và cơ chế kể thay lời thoại.', 'Objects and mechanics speak for dialogue.'],
+    ['Đọc to mọi câu thoại.', 'Read every line aloud.'],
+  ],
   notes: [
     { h: ['Bắt đầu từ cảm xúc còn lại', 'Start from what stays'], tag: ['Thông điệp', 'Message'], p: ['Viết một dòng: người chơi mang theo điều gì sau khi tắt máy? Cảnh nào không phục vụ dòng đó thì cắt.', 'Write one line: what stays after the screen goes dark? Cut scenes that do not serve it.'] },
     { h: ['Nhánh tụ lại, biến ghi nhớ', 'Rejoin branches, store variables'], tag: ['Cấu trúc', 'Structure'], p: ['Đừng tách hẳn mọi nhánh. Cho chúng gặp lại ở cảnh chính và nhớ lựa chọn bằng biến.', 'Do not split every branch for good. Rejoin at key scenes and remember choices in variables.'] },

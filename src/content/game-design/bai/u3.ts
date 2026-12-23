@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Đây là phần GD viết nhiều nhất. Nhớ câu: chức năng = CÁI GÌ, kỹ thuật = NHƯ THẾ NÀO.', 'This is what a GD writes most. Remember: functional = WHAT, technical = HOW.'],
   src: ['ryan2'],
   lecture,
+  nho: [
+    ['Functional là thấy gì và làm gì, technical là làm bằng cách nào.', 'Functional is what players see and do, technical is how it is built.'],
+    ['Bảng trạng thái làm lộ những ô bị quên.', 'A state table exposes the forgotten cells.'],
+    ['Màn hình nào cũng có lúc trống, đang tải, lỗi và quá đầy.', 'Every screen can be empty, loading, broken or overfull.'],
+    ['Viết nghiệm thu bằng Cho, Khi, Thì.', 'Write acceptance as Given, When, Then.'],
+    ['Yêu cầu hiệu năng, ngôn ngữ, tiếp cận nói từ đầu.', 'State performance, language and accessibility needs up front.'],
+    ['Sự kiện đo lường nằm trong đặc tả, không thêm sau.', 'Analytics events belong in the spec, not after it.'],
+  ],
   notes: [
     {
       h: ['Hai loại đặc tả', 'Two kinds of spec'],

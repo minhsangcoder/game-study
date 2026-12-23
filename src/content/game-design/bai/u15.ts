@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Ý tưởng mới đến từ biến đổi cái đã có, và phải được thị trường xác nhận.', 'New ideas come from transforming what exists, and the market must confirm them.'],
   src: ['teddy'],
   lecture,
+  nho: [
+    ['Ý tưởng đến từ phương pháp và số lượng.', 'Ideas come from method and quantity.'],
+    ['Viết riêng trước, nói chung sau.', 'Write alone first, discuss after.'],
+    ['Quen thuộc cộng một chút lạ.', 'Familiar plus a little strange.'],
+    ['So quảng cáo bằng giá của người còn ở lại, không chỉ giá mỗi lượt cài.', 'Compare ads by cost per retained player, not only per install.'],
+    ['Quảng cáo phải giống game thật.', 'The ad must match the real game.'],
+    ['Mẫu nhỏ thì chênh lệch nhỏ không nói lên gì.', 'Small samples make small gaps meaningless.'],
+  ],
   notes: [
     {
       h: ['SCAMPER', 'SCAMPER'],

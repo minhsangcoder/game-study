@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Hiểu vì sao người ta chơi tiếp hay bỏ game.', 'Why people keep playing, or quit.'],
   src: ['flow', 'koster', 'bartle', 'sdt'],
   lecture,
+  nho: [
+    ['Flow nằm giữa chán và nản, và kỹ năng luôn tăng.', 'Flow sits between boredom and frustration, and skill keeps rising.'],
+    ['Vui là lúc nhận ra khuôn mẫu mới.', 'Fun is noticing a new pattern.'],
+    ['Ba nhu cầu: tự chủ, năng lực, gắn kết.', 'Three needs: autonomy, competence, relatedness.'],
+    ['Thua phải hiểu vì sao và quay lại nhanh.', 'After losing, know why and get back fast.'],
+    ['Dạy từng điều một, đúng lúc cần dùng.', 'Teach one thing at a time, when it is needed.'],
+    ['Tùy chọn trợ giúp làm game mở cho nhiều người hơn.', 'Assist options open the game to more people.'],
+  ],
   notes: [
     {
       h: ['Flow', 'Flow'],

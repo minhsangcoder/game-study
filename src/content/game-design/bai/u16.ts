@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Những khái niệm nhà tuyển dụng hỏi nhiều nhất. Mỗi ý hãy nhớ kèm một ví dụ từ game của bạn.', 'The concepts interviewers ask about most. Pair each idea with an example from your own game.'],
   src: ['itviec', 'swink', 'mda'],
   lecture,
+  nho: [
+    ['Mỗi câu trả lời: định nghĩa ngắn, ví dụ, việc mình đã làm.', 'Each answer: short definition, example, something you did.'],
+    ['Con số cho biết chuyện gì, giả thuyết cho biết vì sao.', 'Numbers say what, hypotheses say why.'],
+    ['Kể chuyện theo tình huống, việc, hành động, kết quả.', 'Tell stories as situation, task, action, result.'],
+    ['Số đòn làm tròn lên khi tính TTK.', 'Round hits up when computing TTK.'],
+    ['Không biết thì nói thật và cho thấy cách tìm ra.', 'If you do not know, say so and show how you would find out.'],
+    ['Một bản chơi được nhỏ hơn mười trang ý tưởng.', 'One small playable beats ten pages of ideas.'],
+  ],
   notes: [
     {
       h: ['Game Designer làm gì?', 'What does a GD do?'],

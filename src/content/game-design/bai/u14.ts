@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Mọi tính năng phải trả lời: người chơi được gì, và game nhận lại gì.', 'Every feature must answer: what does the player get, and what does the game get back?'],
   src: ['teddy'],
   lecture,
+  nho: [
+    ['Giữ chân trước, kiếm tiền sau.', 'Retention first, revenue second.'],
+    ['D1 nói về lần đầu, D7 về lý do quay lại, D30 về chiều sâu.', 'D1 is the first session, D7 the reason to return, D30 the depth.'],
+    ['LTV phải lớn hơn CPI, có chừa phần dư.', 'LTV must beat CPI with room to spare.'],
+    ['Vòi nhiều hơn cống thì phần thưởng mất nghĩa.', 'More faucet than sink makes rewards meaningless.'],
+    ['1% quay 100 lần vẫn có hơn một phần ba tay trắng, nên cần bảo hiểm.', 'At 1%, over a third get nothing after 100 pulls, so add pity.'],
+    ['Quảng cáo có thưởng đặt đúng lúc đang cần.', 'Put rewarded ads where the need is.'],
+  ],
   notes: [
     {
       h: ['Người chơi được gì, game nhận gì', 'Win-win features'],

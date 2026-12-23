@@ -32,6 +32,46 @@ const lecture: Block[] = [
   { k: 'h', t: ['Ước lượng rồi mới cắt', 'Estimate, then cut'] },
   { k: 'p', t: ['Viết giờ cho từng việc, cộng lại, rồi so với giờ thật bạn có. Ví dụ minh họa: rải và mọc 12 giờ, luật lai 16 giờ, sổ sưu tập 10 giờ, shop 14 giờ, nhiệm vụ ngày 12 giờ. Tổng 64 giờ. Bạn có 4 tuần, mỗi tuần 10 giờ, là 40 giờ.', 'Put hours on each task, add them up, then compare with the time you have. Illustrative numbers: planting 12 h, crossing rules 16 h, collection book 10 h, shop 14 h, daily quests 12 h. Total 64 h. You have 4 weeks at 10 h, so 40 h.'] },
   { k: 'p', t: ['Bỏ shop và nhiệm vụ ngày còn 38 giờ. Vẫn quá sát, vì chưa có giờ sửa lỗi. Sổ sưu tập đơn giản hơn thì vừa. Cắt trên giấy mất 5 phút, còn cắt ở tuần 4 mất cả dự án.', 'Without the shop and quests it is 38 h. Still too tight with no time for bugs, so simplify the book. Cutting on paper takes 5 minutes; cutting in week 4 costs the project.'] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Mỗi loại bản thử trả lời một câu hỏi', 'Each prototype answers one question'] },
+    { k: 'bang', head: [['Loại', 'Type'], ['Câu hỏi', 'Question'], ['Mất', 'Takes']], rows: [
+      [['Giấy', 'Paper'], ['Luật có tạo ra lựa chọn hay không?', 'Do the rules create choices?'], ['1–2 giờ', '1–2 hours']],
+      [['Cảm giác tay', 'Feel'], ['Di chuyển, đánh có sướng không?', 'Does moving and hitting feel good?'], ['2–5 ngày', '2–5 days']],
+      [['Kỹ thuật', 'Technical'], ['Có làm nổi 200 quái không?', 'Can we run 200 enemies?'], ['2–5 ngày', '2–5 days']],
+      [['Hình ảnh', 'Visual'], ['Phong cách này nhìn có rõ không?', 'Does this style read clearly?'], ['1–3 ngày, không code', '1–3 days, no code']],
+      [['Lát cắt dọc', 'Vertical slice'], ['Cả nhóm làm ra chất lượng cuối được không?', 'Can the team reach final quality?'], ['1–3 tháng', '1–3 months']],
+    ] },
+    { k: 'p', t: ['Đừng trộn. Bản thử cảm giác mà lo vẽ đẹp là đang trả lời hai câu cùng lúc và trả lời dở cả hai.', 'Do not mix them. A feel prototype with polished art answers two questions badly.'] },
+    { k: 'h', t: ['Bản thử là đồ bỏ đi', 'Prototypes are for throwing away'] },
+    { k: 'list', items: [
+      ['Code nhanh, chép dán, số viết thẳng. Miễn là chơi được trong tuần này.', 'Hack it, copy and paste, hard-code numbers. It just has to play this week.'],
+      ['Trả lời xong câu hỏi thì viết lại sạch, đừng xây tiếp lên trên.', 'Once answered, rewrite cleanly instead of building on top.'],
+      ['Trừ một thứ: các **con số** đã chỉnh sướng tay. Chép chúng ra trước khi xóa.', 'Except one thing: the **numbers** you tuned. Copy them out first.'],
+    ] },
+    { k: 'h', t: ['Đặt điều kiện dừng trước khi thử', 'Set the kill condition before testing'] },
+    { k: 'ma', n: 'gate.txt', l: [
+      'Q      Is guessing the hybrid rule fun without rewards?',
+      'Test   6 people, 15 min each, 2 weeks of work at most',
+      'GO     4 of 6 start a third round unprompted',
+      'CHANGE 2-3 of 6',
+      'STOP   0-1 of 6',
+    ] },
+    { k: 'p', t: ['Dòng chữ đó cần viết **trước** khi chơi thử. Viết sau thì kết quả nào bạn cũng tìm được lý do để làm tiếp.', 'Write it **before** the test. Afterwards you will find a reason to continue whatever happens.'] },
+    { k: 'hoi', q: ['Bản thử của bạn: 1 trong 6 người muốn chơi tiếp. Bạn vẫn rất thích ý tưởng. Làm gì?', '1 of 6 testers wants to keep playing. You still love the idea. What now?'], o: [['Thêm đồ họa và âm thanh rồi thử lại', 'Add art and sound, then test again'], ['Làm tiếp, 6 người là quá ít', 'Continue, 6 people is too few'], ['Dừng theo điều kiện đã đặt, ghi lại điều học được, thử ý khác hoặc đổi hẳn luật cốt lõi', 'Stop as agreed, note what you learned, try another idea or change the core rule']], a: 2, e: ['Hình đẹp hiếm khi cứu được một hành động cốt lõi nhạt. Dừng sớm là món quà cho ý tưởng tiếp theo.', 'Pretty art rarely saves a dull core action. Stopping early is a gift to the next idea.'] },
+    { k: 'h', t: ['Ước lượng không bị ảo', 'Estimating without illusions'] },
+    { k: 'p', t: ['Với mỗi việc, ghi ba số giờ: suôn sẻ (a), thường gặp (m), tệ (b). Lấy **(a + 4m + b) ÷ 6**.', 'For each task note three figures: smooth (a), usual (m), bad (b). Use **(a + 4m + b) ÷ 6**.'] },
+    { k: 'bang', head: [['Việc', 'Task'], ['a', 'a'], ['m', 'm'], ['b', 'b'], ['Ước lượng', 'Estimate']], rows: [
+      [['Lưu tiến độ', 'Save system'], ['4', '4'], ['8', '8'], ['24', '24'], ['10', '10']],
+      [['Cửa hàng', 'Shop'], ['8', '8'], ['14', '14'], ['38', '38'], ['17', '17']],
+    ] },
+    { k: 'p', t: ['Số tệ kéo ước lượng lên cao hơn số “thường gặp”, và đó thường là điều xảy ra. Cộng thêm thời gian sửa lỗi, xuất bản, nghỉ ốm.', 'The bad case pulls the estimate above “usual”, which is what tends to happen. Add time for bugs, release work and sick days.'] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**MVP khác vertical slice?** MVP trả lời “có vui không”, xấu cũng được. Vertical slice chứng minh “làm ra chất lượng này được”.', '**MVP or vertical slice?** An MVP asks “is it fun” and may be ugly. A slice proves “we can build this quality”.'],
+      ['**Còn 2 tuần, việc còn 4 tuần?** Giữ vòng lặp cốt lõi, cắt nội dung trước tính năng, cắt tính năng trước độ ổn định, và báo sớm.', '**2 weeks left, 4 weeks of work?** Keep the core loop, cut content before features, features before stability, and say so early.'],
+      ['**Bạn từng bỏ tính năng nào mình thích?** Kể thật: vì sao thích, dấu hiệu nào khiến bỏ, game tốt lên ra sao.', '**A feature you loved and cut?** Tell it straight: why you loved it, what made you cut it, how the game improved.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: MVP một buổi tối', 'Practice: a one-evening MVP'], steps: [['Viết câu hỏi quan trọng nhất về ý tưởng của bạn.', 'Write the most important question about your idea.'], ['Dùng giấy, bài tây hoặc đồng xu dựng bản chơi được trong 1 giờ.', 'Use paper, cards or coins to build something playable in 1 hour.'], ['Mời 2 người chơi thử, ghi lại lúc họ cười, lúc họ chán.', 'Have 2 people play, note when they smile and when they drift.'], ['Viết câu trả lời: làm tiếp, sửa hay bỏ.', 'Write the answer: continue, change or drop.']] },
 ];
 export default lecture;

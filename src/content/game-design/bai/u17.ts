@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Công thức chung: khái niệm ngắn → ví dụ từ dự án của bạn → kết quả hoặc bài học. Nhà tuyển dụng nhớ ví dụ, không nhớ định nghĩa.', 'The formula: short concept → example from your project → result or lesson. Interviewers remember examples, not definitions.'],
   src: ['itviec', 'bartle', 'balance'],
   lecture,
+  nho: [
+    ['Nhớ khung, đừng học thuộc câu trả lời.', 'Learn frames, not scripts.'],
+    ['Đề thiết kế thì hỏi mục tiêu và đối tượng trước.', 'On design tasks, ask goal and audience first.'],
+    ['Đưa 2–3 phương án rồi chọn, kèm cái giá.', 'Offer 2–3 options, choose one, name its cost.'],
+    ['Số tụt thì kiểm tra dữ liệu trước, chia nhỏ sau.', 'When a number drops, check the data, then split.'],
+    ['Mỗi câu ít nhất một ví dụ cụ thể của mình.', 'At least one concrete example of your own per answer.'],
+    ['Luyện bằng cách nói to và ghi âm.', 'Practise aloud and record it.'],
+  ],
   notes: [
     {
       h: ['Câu 1–4: nền tảng', 'Q1–4: basics'],

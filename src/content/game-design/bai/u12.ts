@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Mỗi level phải có ý đồ, và độ khó phải đo được.', 'Every level needs intent, and difficulty must be measurable.'],
   src: ['teddy'],
   lecture,
+  nho: [
+    ['Mỗi level nói một điều.', 'Each level says one thing.'],
+    ['Ghép hai kỹ năng khác nhau, đừng chồng hai thứ giống nhau.', 'Combine different skills, do not stack the same one.'],
+    ['Đo bằng tỉ lệ qua và tỉ lệ chơi lại.', 'Measure pass rate and retry rate.'],
+    ['Đỉnh khó phải có chủ ý và có chỗ nghỉ sau.', 'Peaks are deliberate and followed by rest.'],
+    ['Máy cho số, người cho cảm giác.', 'Bots give numbers, people give feelings.'],
+    ['Màn dạy luật thì không để may rủi xen vào.', 'Keep luck out of teaching levels.'],
+  ],
   notes: [
     {
       h: ['File Ý đồ Level', 'The level-intent file'],

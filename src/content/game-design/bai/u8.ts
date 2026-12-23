@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Không ai thiết kế đúng ngay lần đầu. Đây là cách các designer giỏi làm việc.', 'Nobody gets it right first time. This is how good designers work.'],
   src: ['schell', 'fullerton', 'juice', 'swink', 'celeste'],
   lecture,
+  nho: [
+    ['Chất lượng đến từ số vòng thử và sửa.', 'Quality comes from the number of test-and-fix rounds.'],
+    ['Nhìn việc họ làm nhiều hơn nghe lời họ nói.', 'Watch what they do more than what they say.'],
+    ['Vài người mỗi vòng, sửa rồi thử tiếp.', 'A few people per round, fix, repeat.'],
+    ['Người chơi chỉ đúng chỗ đau, còn cách chữa là việc của bạn.', 'Players point at the pain, the cure is your job.'],
+    ['Chỉnh cú nhảy theo độ cao và thời gian.', 'Tune jumps by height and time.'],
+    ['Khung hình đầu tiên sau khi bấm phải có phản hồi.', 'The first frame after a press must respond.'],
+  ],
   notes: [
     {
       h: ['Bộ tứ của Schell', 'Schell\'s tetrad'],

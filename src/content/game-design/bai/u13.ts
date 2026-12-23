@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['5 hiệu ứng thầy hay dùng cho game Puzzle. Dùng vừa phải, ép quá thì người chơi bỏ game.', 'Five effects used in puzzle games. Use gently; push too hard and players quit.'],
   src: ['teddy', 'nunes'],
   lecture,
+  nho: [
+    ['Hiệu ứng tâm lý là công cụ, ý định và cách dùng mới quyết định tốt xấu.', 'Psychology effects are tools. Intent and use make them good or bad.'],
+    ['Phép thử: người chơi biết rõ mà vẫn thấy ổn.', 'The test: players know exactly and are still fine with it.'],
+    ['Chuỗi ngày cần lá chắn và cách quay lại.', 'Streaks need a shield and a way back.'],
+    ['Thưởng ngẫu nhiên gắn tiền thật thì phải công khai tỉ lệ và có giới hạn.', 'Random rewards for money need published odds and limits.'],
+    ['Hạn chót phải là thật.', 'Deadlines must be real.'],
+    ['Hủy phải dễ như lúc đăng ký.', 'Leaving must be as easy as joining.'],
+  ],
   notes: [
     {
       h: ['Near Miss', 'Near Miss'],

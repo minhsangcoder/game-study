@@ -32,6 +32,9 @@
 .yes { background: var(--ok-bg); }
 .yes > b { color: var(--ok) !important; }
 .table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-card); }
+/* Bảng rộng: mép nào còn cột bị che thì tối lại, vuốt tới cuối thì hết. */
+.wide { --mo: color-mix(in srgb, var(--ink) 26%, transparent); background: linear-gradient(to right, var(--bg) 30%, transparent) left / 40px 100% local, linear-gradient(to left, var(--bg) 30%, transparent) right / 40px 100% local, linear-gradient(to right, var(--mo), transparent) left / 16px 100% scroll, linear-gradient(to left, var(--mo), transparent) right / 16px 100% scroll; background-repeat: no-repeat; }
+.wide th { background: transparent; }
 .wide table { min-width: 460px; }
 .note :global(.tag) { flex: none; }
 .aside { display: flex; gap: 12px; font-size: 16px; line-height: 1.6; padding-block: 14px; }

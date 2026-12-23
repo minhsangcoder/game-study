@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Phần gần nhất với việc chỉnh số debuff và màn chơi của bạn.', 'Closest to tuning your debuffs and levels.'],
   src: ['balance', 'hayashida', 'ryan2'],
   lecture,
+  nho: [
+    ['Cân bằng là không lựa chọn nào làm các lựa chọn khác thành thừa.', 'Balance means no option makes the others pointless.'],
+    ['Nhìn TTK và số đòn, không chỉ DPS.', 'Look at TTK and hits to kill, not just DPS.'],
+    ['Phần trăm cộng thẳng cần trần.', 'Flat stacking percentages need a cap.'],
+    ['Đọc tỉ lệ chọn cùng tỉ lệ thắng, tách theo trình độ.', 'Read pick and win rates together, split by skill.'],
+    ['Quy phần thưởng ra mỗi phút chơi.', 'Convert rewards to per minute played.'],
+    ['Mỗi lần đổi một thứ, ghi lại trước và sau.', 'Change one thing at a time and log before and after.'],
+  ],
   notes: [
     {
       h: ['Cân bằng là gì?', 'What is balance?'],

@@ -6,6 +6,15 @@ const unit: Unit = {
   intro: ['Ngày phát hành là ngày số 0. Bài này đi qua 5 thay đổi trong cách nghĩ khi thiết kế một game phải sống nhiều năm.', 'Launch is day 0. Five shifts in thinking when a game has to live for years.'],
   src: ['resin', 'wish', 'cr16', 'fnpass', 'lolpatch', 'bw', 'mini', 'astro'],
   lecture,
+  nho: [
+    ['Ngày ra mắt là ngày số 0.', 'Launch day is day zero.'],
+    ['Vòng ngắn cho vui, vòng dài cho lý do quay lại.', 'Short loops bring fun, long loops bring return.'],
+    ['Theo dõi số dư trung vị để thấy lạm phát sớm.', 'Watch the median balance to catch inflation early.'],
+    ['Vé mùa tính cho người chơi 4 ngày một tuần.', 'Size the pass for someone playing 4 days a week.'],
+    ['Sự kiện nào cũng có hạn thật, trần thưởng và công tắc tắt.', 'Every event has a real end, a reward cap and a kill switch.'],
+    ['Chừa tuần trống.', 'Leave quiet weeks.'],
+    ['Đồ mới nên khác, không nên chỉ mạnh hơn.', 'New items should be different, not just stronger.'],
+  ],
   notes: [
     { h: ['Vòng lặp nhiều tầng', 'Nested loops'], tag: ['Nhịp', 'Pacing'], p: ['Vài phút cho niềm vui, mỗi ngày cho thói quen, vài tuần cho điều mới. Thiếu vòng ngắn thì chán ngay, thiếu vòng dài thì không có lý do quay lại.', 'Minutes for fun, days for habit, weeks for novelty. No short loop: boring now. No long loop: no reason to return.'], tip: ['Năng lượng là cái phanh. Trần nên đủ chứa hơn 24 giờ hồi để người ghé mỗi ngày một lần không bị phí.', 'Energy is the brake. Let the cap hold over 24 hours of recharge so a once-a-day player wastes nothing.'] },
     { h: ['Vòi và cống suốt đời game', 'Taps and sinks for life'], tag: ['Kinh tế', 'Economy'], p: ['Dư tài nguyên thì sự kiện và cửa hàng cùng mất sức hút. Mở cống mới phải vui và dễ hiểu, không chỉ để hút.', 'With a surplus, events and shops both lose appeal. A new sink must be fun and clear, not merely a drain.'] },

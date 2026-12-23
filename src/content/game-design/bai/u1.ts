@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Ba người cùng gật đầu nhưng đang nghĩ tới ba game khác nhau. GDD sinh ra để chữa chuyện đó.', 'Three people nod while picturing three different games. The GDD exists to fix that.'],
   src: ['uci'],
   lecture,
+  nho: [
+    ['Tài liệu tồn tại để mọi người làm cùng một game, không phải để dày.', 'Documents exist so everyone builds the same game, not to be thick.'],
+    ['Câu tốt có con số, giới hạn và ngoại lệ.', 'A good line has a number, a limit and an exception.'],
+    ['Pillar tốt là thứ khiến bạn từ chối được một ý hay.', 'A good pillar lets you turn down a good idea.'],
+    ['Một đường dẫn duy nhất, có ngày và lý do khi đổi.', 'One link only, with a date and a reason for each change.'],
+    ['Viết một trang, làm thử, rồi mới viết tiếp.', 'Write a page, prototype, then write more.'],
+    ['Mỗi tính năng kèm một cách đo xem nó có hoạt động không.', 'Every feature carries a way to tell if it works.'],
+  ],
   notes: [
     {
       h: ['Tài liệu sống', 'A living document'],

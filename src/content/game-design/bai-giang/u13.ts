@@ -30,6 +30,52 @@ const lecture: Block[] = [
   { k: 'p', t: ['Phép thử một câu: **nếu người chơi biết chính xác bạn đang làm gì, họ có thấy ổn không?** Đường nhảy được nới 0,1 giây để tha lỗi: biết rồi họ cảm ơn. Đồng hồ đếm ngược giả để ép mua: biết rồi họ xóa game.', 'A one-line test: **if players knew exactly what you were doing, would they be fine with it?** A 0.1 s jump grace: they thank you. A fake countdown to force a purchase: they uninstall.'] },
   { k: 'so', bad: ['“Chỉ còn 10 phút!”, rồi hết 10 phút đồng hồ đếm lại từ đầu.', '“Only 10 minutes left!”, and then the timer restarts.'], good: ['Ưu đãi có ngày kết thúc thật, ghi rõ, và quay lại vào dịp nào.', 'A real end date, stated clearly, with when it returns.'] },
   { k: 'nho', kind: 'luu-y', t: ['Trẻ em khó nhận ra các chiêu này hơn người lớn. Game có trẻ em chơi thì cần giới hạn chi tiêu và tránh gây áp lực mua.', 'Children find these tricks harder to spot. If children play your game, cap spending and avoid pressure to buy.'] },
+  { k: 'them', b: [
+    { k: 'h', t: ['Vì sao chuỗi ngày có sức giữ người?', 'Why do streaks hold people?'] },
+    { k: 'p', t: ['Chuỗi ngày gộp ba thứ: sợ mất cái đã có, tiến độ nhìn thấy được, và thói quen gắn với một giờ cố định. Nó mạnh nên phải có van an toàn.', 'A streak combines three things: fear of losing what you have, visible progress, and a habit tied to a fixed time. It is strong, so it needs a safety valve.'] },
+    { k: 'bang', head: [['Thiết kế', 'Design'], ['Người lỡ một ngày cảm thấy', 'After one missed day']], rows: [
+      [['Mất sạch 40 ngày', 'Lose all 40'], ['“Thôi, bỏ luôn.”', '“Forget it, I quit.”']],
+      [['Có lá chắn tự kiếm được', 'Shield you can earn'], ['“May quá, mai mình học tiếp.”', '“Phew, back tomorrow.”']],
+      [['Mất chuỗi nhưng giữ kỷ lục', 'Streak ends, record stays'], ['“Thử phá kỷ lục cũ xem.”', '“Let me beat my record.”']],
+    ] },
+    { k: 'h', t: ['Hiệu ứng áp dụng trong giao diện', 'Effects inside the interface'] },
+    { k: 'bang', head: [['Hiệu ứng', 'Effect'], ['Nghĩa', 'Meaning'], ['Dùng tử tế', 'Kind use']], rows: [
+      [['Mặc định', 'Default'], ['Đa số giữ nguyên lựa chọn sẵn', 'Most keep the preset'], ['Mặc định là điều tốt cho họ', 'Preset what is good for them']],
+      [['Định luật Hick', 'Hick’s law'], ['Càng nhiều lựa chọn càng lâu quyết', 'More options, slower choice'], ['Ba nút, một nút nổi bật', 'Three buttons, one highlighted']],
+      [['Bằng chứng xã hội', 'Social proof'], ['Làm theo người giống mình', 'We copy people like us'], ['Số thật, không bịa', 'Real numbers only']],
+      [['Khoảng trống tò mò', 'Curiosity gap'], ['Muốn biết phần bị che', 'Wanting the hidden part'], ['Hé một phần, và phần thưởng đáng thật', 'Tease it, and make it worth it']],
+      [['Hiệu ứng sở hữu', 'Endowment'], ['Quý thứ mình đã có', 'We value what we own'], ['Cho đặt tên, trang trí', 'Let players name and decorate']],
+    ] },
+    { k: 'h', t: ['Lịch thưởng: bốn kiểu, bốn nhịp', 'Reward schedules: four kinds, four rhythms'] },
+    { k: 'bang', head: [['Kiểu', 'Kind'], ['Ví dụ', 'Example'], ['Hành vi tạo ra', 'Behaviour']], rows: [
+      [['Tỉ lệ cố định', 'Fixed ratio'], ['Cứ 10 quái được 1 rương', 'A chest per 10 kills'], ['Làm liền mạch rồi nghỉ', 'A burst, then a pause']],
+      [['Tỉ lệ thay đổi', 'Variable ratio'], ['Quái rơi đồ 10%', '10% drop chance'], ['Làm mãi, khó dừng nhất', 'Persistent, hardest to stop']],
+      [['Thời gian cố định', 'Fixed interval'], ['Quà mỗi 4 giờ', 'A gift every 4 hours'], ['Vào đúng giờ rồi ra', 'Check in, then leave']],
+      [['Thời gian thay đổi', 'Variable interval'], ['Trùm xuất hiện bất chợt', 'Surprise boss'], ['Thỉnh thoảng ngó vào', 'Occasional checks']],
+    ] },
+    { k: 'p', t: ['Kiểu thứ hai giống máy đánh bạc. Dùng cho đồ nhặt trong lúc chơi thì vui. Gắn thẳng nó với **tiền thật** thì cần giới hạn, công khai tỉ lệ và có bảo hiểm.', 'The second works like a slot machine. For loot during play it is fun. Tied to **real money** it needs limits, published odds and a pity rule.'] },
+    { k: 'hoi', q: ['Rương mở bằng tiền thật, tỉ lệ thay đổi, không công bố, không giới hạn. Vấn đề lớn nhất?', 'A real-money chest with random rewards, hidden odds and no limit. The biggest problem?'], o: [['Người chơi thấy rương xấu', 'The chest looks ugly'], ['Ghép kiểu thưởng khó dừng nhất với tiền thật mà không có gì bảo vệ người chơi', 'The hardest-to-stop schedule tied to real money with no protection'], ['Doanh thu khó dự đoán', 'Revenue is hard to predict']], a: 1, e: ['Ngoài chuyện đạo đức, nhiều nơi và nhiều cửa hàng ứng dụng có quy định riêng cho hộp quà trả tiền.', 'Beyond ethics, many regions and app stores have rules for paid random boxes.'] },
+    { k: 'h', t: ['Chiêu đen: nhận mặt để tránh', 'Dark patterns: recognise and avoid'] },
+    { k: 'list', items: [
+      ['**Dễ vào khó ra:** đăng ký một chạm, hủy phải gửi thư.', '**Easy in, hard out:** one tap to join, a letter to cancel.'],
+      ['**Nút gây áy náy:** nút “Không, tôi thích thua”.', '**Guilt buttons:** “No, I like losing”.'],
+      ['**Đổi đơn vị liên tục:** tiền thật thành đá quý, đá quý thành vé, để không ai tính nổi giá.', '**Currency layers:** money to gems to tickets, so nobody can tell the price.'],
+      ['**Gói lẻ cố ý:** món 100, gói bán 80 và 160, luôn thừa.', '**Awkward bundles:** items cost 100, packs hold 80 or 160, so change is always left over.'],
+      ['**Nút giả:** dấu X nhỏ mở ra quảng cáo.', '**Fake buttons:** a tiny X that opens an ad.'],
+    ] },
+    { k: 'h', t: ['Viết lại cho tử tế mà vẫn hiệu quả', 'Kinder versions that still work'] },
+    { k: 'bang', head: [['Trước', 'Before'], ['Sau', 'After']], rows: [
+      [['“Bạn sẽ mất 3 phần thưởng!”', '“You will lose 3 rewards!”'], ['“3 phần thưởng đang chờ, tới Chủ nhật nhé.”', '“3 rewards are waiting until Sunday.”']],
+      [['Đếm ngược đặt lại mỗi ngày', 'A timer that resets daily'], ['Ngày kết thúc thật, và lần quay lại dự kiến', 'A real end date and when it returns']],
+      [['Mở liền 20 rương', 'Open 20 chests in a row'], ['Tổng kết sau 5 rương, hỏi có mở tiếp không', 'Recap after 5 and ask to continue']],
+    ] },
+    { k: 'h', t: ['Câu hỏi phỏng vấn hay gặp', 'Common interview questions'] },
+    { k: 'list', items: [
+      ['**Nêu một hiệu ứng tâm lý và nơi bạn thấy nó.** Tên, ví dụ có thật, vì sao hiệu quả, ranh giới nằm ở đâu.', '**Name an effect and where you saw it.** Name, real example, why it works, where the line is.'],
+      ['**Sếp yêu cầu làm đồng hồ đếm ngược giả?** Nói rủi ro bằng ngôn ngữ của họ: đánh giá xấu, hoàn tiền, quy định. Đưa bản thay thế có hạn thật.', '**Your boss wants a fake countdown?** Explain risk in their terms: reviews, refunds, rules. Offer a real deadline instead.'],
+      ['**Loss aversion khác FOMO?** Sợ mất cái **đã có**, và sợ lỡ cái **người khác có**.', '**Loss aversion or FOMO?** Fear of losing what you **have**, versus missing what **others** get.'],
+    ] },
+  ] },
   { k: 'lam', h: ['Thực hành: săn hiệu ứng', 'Practice: effect hunting'], steps: [['Mở game bạn đang chơi nhiều nhất.', 'Open your most-played game.'], ['Tìm đủ 5 hiệu ứng trong bảng, chụp màn hình từng cái.', 'Find all 5 effects and screenshot each.'], ['Với mỗi cái, trả lời 4 câu hỏi ở trên và ghi: tôn trọng hay lợi dụng?', 'Answer the 4 questions for each: respectful or exploitative?'], ['Chọn một cái “lợi dụng” và thiết kế lại cho tử tế.', 'Redesign one exploitative case to be kind.']] },
 ];
 export default lecture;

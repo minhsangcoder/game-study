@@ -6,6 +6,14 @@ const unit: Unit = {
   intro: ['Bài học từ thầy Teddy Phan: người mới làm gì, và cách chơi game như một Game Designer.', 'Lessons from Teddy Phan: what newcomers do, and how to play like a game designer.'],
   src: ['teddy'],
   lecture,
+  nho: [
+    ['Người mới làm việc nhỏ, lặp lại, kiểm chứng được. Làm đúng là được tin.', 'Newcomers do small, repeatable, checkable work. Getting it right earns trust.'],
+    ['Chơi có mục đích: ghi giờ, cảm xúc, nguyên nhân.', 'Play with purpose: time, feeling, cause.'],
+    ['Kết luận trước, bằng chứng sau.', 'Conclusion first, evidence after.'],
+    ['Góp ý là giải pháp của một vấn đề, hãy tìm vấn đề.', 'Feedback is a solution to a problem, find the problem.'],
+    ['Hỏi kèm số, lựa chọn và đề xuất.', 'Ask with numbers, options and a recommendation.'],
+    ['Ghi lại việc mình làm mỗi tuần.', 'Log your work every week.'],
+  ],
   notes: [
     {
       h: ['Intern, Fresher, Junior', 'Intern, Fresher, Junior'],
