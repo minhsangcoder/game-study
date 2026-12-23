@@ -1,5 +1,5 @@
 // Dijkstra: đường rẻ nhất trên đồ thị có trọng số.
-import { baiThuatToan, chon, ghi, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma } from '../dung-bai';
 import type { GraphView, Tone } from '../../types';
 
 type Ke = Record<string, [string, number][]>;

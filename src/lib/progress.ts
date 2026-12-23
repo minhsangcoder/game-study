@@ -1,5 +1,6 @@
 // Tiến độ học: XP, bài đã xong, chuỗi ngày, câu hay sai. Lưu localStorage; đăng nhập thì src/dong-bo/ gộp lên mạng.
 import { useSyncExternalStore } from 'react';
+import { currentKey } from './chuyen-mon';
 import { fire, fmtDay } from './lua';
 
 // Giữ nguyên tên khóa và các trường của bản cũ (lang, xp, done, streak) để không mất tiến độ đã có.
@@ -28,18 +29,24 @@ function daysOfStreak(n: number, last: string): string[] {
   return Array.from({ length: Math.min(n, MAX_DAYS) }, (_, i) => fmtDay(new Date(+m[1], +m[2] - 1, +m[3] - i))).reverse();
 }
 
+/** Ghi thêm kết quả một bài, giữ phần cao hơn nếu bài đã có. */
+function addDone(done: Progress['done'], k: string, v: UnitDone) {
+  const o = done[k] ?? {};
+  done[k] = { notes: !!(o.notes || v.notes), best: Math.max(o.best ?? 0, v.best ?? 0), pass: !!(o.pass || v.pass) };
+}
+
 /** Đọc dữ liệu lạ (bản cũ, bản trên mạng) thành Progress hợp lệ; trả null nếu không phải tiến độ học. */
 export function parseProgress(raw: unknown): Progress | null {
   if (!isObj(raw) || !isObj(raw.done)) return null;
   const done: Progress['done'] = {};
-  for (const [k, v] of Object.entries(raw.done)) if (isObj(v)) done[k] = { notes: !!v.notes, best: Math.min(100, num(v.best)), pass: !!v.pass };
+  for (const [k, v] of Object.entries(raw.done)) if (isObj(v)) addDone(done, currentKey(k), { notes: !!v.notes, best: Math.min(100, num(v.best)), pass: !!v.pass });
   const wrong: Progress['wrong'] = {};
-  if (isObj(raw.wrong)) for (const [k, v] of Object.entries(raw.wrong)) if (num(v)) wrong[k] = num(v);
+  if (isObj(raw.wrong)) for (const [k, v] of Object.entries(raw.wrong)) if (num(v)) wrong[currentKey(k)] = num(v);
   const st = isObj(raw.streak) ? raw.streak : {};
   const last = typeof st.last === 'string' ? st.last : '';
   // Bản cũ chưa lưu từng ngày: suy ra từ chuỗi ngày liên tiếp, tính lùi từ ngày học cuối.
   const days = Array.isArray(raw.days) ? [...new Set(raw.days.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort() : daysOfStreak(num(st.n), last);
-  return { lang: raw.lang === 'en' ? 'en' : 'vi', xp: num(raw.xp), done, streak: { n: num(st.n), last }, days, wrong, last: typeof raw.last === 'string' ? raw.last : undefined, epoch: num(raw.epoch) || undefined };
+  return { lang: raw.lang === 'en' ? 'en' : 'vi', xp: num(raw.xp), done, streak: { n: num(st.n), last }, days, wrong, last: typeof raw.last === 'string' ? currentKey(raw.last) : undefined, epoch: num(raw.epoch) || undefined };
 }
 
 function read(): Progress {
@@ -99,7 +106,7 @@ export const resetProgress = () => set({ ...EMPTY, lang: state.lang, epoch: Math
 /** Gộp hai bản tiến độ, luôn giữ phần cao hơn nên không bao giờ mất bài đã học. */
 function mergeProgress(a: Progress, b: Progress): Progress {
   const done = { ...a.done };
-  for (const [k, v] of Object.entries(b.done)) { const o = done[k] ?? {}; done[k] = { notes: !!(o.notes || v.notes), best: Math.max(o.best ?? 0, v.best ?? 0), pass: !!(o.pass || v.pass) }; }
+  for (const [k, v] of Object.entries(b.done)) addDone(done, k, v);
   return withDays({ ...a, xp: Math.max(a.xp, b.xp), done, wrong: { ...b.wrong, ...a.wrong }, last: a.last ?? b.last }, [...a.days, ...b.days]);
 }
 

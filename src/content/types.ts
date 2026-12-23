@@ -12,7 +12,7 @@ export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'kinh-te' | 'http
 /** Khung tài liệu/mã: tên file và từng dòng. */
 export interface Doc { n: string; l: Text[]; mark?: number; from?: number }  // mark: dòng được tô sáng (từ 0), from: số của dòng đầu (mặc định 1)
 
-// --- Thuật toán chạy từng bước (src/content/nen-tang/thuat-toan.ts dựng, features/bai-hoc/AlgoPlayer.tsx hiện) ---
+// --- Thuật toán chạy từng bước (src/content/thuat-toan/dung-bai.ts dựng, features/bai-hoc/AlgoPlayer.tsx hiện) ---
 /** xet: đang xét, chon: đang giữ, xong: đã chốt, bo: đã loại, sai: không hợp lệ, tuong: tường. */
 export type Tone = 'xet' | 'chon' | 'xong' | 'bo' | 'sai' | 'tuong';
 export interface ArrayView { k: 'mang'; t?: string; a: (string | number)[]; ids?: number[]; tone?: Record<number, Tone>; ptr?: Record<string, number>; cot?: boolean }  // ids: để phần tử trượt khi đổi chỗ, cot: vẽ cột cao thấp

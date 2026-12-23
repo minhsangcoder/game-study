@@ -6,7 +6,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - `src/content/`: **toàn bộ nội dung**. `types.ts` là kiểu dữ liệu (đọc file này trước khi viết bài), `index.ts` tự gom môn bằng `import.meta.glob`.
   - `<mon>/index.ts`: tên môn, chương, danh sách bài, nguồn. `<mon>/bai/<ma-bai>.ts`: nội dung một bài, chỉ tải khi mở.
   - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
-  - Bài thuật toán (`nen-tang/bai/tim-nhi-phan.ts`…) dựng bằng `nen-tang/thuat-toan.ts`: cuối dòng code ghi `@nhãn`, hàm `run` ghi từng bước theo nhãn đó để hình và dòng code sáng khớp nhau. `npm run check` chạy code thật rồi so kết quả với `run`. `features/bai-hoc/AlgoPlayer.tsx` là khung chạy.
+  - Bài thuật toán (môn `thuat-toan`, ví dụ `bai/tim-nhi-phan.ts`) dựng bằng `thuat-toan/dung-bai.ts`: cuối dòng code ghi `@nhãn`, hàm `run` ghi từng bước theo nhãn đó để hình và dòng code sáng khớp nhau. `npm run check` chạy code thật rồi so kết quả với `run`. `features/bai-hoc/AlgoPlayer.tsx` là khung chạy.
   - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
 - `src/sections.tsx`: mục trên menu và đường dẫn. Điện thoại chỉ đủ 5 nút: mục có `more: true` nằm trong nút Thêm. `src/App.tsx`: khung web.
 - `src/features/`: `trang-chu` (`JourneyMap.tsx` là bản đồ bài học, tự chạy theo môn), `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan` (Hồ sơ, đường dẫn `/toi`), `xep-hang`, `cai-dat`.
@@ -29,7 +29,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - Repo công khai: không ghi tên dự án riêng, chuyện riêng của người học vào bài, mã hay commit; dùng ví dụ trung tính (hiệu sách, app mẫu), tên miền ví dụ dùng `.example` hoặc `example.com`.
 
 ## Không được làm
-- **Không đổi mã bài, mã môn, khóa `gdlearn-v1`**: tiến độ của người học gắn với chúng. `legacyKeys` chỉ dành cho Game Design.
+- **Không đổi mã bài, mã môn, khóa `gdlearn-v1`**: tiến độ của người học gắn với chúng. Chuyển bài sang môn khác thì phải khai báo ở `src/lib/chuyen-mon.ts`. `legacyKeys` chỉ dành cho Game Design.
 - Thêm trường vào `Progress` thì thêm cả ở `parseProgress`, `mergeProgress` và `sameProgress`, không thì mất khi đồng bộ.
 - Thêm câu bài tập thì thêm vào **cuối** mảng `ex`: danh sách câu hay sai nhớ theo số thứ tự câu.
 - Không viết mã màu ngoài `index.css` (trừ canvas và hình vẽ), phải có cả bản sáng và tối.

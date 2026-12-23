@@ -1,5 +1,5 @@
 // Tìm kiếm nhị phân.
-import { baiThuatToan, chon, ghi, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('tim-nhi-phan.js', `

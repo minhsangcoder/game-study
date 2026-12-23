@@ -15,7 +15,7 @@ export function useT(): Tr {
 
 export function rich(s: string): ReactNode[] {
   return s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((p, i) =>
-    p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p);
+    p.startsWith('**') ? <strong key={i}>{rich(p.slice(2, -2))}</strong> : p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p);
 }
 
 /** Bỏ dấu để tìm kiếm: "Đường cong" -> "duong cong". */

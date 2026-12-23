@@ -1,5 +1,5 @@
 // Đảo ngược danh sách liên kết.
-import { baiThuatToan, chon, ghi, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma } from '../dung-bai';
 import type { GraphView, Tone } from '../../types';
 
 interface Nut { gt: number; ke: Nut | null }

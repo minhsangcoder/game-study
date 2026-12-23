@@ -1,5 +1,5 @@
 // BFS trên lưới: đường ngắn nhất.
-import { baiThuatToan, chon, ghi, hang, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma } from '../dung-bai';
 import type { GridView, Tone } from '../../types';
 
 const m = ma('bfs.js', `

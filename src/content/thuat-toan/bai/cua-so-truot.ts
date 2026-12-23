@@ -1,5 +1,5 @@
 // Cửa sổ trượt: chuỗi con dài nhất không lặp ký tự.
-import { baiThuatToan, chon, ghi, hang, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('cua-so-truot.js', `

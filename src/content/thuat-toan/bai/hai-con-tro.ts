@@ -1,5 +1,5 @@
 // Hai con trỏ trên mảng đã sắp xếp.
-import { baiThuatToan, chon, ghi, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('hai-con-tro.js', `

@@ -1,5 +1,5 @@
 // Kadane: đoạn liên tiếp có tổng lớn nhất.
-import { baiThuatToan, chon, ghi, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('kadane.js', `

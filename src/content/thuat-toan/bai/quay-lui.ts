@@ -1,5 +1,5 @@
 // Quay lui: liệt kê mọi tập con.
-import { baiThuatToan, chon, ghi, hang, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma } from '../dung-bai';
 import type { GraphView, Tone } from '../../types';
 
 const m = ma('tap-con.js', `

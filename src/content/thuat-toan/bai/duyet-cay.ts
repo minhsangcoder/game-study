@@ -1,5 +1,5 @@
 // Duyệt cây nhị phân theo thứ tự giữa (inorder).
-import { baiThuatToan, chon, ghi, hang, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma } from '../dung-bai';
 import type { GraphView, Tone } from '../../types';
 
 interface Nut { gt: number; trai: Nut | null; phai: Nut | null }

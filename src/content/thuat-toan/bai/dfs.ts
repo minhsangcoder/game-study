@@ -1,5 +1,5 @@
 // DFS trên lưới: đếm số đảo.
-import { baiThuatToan, chon, ghi, hang, ma } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma } from '../dung-bai';
 import type { GridView, Tone } from '../../types';
 
 const m = ma('dem-dao.js', `

@@ -1,5 +1,5 @@
 // Sắp xếp nhanh (quick sort), cách chia Lomuto.
-import { baiThuatToan, chon, ghi, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('sap-xep-nhanh.js', `

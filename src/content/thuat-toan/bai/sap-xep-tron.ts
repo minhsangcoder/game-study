@@ -1,5 +1,5 @@
 // Sắp xếp trộn (merge sort).
-import { baiThuatToan, chon, ghi, hang, ma, mang } from '../thuat-toan';
+import { baiThuatToan, chon, ghi, hang, ma, mang } from '../dung-bai';
 import type { Tone } from '../../types';
 
 const m = ma('sap-xep-tron.js', `
