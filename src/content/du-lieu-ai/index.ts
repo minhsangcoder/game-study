@@ -31,6 +31,9 @@ const course: Course = {
     },
   ],
   sources: {
+    pandas3: { t: 'pandas 3.0 – What’s new', u: 'https://pandas.pydata.org/docs/whatsnew/v3.0.0.html' },
+    cleveland: { t: 'Cleveland & McGill (1984) – Graphical Perception', u: 'https://doi.org/10.1080/01621459.1984.10478080' },
+    anscombe: { t: 'Anscombe (1973) – Graphs in Statistical Analysis', u: 'https://doi.org/10.1080/00031305.1973.10478966' },
     pandas: { t: 'Pandas – User Guide', u: 'https://pandas.pydata.org/docs/user_guide/' },
     kaggle: { t: 'Kaggle Learn', u: 'https://www.kaggle.com/learn' },
     duckdb: { t: 'DuckDB Docs', u: 'https://duckdb.org/docs/' },
