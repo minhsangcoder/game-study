@@ -13,18 +13,47 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
     }
 
-    // Bảng xếp hạng: ai đăng nhập cũng xem được, mỗi người chỉ ghi dòng của mình.
+    // Sổ điểm: máy chủ tính trần XP và chuỗi lửa theo giờ của nó, trình duyệt không khai vượt được.
+    // Công thức phải khớp src/lib/so-diem.ts: ngày đầu 2000 XP và 7 ngày lửa, sau đó mỗi ngày thêm tối đa 600 XP và 1 ngày lửa,
+    // vắng lâu thì tính tối đa 14 ngày.
+    match /scores/{uid} {
+      function shape(n) {
+        return n.keys().hasOnly(['xp', 'fire', 'until', 'day', 'topXp', 'topFire', 'at'])
+          && n.xp is int && n.fire is int && n.until is int && n.day is int && n.topXp is int && n.topFire is int
+          && n.at == request.time
+          && n.xp >= 0 && n.xp <= n.topXp && n.xp < 1000000
+          && n.fire >= 0 && n.fire <= n.topFire && n.fire < 5000
+          // Ngày của người học phải là hôm nay ở một múi giờ nào đó (UTC+14 đến UTC-12).
+          && n.day * 86400000 <= request.time.toMillis() + 14 * 3600000
+          && n.day * 86400000 >= request.time.toMillis() - 36 * 3600000
+          // Lửa cháy thêm lâu nhất: hết ngày mai, cộng hai lá chắn.
+          && n.until >= 0 && n.until <= (n.day + 4) * 86400000 + 12 * 3600000;
+      }
+      function grown(o, n) {
+        let gap = n.day - o.day;
+        return gap == 0 ? n.topXp == o.topXp && n.topFire == o.topFire
+          : gap > 14 ? n.topXp == o.xp + 600 * 14 && n.topFire == 14
+          : gap > 0 && n.topXp == o.xp + 600 * gap && n.topFire == o.fire + gap;
+      }
+      allow read, delete: if me(uid);
+      allow create: if me(uid) && shape(request.resource.data) && request.resource.data.topXp == 2000 && request.resource.data.topFire == 7;
+      allow update: if me(uid) && shape(request.resource.data) && grown(resource.data, request.resource.data);
+    }
+
+    // Bảng xếp hạng: ai đăng nhập cũng xem được, mỗi người chỉ ghi dòng của mình, và điểm phải đúng bằng sổ điểm.
     // Chỉ có tên hiển thị và điểm, không có email.
     match /ranks/{uid} {
+      function sameAsScore(n) {
+        let s = getAfter(/databases/$(database)/documents/scores/$(uid)).data;
+        return n.xp == s.xp && n.fire == s.fire && n.until == s.until;
+      }
       allow get, list: if request.auth != null;
       allow delete: if me(uid);
       allow create, update: if me(uid)
         && request.resource.data.keys().hasOnly(['name', 'xp', 'fire', 'until', 'at'])
         && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 24
-        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp < 1000000
-        && request.resource.data.fire is int && request.resource.data.fire >= 0 && request.resource.data.fire < 5000
-        && request.resource.data.until is int && request.resource.data.until < request.time.toMillis() + 5 * 86400000
-        && request.resource.data.at == request.time;
+        && request.resource.data.at == request.time
+        && sameAsScore(request.resource.data);
     }
   }
 }

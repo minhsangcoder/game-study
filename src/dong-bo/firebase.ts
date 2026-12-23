@@ -5,6 +5,7 @@ import {
   indexedDBLocalPersistence, initializeAuth, onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type User,
 } from 'firebase/auth';
 import { collection, connectFirestoreEmulator, deleteDoc, doc, getCount, getDocs, getFirestore, limit, orderBy, query, runTransaction, serverTimestamp, where } from 'firebase/firestore/lite';
+import { nextScore, type Points, type Score } from '../lib/so-diem';
 import { EMULATOR, firebaseConfig } from './config';
 
 const app = initializeApp(firebaseConfig!);
@@ -21,22 +22,43 @@ export const logout = () => signOut(auth);
 
 /** Bản lưu trên mạng. `rev` là mã của lần ghi, để biết lần ghi trước đã tới nơi hay chưa khi mạng chập chờn. */
 export interface Saved { data: string; rev: string }
-export interface Rank { name: string; xp: number; fire: number; until: number }
+export interface Rank extends Points { name: string }
 export interface RankRow extends Rank { uid: string }
 
 /**
  * Đọc bản trên mạng, để `merge` quyết định bản mới, rồi ghi lại trong cùng một giao dịch.
  * Firebase tự chạy lại nếu máy khác vừa ghi chen vào, nên `merge` không được có tác dụng phụ.
  */
-export function exchange(uid: string, merge: (cloud: Saved | null, rank: Rank | null) => { save?: Saved; rank?: Rank | null }) {
-  const own = doc(db, 'progress', uid), board = doc(db, 'ranks', uid);
+export function exchange(uid: string, merge: (cloud: Saved | null) => Saved | undefined) {
+  const own = doc(db, 'progress', uid);
   return runTransaction(db, async tx => {
-    const [a, b] = await Promise.all([tx.get(own), tx.get(board)]);
-    const out = merge(a.exists() ? (a.data() as Saved) : null, b.exists() ? (b.data() as Rank) : null);
-    if (out.save) tx.set(own, { ...out.save, at: serverTimestamp() });
-    if (out.rank) tx.set(board, { ...out.rank, at: serverTimestamp() });
-    else if (out.rank === null) tx.delete(board);
+    const a = await tx.get(own), save = merge(a.exists() ? (a.data() as Saved) : null);
+    if (save) tx.set(own, { ...save, at: serverTimestamp() });
   });
+}
+
+const denied = (e: unknown) => (e as { code?: string }).code === 'permission-denied';
+const sameRank = (a: Rank, b: Rank) => a.name === b.name && a.xp === b.xp && a.fire === b.fire && a.until === b.until;
+
+/**
+ * Ghi điểm vào sổ của máy chủ, rồi chép sang bảng xếp hạng nếu có tham gia. Trả về dòng trên bảng.
+ * `name`: undefined là giữ tên cũ, null là rời bảng. Máy chủ từ chối (ví dụ đồng hồ máy sai ngày) thì trả về 'denied'.
+ */
+export async function saveRank(uid: string, p: Points, name?: string | null): Promise<Rank | null | 'denied'> {
+  const book = doc(db, 'scores', uid), board = doc(db, 'ranks', uid);
+  const run = (withBook: boolean) => runTransaction(db, async tx => {
+    const [a, b] = await Promise.all([withBook ? tx.get(book) : null, tx.get(board)]);
+    const old = a?.exists() ? (a.data() as Score) : null, was = b.exists() ? (b.data() as Rank) : null;
+    const next = withBook ? nextScore(old, p) : p, called = name === undefined ? was?.name : name;
+    if (withBook && next !== old) tx.set(book, { ...next, at: serverTimestamp() });
+    if (!called) { if (was) tx.delete(board); return null; }
+    const row: Rank = { name: called, xp: next.xp, fire: next.fire, until: next.until };
+    if (!was || !sameRank(was, row)) tx.set(board, { ...row, at: serverTimestamp() });
+    return row;
+  });
+  try { return await run(true); } catch (e) { if (!denied(e)) throw e; }
+  // Firebase còn dùng bộ quy tắc cũ, chưa có sổ điểm: ghi thẳng như trước. Quy tắc mới sẽ từ chối cách ghi này.
+  try { return await run(false); } catch (e) { if (denied(e)) return 'denied'; throw e; }
 }
 
 /** Tài khoản này đăng nhập bằng mật khẩu (true) hay bằng Google (false). */
@@ -52,6 +74,7 @@ export async function removeAccount(password?: string) {
   if (usesPassword(u)) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password ?? ''));
   else if (Date.now() - new Date(u.metadata.lastSignInTime ?? 0).getTime() > 4 * 6e4) await reauthenticateWithPopup(u, new GoogleAuthProvider());
   await deleteDoc(doc(db, 'ranks', u.uid));
+  await deleteDoc(doc(db, 'scores', u.uid)).catch(e => { if (!denied(e)) throw e; });   // quy tắc cũ chưa có sổ điểm
   await deleteDoc(doc(db, 'progress', u.uid));
   await deleteUser(u);
 }

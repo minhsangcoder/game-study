@@ -49,7 +49,7 @@ Dùng Firebase gói Spark (miễn phí, không cần thẻ). Khi `src/dong-bo/co
 6. Trong Firestore, mở tab **Rules**, thay toàn bộ bằng nội dung [`firestore.rules`](firestore.rules), rồi **Publish**.
 7. Điền `apiKey`, `authDomain`, `projectId`, `appId` vào `src/dong-bo/config.ts`. Bốn giá trị này công khai được; dữ liệu được bảo vệ bằng quy tắc ở bước 6.
 
-Điểm trên bảng do trình duyệt gửi lên nên người rành kỹ thuật có thể gian lận trong giới hạn của quy tắc. Muốn gỡ một dòng: xóa tài liệu trong bộ `ranks` ở Firebase Console.
+Điểm trên bảng phải qua sổ điểm `scores` do `firestore.rules` kiểm soát ngay trên máy chủ Firebase: ngày đầu tối đa 2.000 XP và 7 ngày lửa, sau đó mỗi ngày thêm tối đa 600 XP và 1 ngày lửa, tính theo giờ của máy chủ. Máy chủ không biết ai thật sự đọc bài, nên người gian lận vẫn có thể ăn gian trong mức trần đó. Kiểm tra quy tắc: chạy Firebase giả lập ở dưới rồi `node scripts/thu-gian-lan.mjs`. Muốn gỡ một dòng: xóa tài liệu trong bộ `ranks` ở Firebase Console.
 
 Thử ở máy với Firebase giả lập (cần Java): `npx firebase-tools emulators:start --project demo-study-gym`, rồi `VITE_FB_GIA_LAP=1 npm run dev`.
 

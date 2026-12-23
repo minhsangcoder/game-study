@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { fire, fireEnds } from '../lib/lua';
 import { EMPTY, getProgress, mergeSync, onProgress, parseProgress, replaceProgress, resetProgress, sameProgress, type Progress } from '../lib/progress';
 import { firebaseConfig } from './config';
+import type { Points } from '../lib/so-diem';
 import type { Rank, Saved } from './firebase';
 
 export const ACCOUNT_ON = !!firebaseConfig;
@@ -15,6 +16,7 @@ export interface Account {
   uid?: string; email?: string; password?: boolean;           // email chỉ hiện cho chính chủ; password: đăng nhập bằng mật khẩu
   sync: 'idle' | 'busy' | 'error'; at?: number;               // at: lần đồng bộ xong gần nhất
   rank?: Rank | null;                                         // null: không tham gia bảng xếp hạng
+  held?: 'cap' | 'denied';                                    // cap: điểm trên máy cao hơn trần trong ngày; denied: máy chủ không nhận
 }
 
 let acc: Account = { status: ACCOUNT_ON ? 'loading' : 'off', sync: 'idle' };
@@ -54,20 +56,19 @@ function enter(uid: string, email: string, password: boolean) {
     quietly(() => replaceProgress(parseProgress(back?.mine) ?? { ...EMPTY, lang: getProgress().lang }));
     localStorage.removeItem(STASH + uid);
   }
-  put({ status: 'in', uid, email, password, rank: undefined, sync: 'idle', at: undefined });
+  put({ status: 'in', uid, email, password, rank: undefined, held: undefined, sync: 'idle', at: undefined });
   void sync();
 }
 function leave() {
   const m = getMeta();
   if (m) setMeta({ ...m, out: true });
-  put({ status: 'out', uid: undefined, email: undefined, password: undefined, rank: undefined, sync: 'idle', at: undefined });
+  put({ status: 'out', uid: undefined, email: undefined, password: undefined, rank: undefined, held: undefined, sync: 'idle', at: undefined });
 }
 
 let muted = false, timer = 0, running: Promise<boolean> | null = null, again = false;
 function quietly(f: () => void) { muted = true; try { f(); } finally { muted = false; } }
 
-const rankOf = (name: string, p: Progress): Rank => ({ name, xp: Math.min(999_999, Math.round(p.xp)), fire: fire(p.days).n, until: fireEnds(p.days) });
-const sameRank = (a: Rank, b: Rank) => a.name === b.name && a.xp === b.xp && a.fire === b.fire && a.until === b.until;
+const pointsOf = (p: Progress): Points => ({ xp: Math.min(999_999, Math.round(p.xp)), fire: fire(p.days).n, until: fireEnds(p.days) });
 
 /** Gộp với bản trên mạng. Trả về true nếu xong. `name`: đổi tên trên bảng xếp hạng, null là rời bảng. */
 export function sync(name?: string | null): Promise<boolean> {
@@ -83,28 +84,30 @@ async function once(name?: string | null): Promise<boolean> {
   clearTimeout(timer);
   put({ sync: 'busy' });
   const mine = getProgress(), rev = crypto.randomUUID();
-  let merged = mine, rank: Rank | null = null;
+  let merged = mine;
   try {
     const m = await openAccount();
-    await m.exchange(uid, (cloud: Saved | null, old: Rank | null) => {
+    await m.exchange(uid, (cloud: Saved | null) => {
       const theirs = cloud && parseProgress(JSON.parse(cloud.data));
       if (cloud && !theirs) throw new Error('bản trên mạng không đọc được');      // thà báo lỗi còn hơn ghi đè
       // Lần trước ghi được nhưng mất mạng trước khi nhận trả lời: bản đó chính là base mới.
       const base = cloud && meta.sent?.rev === cloud.rev ? meta.sent.data : meta.base;
       merged = theirs ? mergeSync(base, mine, theirs) : mine;
-      const called = name === undefined ? old?.name : name;
-      rank = called ? rankOf(called, merged) : null;
       const save = theirs && sameProgress(theirs, merged) ? undefined : { data: JSON.stringify(merged), rev };
       if (save) setMeta({ ...meta, sent: { rev, data: merged } });
-      return { save, rank: rank ? (old && sameRank(old, rank) ? undefined : rank) : old ? null : undefined };
+      return save;
     });
     if (acc.uid !== uid) return false;                       // vừa đăng xuất hoặc đổi người trong lúc chờ
     const now = getProgress();                               // có thể vừa học thêm trong lúc chờ
     quietly(() => replaceProgress(now === mine ? merged : mergeSync(mine, now, merged)));
     setMeta({ uid, base: merged });
-    put({ sync: 'idle', at: Date.now(), rank });
+    // Tiến độ đã an toàn. Điểm xếp hạng ghi riêng, để máy chủ có từ chối điểm thì việc lưu bài học vẫn xong.
+    const p = pointsOf(merged), rank = await m.saveRank(uid, p, name);
+    if (acc.uid !== uid) return false;
+    if (rank === 'denied') put({ sync: 'idle', at: Date.now(), held: 'denied', rank: acc.rank ?? null });
+    else put({ sync: 'idle', at: Date.now(), rank, held: rank && (rank.xp < p.xp || rank.fire < p.fire) ? 'cap' : undefined });
     if (now !== mine) later();
-    return true;
+    return rank !== 'denied' || name === undefined;
   } catch (e) {
     console.warn('Chưa đồng bộ được:', e);
     if (acc.uid === uid) { put({ sync: 'error' }); if (navigator.onLine) later(6e4); }

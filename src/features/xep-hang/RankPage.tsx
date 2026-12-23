@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { IconFire, IconTrophy } from '../../components/Icons';
 import { openAccount, sync, useAccount } from '../../dong-bo/account';
 import type { RankRow } from '../../dong-bo/firebase';
+import { DAY_XP } from '../../lib/so-diem';
 import { useT } from '../../lib/text';
 import css from './Rank.module.css';
 
@@ -11,7 +12,7 @@ type By = 'fire' | 'xp';
 const clean = (s: string) => s.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim();
 
 function NameForm({ onDone }: { onDone?: () => void }) {
-  const t = useT(), { rank } = useAccount();
+  const t = useT(), { rank, held } = useAccount();
   const [name, setName] = useState(rank?.name ?? ''), [busy, setBusy] = useState(false), [bad, setBad] = useState(false);
   const ok = clean(name).length >= 2 && clean(name).length <= 24 && !name.includes('@');
   async function save(next: string | null) {
@@ -30,13 +31,13 @@ function NameForm({ onDone }: { onDone?: () => void }) {
         <button className="btn-primary" disabled={!ok || busy}>{rank ? t(['Lưu tên', 'Save name']) : t(['Tham gia', 'Join'])}</button>
         {rank && <><button type="button" disabled={busy} onClick={() => void save(null)}>{t(['Rời bảng xếp hạng', 'Leave the board'])}</button><button type="button" onClick={onDone}>{t(['Thôi', 'Cancel'])}</button></>}
       </div>
-      {bad && <p role="alert" className="small error">{t(['Chưa lưu được. Kiểm tra mạng rồi thử lại.', 'Could not save. Check your connection and try again.'])}</p>}
+      {bad && held !== 'denied' && <p role="alert" className="small error">{t(['Chưa lưu được. Kiểm tra mạng rồi thử lại.', 'Could not save. Check your connection and try again.'])}</p>}
     </form>
   );
 }
 
 function Board({ uid }: { uid: string }) {
-  const t = useT(), { rank, sync: state } = useAccount();
+  const t = useT(), { rank, held, sync: state } = useAccount();
   const [by, setBy] = useState<By>('fire'), [edit, setEdit] = useState(false), [turn, setTurn] = useState(0);
   const [res, setRes] = useState<{ by: By; rows: RankRow[]; above?: number } | null>(null), [failed, setFailed] = useState(false);
   const xp = rank?.xp;
@@ -62,6 +63,8 @@ function Board({ uid }: { uid: string }) {
     <>
       {rank === null && <NameForm />}
       {rank && (edit ? <NameForm onDone={() => setEdit(false)} /> : <div className="row between"><p>{t(['Bạn tham gia với tên', 'You appear as'])} <b>{rank.name}</b></p><button onClick={() => setEdit(true)}>{t(['Đổi tên', 'Edit'])}</button></div>)}
+      {held === 'denied' && <p role="status" className="small error">{t(['Máy chủ chưa nhận điểm mới của bạn. Kiểm tra ngày giờ trên máy đã đúng chưa. Bài đã học vẫn được lưu.', 'The server did not accept your new score. Check that the date on your device is right. Your lessons are still saved.'])}</p>}
+      {held === 'cap' && <p role="status" className="small muted">{t([`Điểm của bạn đang cao hơn mức bảng nhận trong một ngày (${DAY_XP} XP và 1 ngày lửa). Phần XP còn lại tự cộng vào những ngày sau.`, `Your score is above what the board accepts in one day (${DAY_XP} XP and 1 fire day). The remaining XP is added on the following days.`])}</p>}
       <div className="seg">
         <button aria-pressed={by === 'fire'} onClick={() => setBy('fire')}>{t(['Chuỗi lửa', 'Fire'])}</button>
         <button aria-pressed={by === 'xp'} onClick={() => setBy('xp')}>{t(['Kinh nghiệm', 'XP'])}</button>
@@ -78,7 +81,7 @@ function Board({ uid }: { uid: string }) {
           </ol>
         )}
       {rank && res?.above !== undefined && rows && <p>{t([`Bạn đang hạng ${res.above + 1} với ${unit(rank)}.`, `You are number ${res.above + 1} with ${unit(rank)}.`])}</p>}
-      <p className="small muted">{t(['Chuỗi lửa là số ngày học liên tiếp. Kinh nghiệm: đọc xong bài mới được 5 XP, mỗi câu trong lượt làm được 2 XP, đúng hết được thêm 5 XP.', 'Fire is days studied in a row. XP: 5 for a new lesson read, 2 per question in a finished quiz, 5 more for a perfect round.'])}</p>
+      <p className="small muted">{t(['Chuỗi lửa là số ngày học liên tiếp. Kinh nghiệm: đọc xong bài mới được 5 XP, mỗi câu trong lượt làm được 2 XP, đúng hết được thêm 5 XP. Máy chủ kiểm tra điểm theo ngày để giữ công bằng.', 'Fire is days studied in a row. XP: 5 for a new lesson read, 2 per question in a finished quiz, 5 more for a perfect round. The server checks scores day by day to keep it fair.'])}</p>
     </>
   );
 }
