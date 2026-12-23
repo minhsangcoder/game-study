@@ -1,0 +1,68 @@
+// Python cho dữ liệu (Pandas, NumPy).
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Xuất dữ liệu chấm công từ app nội bộ công ty ra rồi phân tích "ai đi muộn nhiều nhất, tháng nào doanh số cửa hàng cao nhất", hay phân tích dữ liệu người chơi để cân bằng game. Đây cũng là nền cho Machine Learning.',
+  src: ['pandas', 'kaggle'],
+  lecture: [
+    { k: 'h', t: 'NumPy: tính toán trên cả mảng' },
+    { k: 'ma', l: [
+      'import numpy as np',
+      'luong = np.array([12, 15, 9, 22, 18]) * 1_000_000',
+      'luong * 1.1               # tăng 10% cho tất cả, không cần vòng lặp',
+      'luong[luong > 15e6]       # lọc bằng điều kiện',
+      'luong.mean(), luong.std(), np.percentile(luong, 90)',
+    ] },
+    { k: 'h', t: 'Pandas: Excel bằng code' },
+    { k: 'ma', l: [
+      'import pandas as pd',
+      'df = pd.read_csv("cham_cong.csv", parse_dates=["ngay"])',
+      'df.info(); df.head(); df.describe()',
+      '',
+      '# Làm sạch',
+      'df = df.drop_duplicates()',
+      'df["gio_vao"] = pd.to_datetime(df["gio_vao"], format="%H:%M").dt.time',
+      'df["phong_ban"] = df["phong_ban"].str.strip().str.title()',
+      'df = df.dropna(subset=["ma_nv"])',
+      '',
+      '# Biến đổi',
+      'df["di_muon"] = df["gio_vao"] > pd.Timestamp("08:00").time()',
+      'df["thang"] = df["ngay"].dt.to_period("M")',
+      '',
+      '# Gom nhóm',
+      'bao_cao = (df.groupby(["thang", "phong_ban"])',
+      '             .agg(so_lan_muon=("di_muon", "sum"), so_nguoi=("ma_nv", "nunique"))',
+      '             .reset_index()',
+      '             .sort_values("so_lan_muon", ascending=False))',
+      '',
+      '# Ghép bảng (giống JOIN)',
+      'nv = pd.read_excel("nhan_vien.xlsx")',
+      'full = df.merge(nv, on="ma_nv", how="left")',
+      '',
+      '# Bảng xoay (pivot)',
+      'pd.pivot_table(full, index="phong_ban", columns="thang", values="di_muon", aggfunc="sum")',
+      'bao_cao.to_excel("bao_cao.xlsx", index=False)',
+    ] },
+    { k: 'nho', t: '**Lỗi hay gặp:** Dùng `for` lặp từng dòng (chậm gấp trăm lần, hãy dùng phép toán trên cột); `SettingWithCopyWarning` do sửa trên bản cắt (dùng `.loc` hoặc `.copy()`); đọc CSV tiếng Việt lỗi font (thêm `encoding="utf-8-sig"`).', kind: 'luu-y' },
+    { k: 'p', t: 'Học trong **Jupyter Notebook** hoặc VS Code notebook để thấy kết quả từng bước. Thư viện mới nhanh hơn Pandas cho dữ liệu lớn: **Polars**, **DuckDB** (chạy SQL thẳng trên file CSV/Parquet).' },
+    { k: 'hoi', q: 'Cần tính cột thưởng = lương × 10% cho 1 triệu dòng. Cách nào tốt?', o: ['`df["thuong"] = df["luong"] * 0.1`', 'Dùng `for` đi từng dòng', 'Mở Excel gõ tay'], a: 0, e: 'Phép toán trên cả cột chạy bằng mã tối ưu bên dưới, nhanh hơn vòng lặp Python rất nhiều.' },
+    { k: 'lam', h: 'Bài tập', steps: [
+      '**Vừa:** Nhờ Claude sinh file chấm công giả 50 người × 6 tháng. Tìm 5 người đi muộn nhiều nhất, phòng ban có tỉ lệ muộn cao nhất, xu hướng theo tháng.',
+      '**Khó:** Làm lại bài trên bằng DuckDB với câu SQL, so sánh độ dài code và tốc độ.',
+    ] },
+  ],
+  notes: [
+    { h: 'Nghĩ theo cột', tag: 'Tốc độ', p: 'Viết phép toán cho cả cột thay vì vòng lặp từng dòng.' },
+    { h: 'Thứ tự làm sạch', tag: 'Quy trình', p: 'Bỏ trùng, sửa kiểu dữ liệu, chuẩn hóa chữ, xử lý ô trống, rồi mới tính toán.' },
+    { h: 'merge là JOIN', tag: 'Ghép bảng', p: '`how="left"` giữ mọi dòng bên trái. Đếm số dòng trước và sau để phát hiện khóa bị trùng.' },
+    { h: 'Tiếng Việt lỗi font', tag: 'Mẹo', p: 'Đọc hoặc ghi CSV cho Excel với `encoding="utf-8-sig"`.' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Đọc file xong nên làm gì đầu tiên?', o: ['Xem df.info() và df.head()', 'Vẽ biểu đồ ngay', 'Huấn luyện mô hình', 'Xóa hết ô trống'], a: 0, e: 'Bạn cần biết có những cột nào, kiểu gì, thiếu bao nhiêu.' },
+    { t: 'fill', q: 'Điền để gom số lần đi muộn theo phòng ban:', doc: { n: 'bao_cao.py', l: ['df.___("phong_ban")["di_muon"].sum()'] }, o: ['groupby', 'merge', 'dropna', 'head'], a: 0, e: 'groupby chia dòng theo nhóm, rồi sum cộng trong từng nhóm.' },
+    { t: 'mc', q: 'Phòng “Kế toán ” và “kế toán” bị tính thành hai phòng. Sửa bằng gì?', o: ['Cắt khoảng trắng và thống nhất chữ hoa', 'Thêm dòng', 'Đổi màu ô', 'Tắt máy mở lại'], a: 0, e: 'str.strip() và str.title() giải quyết phần lớn trường hợp.' },
+    { t: 'mc', q: 'Muốn chạy SQL thẳng trên một file CSV lớn. Dùng gì?', o: ['DuckDB', 'Paint', 'Redis', 'Nginx'], a: 0, e: 'DuckDB đọc CSV và Parquet trực tiếp, không cần dựng server.' },
+    { t: 'order', q: 'Sắp xếp các bước làm báo cáo đi muộn:', items: ['Đọc file', 'Làm sạch', 'Tạo cột đi muộn', 'Gom nhóm theo phòng và tháng', 'Xuất Excel'], e: 'Tính toán trên dữ liệu bẩn thì báo cáo sai mà không ai biết.' },
+  ],
+};
+export default unit;

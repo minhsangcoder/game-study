@@ -1,0 +1,17 @@
+.doc { margin: 0; background: #0f1a36; color: #e8ebf5; border-radius: var(--r-card); overflow: hidden; font: 14px/1.7 var(--mono); }
+.doc figcaption { display: flex; align-items: center; gap: 6px; padding: 9px 14px; background: rgba(255, 255, 255, 0.06); }
+.doc i { width: 10px; height: 10px; border-radius: 50%; background: #ff7a6b; }
+.doc i:nth-child(2) { background: #f5d75e; }
+.doc i:nth-child(3) { background: #58c98a; }
+.doc span { margin-left: auto; font-size: 13px; color: #b9c0d4; }
+.doc ol { margin: 0; padding: 12px 14px 14px 44px; }
+.doc li { padding-left: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc li::marker { color: #7f8aab; }
+.code figcaption button { margin-left: auto; min-height: 36px; padding: 4px 12px; font: 600 13px/1 var(--font); background: transparent; border-color: #56617f; color: #e8ebf5; }
+.code figcaption span + button { margin-left: 12px; }
+.code pre { margin: 0; padding: 12px 14px 14px; overflow-x: auto; font: inherit; tab-size: 2; }
+.code code { display: block; width: max-content; min-width: 100%; padding: 0; background: none; color: inherit; font: inherit; }
+.code code span { display: block; margin: 0; min-height: 1.7em; font-size: inherit; color: inherit; }
+.code em { font-style: normal; color: #8fd3a8; }
+.doc li .blank, .doc li .filled { display: inline-block; min-width: 90px; padding: 0 10px; border-radius: 6px; font: 600 14px/1.6 var(--font); text-align: center; border: 2px dashed #7f8aab; color: #fff; }
+.doc li .filled { border: 2px solid #a99cff; background: #a99cff; color: #171239; }

@@ -1,0 +1,36 @@
+/* Dải navy có các mẩu giấy ghi chú màu rải quanh, theo DESIGN.md */
+.hero { background:
+    linear-gradient(#f5d75e, #f5d75e) 64% 10% / 14px 14px, linear-gradient(#ff64c8, #ff64c8) 99% 12% / 10px 10px, linear-gradient(#2a9d99, #2a9d99) 67% 58% / 16px 16px,
+    linear-gradient(#dd5b00, #dd5b00) 98% 60% / 12px 12px, linear-gradient(#6db8ff, #6db8ff) 80% 4% / 8px 8px, var(--navy);
+  background-repeat: no-repeat; color: var(--on-navy); padding: calc(36px + env(safe-area-inset-top, 0px)) 32px 92px; }
+.hero h1 { color: inherit; font-size: clamp(28px, 6vw, 46px); line-height: 1.12; letter-spacing: -1px; max-width: 16ch; }
+.inner { max-width: 1016px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.inner > div { display: grid; gap: 20px; }
+.week { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.week li { display: grid; justify-items: center; gap: 4px; font-size: 13px; color: var(--on-navy-muted); }
+.week i { width: 34px; height: 34px; border-radius: var(--r); background: var(--navy-2); display: grid; place-items: center; }
+.week svg { width: 20px; height: 20px; }
+.week .on i { background: #f5d75e; color: #523410; }
+.week .on { color: #fff; font-weight: 600; }
+.body { margin-top: -60px; padding-top: 0; }
+.next { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; color: inherit; box-shadow: var(--shadow-3); padding: 24px; }
+.next h2 { margin: 8px 0 2px; }
+.next > :global(.btn) { flex: none; }
+.wrong { display: flex; align-items: center; gap: 12px; text-decoration: none; padding-block: 14px; }
+.wrong svg { width: 22px; height: 22px; flex: none; }
+.wrong svg:last-child { margin-left: auto; }
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.course { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; text-decoration: none; transition: translate 0.2s var(--ease), box-shadow 0.2s; }
+.course:hover { translate: 0 -3px; box-shadow: var(--shadow-2); }
+.course > i { width: 48px; height: 48px; border-radius: var(--r-card); background: var(--solid); color: var(--on-solid); display: grid; place-items: center; }
+.course > i svg { width: 28px; height: 28px; }
+.course h3 { font-size: 22px; }
+.course :global(.bar) { margin-top: 8px; background: color-mix(in srgb, var(--solid) 22%, transparent); }
+@media (max-width: 640px) {
+  .hero { padding: calc(24px + env(safe-area-inset-top, 0px)) 16px 84px; }
+  .hero svg[width="132"] { width: 92px; height: 92px; }
+  .week { gap: 5px; }
+  .week i { width: 27px; height: 27px; }
+  .inner { gap: 8px; }
+  .next { display: grid; justify-content: stretch; padding: 18px; }
+}

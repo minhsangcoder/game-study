@@ -1,0 +1,97 @@
+// Khung MDA: thẻ ghi nhớ và bài tập. Bài giảng ở ../bai-giang/u5.ts.
+import lecture from '../bai-giang/u5';
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: ['MDA là khung phân tích game được trích dẫn nhiều nhất. Nắm nó là nói chuyện được với mọi designer.', 'MDA is the most-cited game analysis framework. Know it and you can talk with any designer.'],
+  src: ['mda'],
+  lecture,
+  notes: [
+    {
+      h: ['M – D – A', 'M – D – A'],
+      tag: ['Định nghĩa', 'Definition'],
+      p: ['Mechanics: luật và thành phần ở mức dữ liệu, thuật toán. Dynamics: hành vi nảy sinh khi người chơi tương tác với cơ chế theo thời gian. Aesthetics: cảm xúc người chơi nhận được.', 'Mechanics: rules and components at the level of data and algorithms. Dynamics: run-time behaviour when players act on the mechanics. Aesthetics: the emotional responses players feel.'],
+      ex: {
+        n: 'match3.md',
+        l: [
+          ['M: đổi chỗ 2 Tile, 3 ô cùng màu thì nổ', 'M: swap 2 tiles, 3 in a row clear'],
+          ['D: Tile rơi tạo chuỗi combo', 'D: falling tiles chain into combos'],
+          ['A: Thử thách + sướng tay', 'A: Challenge + Sensation'],
+        ],
+      },
+    },
+    {
+      h: ['Hai góc nhìn ngược nhau', 'Two opposite views'],
+      tag: ['Góc nhìn', 'Perspective'],
+      p: ['Designer nhìn từ M → D → A: chỉnh cơ chế để tạo cảm xúc. Người chơi nhìn từ A → D → M: cảm nhận trước, hiểu luật sau.', 'Designers go M → D → A: tune mechanics to create feelings. Players go A → D → M: they feel first, understand rules later.'],
+      tip: ['Chọn cảm xúc mục tiêu trước, rồi mới chọn cơ chế.', 'Pick the target aesthetic first, then the mechanics.'],
+    },
+    {
+      h: ['8 kiểu “vui”', '8 kinds of fun'],
+      tag: ['Aesthetics', 'Aesthetics'],
+      p: ['Sensation (giác quan), Fantasy (tưởng tượng), Narrative (câu chuyện), Challenge (thử thách), Fellowship (bạn bè), Discovery (khám phá), Expression (thể hiện bản thân), Submission (thư giãn, giết thời gian).', 'Sensation, Fantasy, Narrative, Challenge, Fellowship, Discovery, Expression, Submission (pastime).'],
+    },
+    {
+      h: ['Dùng MDA khi phân tích debuff', 'Using MDA on a debuff'],
+      tag: ['Ứng dụng', 'Practice'],
+      p: ['Hỏi 3 câu: cơ chế là gì? nó tạo hành vi gì khi chơi? người chơi cảm thấy gì? Nếu cảm xúc không đúng mục tiêu, sửa cơ chế chứ không sửa cảm xúc.', 'Ask: what\'s the mechanic? what behaviour does it create? how does the player feel? If the feeling misses the target, change the mechanic, not the feeling.'],
+    },
+  ],
+  ex: [
+    {
+      t: 'mc',
+      q: ['“Tile rơi xuống tạo chuỗi combo” thuộc lớp nào?', '“Falling tiles chain into combos” is which layer?'],
+      o: [['Mechanics', 'Mechanics'], ['Dynamics', 'Dynamics'], ['Aesthetics', 'Aesthetics'], ['Marketing', 'Marketing']],
+      a: 1,
+      e: ['Hành vi nảy sinh khi chơi = Dynamics.', 'Emergent run-time behaviour = Dynamics.'],
+    },
+    {
+      t: 'fill',
+      q: ['Điền lớp còn thiếu:', 'Fill in the missing layer:'],
+      doc: {
+        n: 'mda.md',
+        l: [
+          ['M: Mechanics – luật', 'M: Mechanics – rules'],
+          ['D: Dynamics – hành vi', 'D: Dynamics – behaviour'],
+          ['A: ___ – cảm xúc', 'A: ___ – feelings'],
+        ],
+      },
+      o: [['Aesthetics', 'Aesthetics'], ['Animation', 'Animation'], ['Assets', 'Assets'], ['Audio', 'Audio']],
+      a: 0,
+      e: ['Aesthetics = phản hồi cảm xúc của người chơi.', 'Aesthetics = the player\'s emotional response.'],
+    },
+    {
+      t: 'mc',
+      q: ['Người chơi trải nghiệm game theo chiều nào?', 'In which direction do players experience a game?'],
+      o: [['A → D → M', 'A → D → M'], ['M → D → A', 'M → D → A'], ['D → M → A', 'D → M → A'], ['Không theo chiều nào', 'None']],
+      a: 0,
+      e: ['Người chơi cảm nhận trước; designer đi ngược lại.', 'Players feel first; designers go the other way.'],
+    },
+    {
+      t: 'mc',
+      q: ['Chơi game xếp hình để thư giãn sau giờ học là kiểu vui nào?', 'Playing a puzzle game to unwind after class is which fun?'],
+      o: [['Submission', 'Submission'], ['Fellowship', 'Fellowship'], ['Narrative', 'Narrative'], ['Expression', 'Expression']],
+      a: 0,
+      e: ['Submission = game như thú tiêu khiển.', 'Submission = game as pastime.'],
+    },
+    {
+      t: 'mc',
+      q: ['Debuff khiến người chơi bực bội thay vì hồi hộp. Nên làm gì?', 'A debuff makes players annoyed, not tense. What do you do?'],
+      o: [
+        ['Chỉnh cơ chế (tần suất, cảnh báo, giới hạn)', 'Tune the mechanic (frequency, warning, cap)'],
+        ['Bảo người chơi đừng bực', 'Tell players not to be annoyed'],
+        ['Đổi nhạc nền', 'Change the music'],
+        ['Bỏ qua', 'Ignore it'],
+      ],
+      a: 0,
+      e: ['Cảm xúc là kết quả; sửa từ cơ chế.', 'Feelings are outcomes; fix the mechanic.'],
+    },
+    {
+      t: 'order',
+      q: ['Sắp xếp theo chiều của designer:', 'Order as the designer sees it:'],
+      items: [['Mechanics', 'Mechanics'], ['Dynamics', 'Dynamics'], ['Aesthetics', 'Aesthetics']],
+      e: ['M → D → A.', 'M → D → A.'],
+    },
+  ],
+};
+export default unit;

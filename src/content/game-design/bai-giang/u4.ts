@@ -1,0 +1,24 @@
+// Bài giảng: Canvas và MVP.
+import type { Block } from '../../types';
+
+const lecture: Block[] = [
+  { k: 'h', t: ['Một trang thay cho mười trang', 'One page instead of ten'] },
+  { k: 'p', t: ['**Canvas** là một tờ chia ô, mỗi ô một câu hỏi về game. Vì chỉ có một trang, bạn buộc phải chọn điều quan trọng nhất, và mâu thuẫn hiện ra ngay: ô “khán giả” ghi trẻ em, ô “cách chơi” lại cần đọc 200 chữ.', 'A **canvas** is one sheet of boxes, each holding one question about the game. One page forces choices and exposes contradictions: the audience box says children, the gameplay box needs 200 words of reading.'] },
+  { k: 'vd', h: ['Sáu câu hỏi, thử với trò Rắn săn mồi', 'Six questions, tried on Snake'], t: [['**Mục tiêu:** ăn càng nhiều càng tốt. **Hành động:** đổi hướng.', '**Goal:** eat as much as possible. **Action:** change direction.'], ['**Phản hồi:** rắn dài thêm một ô, có tiếng, điểm tăng. **Thay đổi theo thời gian:** thân dài hơn nên chỗ trống ít đi.', '**Feedback:** the snake grows, a sound plays, score rises. **Change over time:** a longer body leaves less space.'], ['**Để theo kịp:** phải tính đường trước vài bước. **Thua:** đâm vào tường hoặc vào mình.', '**To keep up:** plan several moves ahead. **Lose:** hit a wall or yourself.'], ['Độ khó tự sinh ra từ chính thành công của người chơi. Đó là thiết kế rất gọn.', 'Difficulty grows out of the player’s own success. That is elegant design.']] },
+  { k: 'h', t: ['MVP: bản nhỏ nhất trả lời được câu hỏi', 'MVP: the smallest build that answers a question'] },
+  { k: 'p', t: ['MVP không phải “bản game bị cắt bớt”. Nó là một **thí nghiệm**: có một câu hỏi và cách biết câu trả lời. Với phần lớn game, câu hỏi đầu tiên là “hành động cốt lõi lặp 50 lần có còn vui không?”.', 'An MVP is not “the game with parts removed”. It is an **experiment** with a question and a way to know the answer. For most games the first question is “is the core action still fun the 50th time?”.'] },
+  { k: 'so', bad: ['Tuần 1 làm menu, cửa hàng, đăng nhập, 3 nhân vật. Tuần 4 mới chơi được và phát hiện đánh nhau chán.', 'Week 1: menu, shop, login, 3 heroes. Week 4: finally playable, and combat is dull.'], good: ['Ngày 2 có một ô vuông đánh một ô vuông. Chán thì sửa ngay, chưa mất gì.', 'Day 2: a square hits another square. If it is dull, fix it now with nothing lost.'], badH: ['Làm từ ngoài vào', 'Outside in'], goodH: ['Làm từ lõi ra', 'Core first'] },
+  { k: 'h', t: ['Cắt phạm vi bằng MoSCoW', 'Cut scope with MoSCoW'] },
+  { k: 'p', t: ['Xếp mọi tính năng vào 4 rổ. Rổ đầu tiên phải nhỏ đến mức bạn thấy hơi ngại.', 'Sort every feature into 4 baskets. The first should be embarrassingly small.'] },
+  { k: 'bang', head: [['Rổ', 'Basket'], ['Nghĩa', 'Meaning'], ['Ví dụ game ghép ô', 'Match-3 example']], rows: [
+    ['Must', ['Thiếu thì không thử được', 'Cannot test without it'], ['Đổi ô, nổ ô, rơi ô', 'Swap, clear, fall']],
+    ['Should', ['Nên có, thiếu vẫn thử được', 'Wanted, but testable without'], ['Đếm lượt, thắng thua', 'Move limit, win and lose']],
+    ['Could', ['Có thì vui hơn', 'Nice extra'], ['Hiệu ứng combo', 'Combo effects']],
+    ['Won’t', ['Không làm trong bản này', 'Not in this version'], ['Cửa hàng, bảng xếp hạng', 'Shop, leaderboard']],
+  ] },
+  { k: 'hoi', q: ['Bạn làm game trốn tìm trong bóng tối. MVP cần thứ gì nhất?', 'You are making a hide-and-seek game in the dark. What does the MVP need most?'], o: [['Một căn phòng, một kẻ đi tìm, ánh đèn và chỗ nấp', 'One room, one seeker, a light and hiding spots'], ['Đoạn phim mở đầu', 'An intro cinematic'], ['10 bộ trang phục', '10 outfits']], a: 0, e: ['Câu hỏi cần trả lời là “nấp có hồi hộp không?”. Chỉ những thứ tạo ra hồi hộp mới cần có.', 'The question is “is hiding tense?”. Only what creates tension is needed.'] },
+  { k: 'h', t: ['Trình bày trong 3 phút', 'Pitching in 3 minutes'] },
+  { k: 'list', num: true, items: [['**20 giây:** một câu giới thiệu và một hình ảnh.', '**20 s:** one pitch line and one image.'], ['**90 giây:** vòng lặp cốt lõi, tốt nhất là chiếu bản chạy được.', '**90 s:** the core loop, ideally shown running.'], ['**40 giây:** vì sao nhóm này làm được và bản MVP gồm gì.', '**40 s:** why this team can do it and what the MVP contains.'], ['**30 giây:** bạn cần gì từ người nghe.', '**30 s:** what you need from the listener.']] },
+  { k: 'lam', h: ['Thực hành: MVP một buổi tối', 'Practice: a one-evening MVP'], steps: [['Viết câu hỏi quan trọng nhất về ý tưởng của bạn.', 'Write the most important question about your idea.'], ['Dùng giấy, bài tây hoặc đồng xu dựng bản chơi được trong 1 giờ.', 'Use paper, cards or coins to build something playable in 1 hour.'], ['Mời 2 người chơi thử, ghi lại lúc họ cười, lúc họ chán.', 'Have 2 people play, note when they smile and when they drift.'], ['Viết câu trả lời: làm tiếp, sửa hay bỏ.', 'Write the answer: continue, change or drop.']] },
+];
+export default lecture;

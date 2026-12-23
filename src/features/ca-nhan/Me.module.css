@@ -1,0 +1,6 @@
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stats > div { background: var(--tint); color: var(--tint-ink); border-radius: var(--r-card); padding: 16px; display: grid; font-size: 14px; }
+.stats b { font-size: 30px; line-height: 1.25; color: inherit; }
+.src summary { cursor: pointer; font-weight: 600; min-height: 36px; }
+.src ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

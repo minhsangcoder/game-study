@@ -1,0 +1,30 @@
+# Study Gym (repo game-study): ghi chú cho AI
+
+Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy lên `main` là deploy GitHub Pages.
+
+## Bản đồ
+- `src/content/`: **toàn bộ nội dung**. `types.ts` là kiểu dữ liệu (đọc file này trước khi viết bài), `index.ts` tự gom môn bằng `import.meta.glob`.
+  - `<mon>/index.ts`: tên môn, chương, danh sách bài, nguồn. `<mon>/bai/<ma-bai>.ts`: nội dung một bài, chỉ tải khi mở.
+  - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
+  - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
+- `src/sections.tsx`: mục trên menu và đường dẫn. `src/App.tsx`: khung web.
+- `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan`.
+- `src/labs/`: ô thử nghiệm tương tác. Thêm ô mới: thêm mã vào `LabId` (`content/types.ts`), viết component, khai báo trong `Lab.tsx`.
+- `src/lib/`: `progress.ts` (tiến độ, XP, chuỗi ngày, câu hay sai), `quiz.ts` (xáo câu), `text.tsx` (hai ngôn ngữ, `**đậm**`), `theme.ts`.
+- `DESIGN.md`: quy tắc giao diện. Màu khai báo ở đầu `src/index.css`.
+
+## Viết bài
+- Mỗi bài giảng: mở bằng một vấn đề hoặc hình ảnh quen thuộc, có ví dụ cụ thể với con số, ít nhất một câu hỏi nhanh (`hoi`), kết bằng bài thực hành (`lam`). Khoảng 5 phút đọc.
+- 4–6 câu bài tập. `a` là vị trí đáp án đúng, lúc hiện web tự xáo. `order` viết theo đúng thứ tự.
+- Môn Game Design viết đủ `['việt', 'anh']`. Môn chỉ có tiếng Việt thì đặt `viOnly: true` và viết chuỗi thường.
+- Không bịa số liệu, nghiên cứu. Số minh họa thì nói rõ là minh họa; ý lấy từ nguồn thì thêm nguồn vào `sources`. Không gán lời bài giảng cho thầy Teddy Phan ngoài phần tóm tắt bài của thầy.
+
+- Mã nguồn nhiều dòng dùng khối `ma` (cuộn ngang, có nút chép); đáp án mở ra xem dùng `dap`. Tài liệu ngắn, công thức dùng `doc`.
+- Repo công khai: không ghi chuyện riêng của người học vào bài, tên miền ví dụ dùng `.example` hoặc `example.com`.
+
+## Không được làm
+- **Không đổi mã bài, mã môn, khóa `gdlearn-v1`**: tiến độ của người học gắn với chúng. `legacyKeys` chỉ dành cho Game Design.
+- Thêm câu bài tập thì thêm vào **cuối** mảng `ex`: danh sách câu hay sai nhớ theo số thứ tự câu.
+- Không viết mã màu ngoài `index.css` (trừ canvas và hình vẽ), phải có cả bản sáng và tối.
+
+Trước khi đẩy: `npm run check`, `npm run lint`, `npm run build` phải qua. Thử ở bề ngang 360px.

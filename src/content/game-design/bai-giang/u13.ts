@@ -1,0 +1,24 @@
+// Bài giảng: Hiệu ứng tâm lý trong game.
+import type { Block } from '../../types';
+
+const lecture: Block[] = [
+  { k: 'h', t: ['Vì sao phải học phần này?', 'Why study this?'] },
+  { k: 'p', t: ['Bộ não có những lối tắt dự đoán được. Game nào cũng chạm vào chúng, dù cố ý hay không. Hiểu chúng giúp bạn tạo cảm xúc đúng lúc, và nhận ra khi một thiết kế đang **lợi dụng** người chơi.', 'The brain takes predictable shortcuts. Every game touches them, on purpose or not. Knowing them helps you time emotions and notice when a design starts to **exploit** players.'] },
+  { k: 'bang', head: [['Hiệu ứng', 'Effect'], ['Người chơi nghĩ', 'Player thinks'], ['Thường thấy ở', 'Seen in']], rows: [
+    ['Near miss', ['“Chỉ thiếu một chút!”', '“So close!”'], ['Màn thua còn 1 mục tiêu', 'Losing with 1 goal left']],
+    ['Loss aversion', ['“Không thể để mất cái này”', '“I can’t lose this”'], ['Chuỗi thắng, chuỗi ngày', 'Win and day streaks']],
+    ['Zeigarnik', ['“Còn dở, phải làm nốt”', '“Unfinished business”'], ['Thanh tiến độ 80%', 'An 80% progress bar']],
+    ['Endowed progress', ['“Mình có sẵn đà rồi”', '“I already have a head start”'], ['Thẻ 12 ô tặng trước 2 ô', '12-stamp card with 2 free']],
+    ['Bottleneck', ['“Gỡ được nút này là thông”', '“Clear this and it all opens”'], ['Ô khóa chặn cả bàn', 'A lock blocking the board']],
+  ] },
+  { k: 'h', t: ['Thiếu một chút: con dao hai lưỡi', 'Near miss cuts both ways'] },
+  { k: 'p', t: ['Thua sát nút khiến người ta muốn thử lại hơn là thua đậm, nhưng chỉ khi họ tin rằng **mình có thể làm khác đi**. Nếu lần nào cũng thiếu đúng một lượt, người chơi sẽ nghi game gian lận và rời đi với cảm giác bị lừa.', 'A narrow loss invites another try more than a crushing one, but only when players believe **they could have done something differently**. If they are always exactly one move short, they suspect cheating and leave feeling tricked.'] },
+  { k: 'vd', h: ['Cùng một khoảnh khắc, hai cách xử lý', 'One moment, two treatments'], t: [['**Tôn trọng:** “Còn 1 ô nữa! Chơi lại, hoặc xem quảng cáo để thêm 5 lượt.” Hai nút to như nhau, giá rõ ràng.', '**Respectful:** “1 tile left! Retry, or watch an ad for 5 moves.” Equal buttons, clear price.'], ['**Lợi dụng:** nút bỏ qua màu xám tí xíu, đồng hồ đếm ngược giả, dòng chữ “Bạn thật sự muốn bỏ cuộc à?”.', '**Exploitative:** a tiny grey skip button, a fake countdown, “Do you really want to give up?”.'], ['Cách thứ hai có thể tăng tiền tuần này. Nó cũng tăng đánh giá 1 sao và làm người chơi mất lòng tin.', 'The second may lift this week’s revenue. It also raises 1-star reviews and burns trust.']] },
+  { k: 'h', t: ['Tiến độ cho sẵn', 'The head start'] },
+  { k: 'p', t: ['Trong một thí nghiệm nổi tiếng ở tiệm rửa xe (Nunes và Drèze, 2006), khách nhận thẻ 10 ô có sẵn 2 dấu đi hết thẻ nhiều hơn hẳn khách nhận thẻ 8 ô trống: 34% so với 19%. Hai nhóm đều cần đúng 8 lần rửa. Khác nhau chỉ ở cảm giác “đã bắt đầu rồi”.', 'In a well-known car wash experiment (Nunes and Drèze, 2006), customers given a 10-stamp card with 2 stamps filled completed it far more often than those with an empty 8-stamp card: 34% versus 19%. Both needed exactly 8 washes. The only difference was the feeling of having started.'] },
+  { k: 'h', t: ['Bốn câu hỏi trước khi dùng', 'Four questions before using one'] },
+  { k: 'list', num: true, items: [['Nếu người chơi biết mình đang làm gì, họ có thấy bị lừa không?', 'If players knew what we are doing, would they feel tricked?'], ['Họ có dừng lại được dễ dàng không?', 'Can they stop easily?'], ['Trẻ em hoặc người dễ nghiện có bị ảnh hưởng nặng không?', 'Could children or vulnerable people be harmed?'], ['Bỏ hiệu ứng này đi, game còn vui không? Nếu không, vấn đề nằm ở chỗ khác.', 'Is the game still fun without it? If not, the real problem lies elsewhere.']] },
+  { k: 'hoi', q: ['Người chơi có chuỗi 40 ngày, bị ốm và lỡ một ngày. Thiết kế nào vừa giữ động lực vừa tử tế?', 'A player with a 40-day streak falls ill and misses a day. Which design motivates and stays kind?'], o: [['Mất hết, về 0', 'Reset to 0'], ['Bán lại chuỗi với giá cao trong 1 giờ', 'Sell it back at a high price for 1 hour'], ['Có sẵn 1–2 ngày nghỉ phép miễn phí mỗi tháng', 'One or two free rest days each month']], a: 2, e: ['Sợ mất tạo động lực, nhưng mất trắng vì lý do ngoài ý muốn thường khiến người ta bỏ hẳn.', 'Fear of loss motivates, but losing everything through no fault often makes people quit for good.'] },
+  { k: 'lam', h: ['Thực hành: săn hiệu ứng', 'Practice: effect hunting'], steps: [['Mở game bạn đang chơi nhiều nhất.', 'Open your most-played game.'], ['Tìm đủ 5 hiệu ứng trong bảng, chụp màn hình từng cái.', 'Find all 5 effects and screenshot each.'], ['Với mỗi cái, trả lời 4 câu hỏi ở trên và ghi: tôn trọng hay lợi dụng?', 'Answer the 4 questions for each: respectful or exploitative?'], ['Chọn một cái “lợi dụng” và thiết kế lại cho tử tế.', 'Redesign one exploitative case to be kind.']] },
+];
+export default lecture;

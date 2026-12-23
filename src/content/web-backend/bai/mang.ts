@@ -1,0 +1,103 @@
+// Mạng máy tính và HTTP.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Lỗi CORS, cookie không lưu, web chậm, WebSocket rớt trong game online, tên miền chưa trỏ đúng... đều là lỗi mạng. Hiểu đường đi của một request giúp bạn sửa trong 5 phút thay vì 5 giờ.',
+  src: ['mdn'],
+  lecture: [
+    { k: 'h', t: 'Điều gì xảy ra khi gõ shop.example vào trình duyệt?' },
+    { k: 'list', num: true, items: [
+      '**DNS:** trình duyệt hỏi "shop.example ở IP nào?". Kết quả đi qua cache trình duyệt, hệ điều hành, router, rồi tới DNS server. Bản ghi `A` trỏ tên miền tới IPv4, `CNAME` trỏ tới tên miền khác (Vercel dùng cái này).',
+      '**TCP:** mở kết nối tới IP đó, cổng 443, qua bắt tay 3 bước (SYN, SYN-ACK, ACK).',
+      '**TLS:** hai bên thống nhất khoá mã hoá, trình duyệt kiểm tra chứng chỉ HTTPS có hợp lệ không.',
+      '**HTTP:** gửi request `GET /`, server trả response HTML.',
+      '**Render:** trình duyệt đọc HTML, tải tiếp CSS, JS, ảnh (mỗi cái lại là một request).',
+    ] },
+    { k: 'h', t: 'Mô hình lớp (rút gọn, đủ dùng)' },
+    { k: 'bang', head: ['Lớp', 'Giao thức', 'Bạn cần biết'], rows: [
+      ['Ứng dụng', 'HTTP, WebSocket, DNS, SSH', 'Nội dung trao đổi'],
+      ['Bảo mật', 'TLS', 'Mã hoá, chứng chỉ (Let\'s Encrypt miễn phí)'],
+      ['Vận chuyển', 'TCP, UDP', 'TCP tin cậy, đúng thứ tự (web). UDP nhanh, có thể mất gói (game bắn súng, voice)'],
+      ['Mạng', 'IP', 'Địa chỉ IP, cổng (port) 0–65535'],
+    ] },
+    { k: 'h', t: 'Header quan trọng' },
+    { k: 'list', items: [
+      '**Cache-Control:** `public, max-age=31536000, immutable` cho file JS/CSS có hash, `no-store` cho dữ liệu nhân sự.',
+      '**Set-Cookie:** `session=...; HttpOnly; Secure; SameSite=Lax; Path=/`. HttpOnly chặn JS đọc cookie (chống XSS lấy cắp).',
+      '**CORS:** `Access-Control-Allow-Origin`. Trình duyệt chặn frontend ở domain A gọi API ở domain B trừ khi B cho phép. Đây là cơ chế của trình duyệt, Postman và curl không bị chặn.',
+      '**Content-Type**, **Authorization**, **User-Agent**, **ETag**/**If-None-Match** (cache theo phiên bản).',
+    ] },
+    { k: 'h', t: 'Lỗi CORS: hiểu một lần, hết sợ' },
+    { k: 'p', t: 'Với request "không đơn giản" (có header `Authorization`, hay `Content-Type: application/json`), trình duyệt gửi trước một request `OPTIONS` gọi là **preflight**. Server phải trả lời đúng thì request thật mới được gửi.' },
+    { k: 'ma', l: [
+      '// Express',
+      'import cors from "cors";',
+      'app.use(cors({',
+      '  origin: ["https://shop.example", "http://localhost:5173"],  // KHÔNG dùng "*" khi có cookie',
+      '  credentials: true,',
+      '}));',
+    ] },
+    { k: 'hoi', q: 'Frontend báo lỗi CORS, còn gọi bằng Postman thì chạy tốt. Vì sao?', o: ['CORS do trình duyệt áp dụng, Postman không có quy tắc này', 'Postman có mạng nhanh hơn', 'Server đang hỏng'], a: 0, e: 'Phải sửa ở server: trả header cho phép đúng domain của frontend.' },
+    { k: 'h', t: 'HTTP/1.1, HTTP/2, HTTP/3 và WebSocket' },
+    { k: 'list', items: [
+      '**HTTP/2** gửi nhiều request trên một kết nối, nên không cần gộp file CSS như ngày xưa.',
+      '**HTTP/3** chạy trên QUIC (UDP), nhanh hơn trên mạng di động chập chờn.',
+      '**WebSocket** nâng cấp một kết nối HTTP thành kênh hai chiều, giữ mở liên tục. Game online dùng cái này để đẩy vị trí người chơi. Nhớ gửi ping/heartbeat mỗi 25–30 giây để proxy không cắt kết nối.',
+    ] },
+    { k: 'h', t: 'Công cụ debug' },
+    { k: 'ma', l: [
+      'curl -v https://api.shop.example/sach          # xem toàn bộ quá trình',
+      'curl -X POST -H "Content-Type: application/json" -d \'{"a":1}\' URL',
+      'dig shop.example +short                      # IP của tên miền',
+      'nslookup shop.example',
+      'ping 8.8.8.8 / traceroute google.com',
+      'openssl s_client -connect shop.example:443   # kiểm tra chứng chỉ',
+    ] },
+    { k: 'p', t: 'Trong trình duyệt: DevTools → tab **Network**. Bật "Disable cache", xem cột Status, Size, Time, và tab Timing (DNS, kết nối, TTFB, tải).' },
+    { k: 'h', t: 'Lỗi hay gặp' },
+    { k: 'list', items: [
+      'Sửa CORS bằng cách tắt trên trình duyệt. Sửa ở server mới đúng.',
+      'Nhầm 401 và 403, frontend không biết nên chuyển trang đăng nhập hay báo "không có quyền".',
+      'Đổi DNS xong thấy chưa ăn: chờ hết TTL hoặc xoá cache DNS.',
+    ] },
+    { k: 'lam', h: 'Bài tập', steps: [
+      '**Dễ:** Mở DevTools ở một web bạn đang làm, chụp màn hình tab Timing của request chậm nhất và giải thích từng giai đoạn.',
+      '**Vừa:** Dùng `curl -v` gọi một API công khai, chỉ ra: dòng TLS handshake, header request, mã trạng thái, header Cache-Control.',
+      '**Khó:** Viết server Node không dùng framework (module `http`) trả 3 route: `/` HTML, `/api/time` JSON có `Cache-Control: no-store`, `/logo.png` có cache 1 năm. Thêm xử lý preflight CORS bằng tay.',
+    ] },
+    { k: 'dap', h: 'Gợi ý câu Khó', b: [
+      { k: 'ma', l: [
+        'import http from "node:http";',
+        'http.createServer((req, res) => {',
+        '  if (req.method === "OPTIONS") {',
+        '    res.writeHead(204, {',
+        '      "Access-Control-Allow-Origin": "http://localhost:5173",',
+        '      "Access-Control-Allow-Methods": "GET,POST",',
+        '      "Access-Control-Allow-Headers": "Content-Type,Authorization",',
+        '    });',
+        '    return res.end();',
+        '  }',
+        '  if (req.url === "/api/time") {',
+        '    res.writeHead(200, {"Content-Type":"application/json","Cache-Control":"no-store"});',
+        '    return res.end(JSON.stringify({ now: new Date() }));',
+        '  }',
+        '  res.writeHead(404); res.end("Không tìm thấy");',
+        '}).listen(3000);',
+      ] },
+    ] },
+  ],
+  notes: [
+    { h: 'Gõ tên miền rồi sao nữa?', tag: 'Hành trình', p: 'DNS tìm IP, TCP mở kết nối, TLS mã hóa, HTTP hỏi đáp, rồi trình duyệt vẽ trang.' },
+    { h: 'TCP và UDP', tag: 'Vận chuyển', p: 'TCP đủ và đúng thứ tự, hợp với web. UDP nhanh nhưng có thể mất gói, hợp với game bắn súng và gọi thoại.' },
+    { h: 'Cookie an toàn', tag: 'Header', p: '`HttpOnly` để JavaScript không đọc được, `Secure` để chỉ đi qua HTTPS, `SameSite=Lax` để đỡ bị trang khác lợi dụng.' },
+    { h: 'Preflight', tag: 'CORS', p: 'Trước request có JSON hay Authorization từ domain khác, trình duyệt gửi `OPTIONS` để hỏi server có cho phép không.' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Bản ghi DNS nào trỏ tên miền tới một địa chỉ IPv4?', o: ['A', 'CNAME', 'TXT', 'MX'], a: 0, e: 'CNAME trỏ tới một tên miền khác, còn A trỏ thẳng tới IPv4.' },
+    { t: 'mc', q: 'Game online cần server đẩy vị trí người chơi liên tục. Dùng gì?', o: ['WebSocket', 'Tải lại trang mỗi giây', 'DNS', 'Cookie'], a: 0, e: 'WebSocket giữ một kênh hai chiều luôn mở.' },
+    { t: 'fill', q: 'Điền để trình duyệt không lưu lại dữ liệu nhân sự:', doc: { n: 'response', l: ['HTTP/1.1 200 OK', 'Cache-Control: ___'] }, o: ['no-store', 'immutable', 'public', 'max-age=31536000'], a: 0, e: 'no-store nghĩa là không được giữ bản sao nào.' },
+    { t: 'order', q: 'Sắp xếp điều xảy ra khi mở một trang HTTPS:', items: ['DNS tìm địa chỉ IP', 'TCP bắt tay', 'TLS thống nhất khóa mã hóa', 'Gửi request HTTP', 'Trình duyệt vẽ trang'], e: 'Phải biết địa chỉ, nối được, mã hóa xong thì mới nói chuyện.' },
+    { t: 'mc', q: 'Web trả 502 qua Nginx. Khả năng cao nhất?', o: ['App đứng sau Nginx đã chết hoặc không trả lời', 'Khách gõ sai mật khẩu', 'Ảnh quá nặng', 'Hết pin'], a: 0, e: 'Nginx vẫn sống nên mới trả được 502. Hãy xem log của app.' },
+  ],
+};
+export default unit;

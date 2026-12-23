@@ -1,0 +1,68 @@
+// ETL và Data Pipeline.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Mỗi đêm gom dữ liệu bán hàng từ cửa hàng, file Excel của kế toán và log web về một chỗ để làm báo cáo. Làm tay thì mất công và sai, pipeline làm tự động.',
+  src: ['duckdb', 'dbt'],
+  lecture: [
+    { k: 'h', t: 'ETL và ELT' },
+    { k: 'list', items: [
+      '**Extract:** lấy dữ liệu từ nguồn (API, DB, file Excel, Google Sheets).',
+      '**Transform:** làm sạch, chuẩn hoá, gộp, tính toán.',
+      '**Load:** nạp vào nơi đích (data warehouse như BigQuery, Postgres, DuckDB).',
+      '**ELT** (hiện đại): nạp thô trước rồi biến đổi bằng SQL ngay trong warehouse, thường dùng công cụ **dbt**.',
+    ] },
+    { k: 'h', t: 'Bốn tính chất của một pipeline tốt' },
+    { k: 'vd', h: 'Idempotent', t: ['Chạy lại cùng ngày cho kết quả giống nhau, không nhân đôi dữ liệu. Dùng UPSERT hoặc xoá-rồi-ghi theo ngày.'] },
+    { k: 'vd', h: 'Incremental', t: ['Chỉ lấy phần mới (theo `updated_at`), không tải lại cả lịch sử.'] },
+    { k: 'vd', h: 'Kiểm tra chất lượng', t: ['Số dòng không tụt bất thường, cột bắt buộc không rỗng, khoá không trùng.'] },
+    { k: 'vd', h: 'Quan sát được', t: ['Có log, có cảnh báo khi lỗi, biết lần chạy cuối thành công lúc nào.'] },
+    { k: 'hoi', q: 'Pipeline đêm qua lỗi giữa chừng, bạn chạy lại. Làm sao để đơn hàng không bị nhân đôi?', o: ['Xóa dữ liệu của ngày đó rồi ghi lại, hoặc UPSERT theo mã đơn', 'Cứ INSERT thêm', 'Chờ tới mai'], a: 0, e: 'Như vậy chạy một lần hay năm lần thì kết quả vẫn giống nhau.' },
+    { k: 'h', t: 'Pipeline mẫu bằng Python' },
+    { k: 'ma', l: [
+      'import pandas as pd, duckdb, requests, datetime as dt',
+      '',
+      'def extract(ngay):',
+      '    r = requests.get("https://api.shop.example/don-hang", params={"ngay": ngay}, timeout=30)',
+      '    r.raise_for_status()',
+      '    return pd.DataFrame(r.json()["data"])',
+      '',
+      'def transform(df):',
+      '    df = df.drop_duplicates("id")',
+      '    df["tong_tien"] = df["so_luong"] * df["don_gia"]',
+      '    df["ngay"] = pd.to_datetime(df["ngay"]).dt.date',
+      '    assert df["id"].notna().all(), "Có đơn thiếu id"',
+      '    return df',
+      '',
+      'def load(df, ngay):',
+      '    con = duckdb.connect("kho.duckdb")',
+      '    con.execute("CREATE TABLE IF NOT EXISTS don_hang AS SELECT * FROM df LIMIT 0")',
+      '    con.execute("DELETE FROM don_hang WHERE ngay = ?", [ngay])   # idempotent',
+      '    con.execute("INSERT INTO don_hang SELECT * FROM df")',
+      '',
+      'if __name__ == "__main__":',
+      '    ngay = (dt.date.today() - dt.timedelta(days=1)).isoformat()',
+      '    load(transform(extract(ngay)), ngay)',
+    ] },
+    { k: 'h', t: 'Lập lịch' },
+    { k: 'p', t: 'Đơn giản: `cron` trên Linux hoặc GitHub Actions có `schedule`. Nhiều bước phụ thuộc nhau: **Airflow**, **Prefect**, **Dagster** (vẽ thành đồ thị các task, tự thử lại khi lỗi).' },
+    { k: 'lam', h: 'Bài tập', steps: [
+      '**Vừa:** Viết pipeline gom 3 file Excel doanh số của 3 chi nhánh (tên cột khác nhau) thành một bảng chuẩn trong DuckDB.',
+      '**Khó:** Chạy pipeline đó mỗi đêm bằng GitHub Actions `schedule`, chạy lại 2 lần liên tiếp để chứng minh dữ liệu không bị nhân đôi.',
+    ] },
+  ],
+  notes: [
+    { h: 'ETL và ELT', tag: 'Khái niệm', p: 'ETL biến đổi rồi mới nạp. ELT nạp thô trước rồi biến đổi bằng SQL trong kho dữ liệu.' },
+    { h: 'Chạy lại không sợ', tag: 'Idempotent', p: 'Xóa rồi ghi theo ngày, hoặc UPSERT theo khóa. Đây là tính chất quan trọng nhất của pipeline.' },
+    { h: 'Kiểm tra trước khi nạp', tag: 'Chất lượng', p: 'Số dòng có tụt lạ không, cột bắt buộc có rỗng không, khóa có trùng không.' },
+    { h: 'Lập lịch', tag: 'Vận hành', p: 'Một việc thì cron hoặc GitHub Actions. Nhiều việc phụ thuộc nhau thì Airflow, Prefect, Dagster.' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Bước nào trong ETL đổi tên cột và sửa định dạng ngày?', o: ['Transform', 'Extract', 'Load', 'Delete'], a: 0, e: 'Transform là bước làm sạch và chuẩn hóa.' },
+    { t: 'mc', q: 'Bảng có 5 năm dữ liệu, mỗi đêm chỉ thêm một ít. Nên lấy thế nào?', o: ['Chỉ lấy phần mới theo updated_at', 'Tải lại cả 5 năm', 'Chụp màn hình', 'Lấy ngẫu nhiên'], a: 0, e: 'Đó là incremental: nhanh hơn và đỡ nặng cho hệ thống nguồn.' },
+    { t: 'mc', q: 'Hôm nay chỉ nạp được 12 đơn, mọi ngày khoảng 900. Pipeline tốt sẽ làm gì?', o: ['Cảnh báo để người kiểm tra', 'Im lặng coi như xong', 'Tự bịa cho đủ 900', 'Xóa cả bảng'], a: 0, e: 'Không báo lỗi không có nghĩa là dữ liệu đúng.' },
+    { t: 'fill', q: 'Điền để chạy lại cùng ngày không bị nhân đôi:', doc: { n: 'load.py', l: ['con.execute("___ FROM don_hang WHERE ngay = ?", [ngay])', 'con.execute("INSERT INTO don_hang SELECT * FROM df")'] }, o: ['DELETE', 'SELECT *', 'UPDATE', 'DROP'], a: 0, e: 'Xóa ngày đó trước rồi ghi lại từ đầu.' },
+    { t: 'order', q: 'Sắp xếp một pipeline ETL:', items: ['Lấy dữ liệu từ nguồn', 'Làm sạch và tính toán', 'Kiểm tra chất lượng', 'Nạp vào kho', 'Ghi log kết quả'], e: 'Kiểm tra trước khi nạp thì dữ liệu sai không lọt vào báo cáo.' },
+  ],
+};
+export default unit;

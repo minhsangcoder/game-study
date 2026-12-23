@@ -1,0 +1,11 @@
+// Lộ trình gợi ý trên trang Môn học: thứ tự học qua nhiều môn. Mỗi bài ghi theo khóa của nó.
+import type { Text } from './types';
+
+export const PATHWAY: { t: Text; keys: string[] }[] = [
+  { t: ['Tuần 1–2 · Nền móng', 'Weeks 1–2 · Foundations'], keys: ['nen-tang/linux', 'nen-tang/linux-server', 'web-backend/http', 'web-backend/mang', 'web-backend/rest', 'web-backend/api-thuc-te'] },
+  { t: ['Tuần 3 · Bảo mật', 'Week 3 · Security'], keys: ['web-backend/bao-mat', 'web-backend/owasp', 'web-backend/auth'] },
+  { t: ['Tuần 4 · Dữ liệu nhanh', 'Week 4 · Fast data'], keys: ['web-backend/sql', 'web-backend/nosql-cache', 'ha-tang/giam-sat'] },
+  { t: ['Tuần 5 · Tự động hóa', 'Week 5 · Automation'], keys: ['ha-tang/docker', 'ha-tang/cicd', 'ha-tang/cloud', 'ha-tang/iac-k8s'] },
+  { t: ['Tuần 6 · Giải thuật và xác suất', 'Week 6 · Algorithms and probability'], keys: ['nen-tang/giai-thuat', 'du-lieu-ai/thong-ke'] },
+  { t: ['Tuần 7–8 · Dữ liệu và AI', 'Weeks 7–8 · Data and AI'], keys: ['du-lieu-ai/python-data', 'du-lieu-ai/etl', 'du-lieu-ai/truc-quan', 'du-lieu-ai/ml', 'du-lieu-ai/deep-learning', 'du-lieu-ai/llm'] },
+];

@@ -1,0 +1,118 @@
+// Kiến thức nền đi phỏng vấn: thẻ ghi nhớ và bài tập. Bài giảng ở ../bai-giang/u16.ts.
+import lecture from '../bai-giang/u16';
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: ['Những khái niệm nhà tuyển dụng hỏi nhiều nhất. Mỗi ý hãy nhớ kèm một ví dụ từ game của bạn.', 'The concepts interviewers ask about most. Pair each idea with an example from your own game.'],
+  src: ['itviec', 'swink', 'mda'],
+  lecture,
+  notes: [
+    {
+      h: ['Game Designer làm gì?', 'What does a GD do?'],
+      tag: ['Vai trò', 'Role'],
+      p: ['Xây trải nghiệm người chơi qua quy tắc, thử thách, phần thưởng, nhân vật và câu chuyện. Việc hằng ngày: viết tài liệu, làm prototype, cân bằng thông số, tổ chức playtest, chỉnh theo dữ liệu, và “dịch” trải nghiệm thành yêu cầu cho lập trình, art, âm thanh.', 'Builds the player experience through rules, challenges, rewards, characters and story. Daily work: write docs, prototype, balance numbers, run playtests, tune from data, and translate the experience into requests for code, art and audio.'],
+      tip: ['Các hướng chuyên sâu: System/Combat, Level, Narrative/Writer, UX/UI, Economy. Gần nghề: Character Designer, VFX, Sound, QA Tester.', 'Specialisations: System/Combat, Level, Narrative/Writer, UX/UI, Economy. Close roles: Character Designer, VFX, Sound, QA Tester.'],
+    },
+    {
+      h: ['Cơ chế và vòng lặp cốt lõi', 'Mechanics and core loop'],
+      tag: ['Nền tảng', 'Basics'],
+      p: ['Cơ chế là quy tắc vận hành (nhảy cao bao nhiêu, sát thương tính thế nào). Vòng lặp cốt lõi là chuỗi hành động người chơi lặp lại. Đây là 2 phần chính của mọi bản thiết kế: cơ chế là viên gạch, vòng lặp là cách xếp gạch để người chơi muốn chơi tiếp.', 'Mechanics are the operating rules (jump height, damage formula). The core loop is the chain of actions players repeat. These are the two main parts of any design: mechanics are bricks, the loop is how you stack them so players keep going.'],
+      ex: {
+        n: 'core-loop.md',
+        l: [
+          ['Đánh quái → nhận EXP, đồ', 'Fight → get EXP, loot'],
+          ['→ lên cấp, mặc đồ mạnh', '→ level up, gear up'],
+          ['→ mở khu khó hơn → đánh quái', '→ unlock harder zone → fight'],
+        ],
+      },
+    },
+    {
+      h: ['Game feel: 3 yếu tố', 'Game feel: 3 parts'],
+      tag: ['Cảm giác', 'Feel'],
+      p: ['Cảm giác khi điều khiển gồm: phản hồi nhanh (bấm là phản ứng ngay), trực giác (không cần đọc hướng dẫn) và bản năng (giữ nút lâu thì nhảy cao hơn, đúng như mình nghĩ). Cú nhảy điều chỉnh được độ cao trong game platformer là ví dụ kinh điển.', 'How control feels: responsiveness (press, instant reaction), intuition (no manual needed) and instinct (hold longer, jump higher, as you\'d expect). The variable-height platformer jump is the classic example.'],
+      tip: ['Kỹ thuật “juice”: hit stop 50–80 ms, rung màn hình nhẹ, nháy trắng, coyote time, input buffer.', '“Juice” tricks: 50–80 ms hit stop, light screen shake, white flash, coyote time, input buffer.'],
+    },
+    {
+      h: ['Casual, Mid-core, Hardcore', 'Casual, Mid-core, Hardcore'],
+      tag: ['Dòng game', 'Genres'],
+      p: ['So theo 3 trục: đối tượng, độ phức tạp, mức cam kết. Casual: đại chúng, 1 cơ chế, phiên 1–5 phút. Mid-core: đã quen game, nhiều hệ thống, phiên 15–40 phút. Hardcore: đam mê, hệ thống chồng nhau, chơi hàng giờ, đòi kỹ năng cao.', 'Compare on 3 axes: audience, complexity, commitment. Casual: mass market, one mechanic, 1–5 minute sessions. Mid-core: experienced players, several systems, 15–40 minutes. Hardcore: devoted, stacked systems, hours of play, high skill.'],
+    },
+    {
+      h: ['Tài liệu và công cụ', 'Documents and tools'],
+      tag: ['Công cụ', 'Tools'],
+      p: ['3 lớp tài liệu: Pitch (thuyết phục xin đầu tư), Vision Document (tầm nhìn chung, ít kỹ thuật), Specs (yêu cầu chi tiết để làm). Công cụ: Sheets/Excel cân bằng; Balsamiq, Draw.io wireframe; Miro, Lucidchart sơ đồ luồng; Figma giao diện; Unity Visual Scripting, Unreal Blueprints làm prototype; Notion, Obsidian lưu tài liệu.', '3 layers of docs: Pitch (win funding), Vision Document (shared vision, little tech), Specs (detailed build requirements). Tools: Sheets/Excel for balance; Balsamiq, Draw.io for wireframes; Miro, Lucidchart for flows; Figma for UI; Unity Visual Scripting, Unreal Blueprints for prototypes; Notion, Obsidian for docs.'],
+    },
+    {
+      h: ['Chỉ số cân bằng', 'Balance metrics'],
+      tag: ['Chỉ số', 'Metrics'],
+      p: ['Retention (D1, D7, D30), độ khó, tỉ lệ thắng, tần suất chọn (pick rate), tiến độ người chơi qua từng màn. Với thứ khó đo như “vui”, dùng chỉ số gián tiếp: thời lượng phiên, tỉ lệ chơi lại sau khi thua, tỉ lệ bỏ giữa chừng.', 'Retention (D1, D7, D30), difficulty, win rate, pick rate, player progress per level. For hard-to-measure things like “fun”, use proxies: session length, replay-after-loss rate, quit rate.'],
+    },
+  ],
+  ex: [
+    {
+      t: 'mc',
+      q: ['Bản thiết kế game cần 2 phần chính nào?', 'Which two parts does a game design need?'],
+      o: [
+        ['Cơ chế và vòng lặp cốt lõi', 'Mechanics and the core loop'],
+        ['Cốt truyện và nhạc nền', 'Story and soundtrack'],
+        ['Logo và màn hình chờ', 'Logo and loading screen'],
+        ['Ngân sách và lịch họp', 'Budget and meeting schedule'],
+      ],
+      a: 0,
+      e: ['Cơ chế là quy tắc, vòng lặp nối các cơ chế thành chuỗi hành động lặp lại.', 'Mechanics are rules; the loop chains them into repeated actions.'],
+    },
+    {
+      t: 'mc',
+      q: ['Giữ nút lâu thì nhân vật nhảy cao hơn, đúng như người chơi nghĩ. Đây là yếu tố nào của game feel?', 'Hold longer, jump higher, as the player expects. Which part of game feel?'],
+      o: [['Bản năng', 'Instinct'], ['Kiếm tiền', 'Monetization'], ['Cốt truyện', 'Narrative'], ['Đồ hoạ', 'Graphics']],
+      a: 0,
+      e: ['Điều khiển khớp với kỳ vọng tự nhiên của người chơi.', 'Controls match the player\'s natural expectation.'],
+    },
+    {
+      t: 'mc',
+      q: ['Game có 1 cơ chế, phiên chơi 2 phút, ai cũng chơi được thuộc dòng nào?', 'One mechanic, 2-minute sessions, anyone can play. Which category?'],
+      o: [['Casual', 'Casual'], ['Mid-core', 'Mid-core'], ['Hardcore', 'Hardcore'], ['eSports', 'eSports']],
+      a: 0,
+      e: ['Casual: đại chúng, đơn giản, cam kết thấp.', 'Casual: mass market, simple, low commitment.'],
+    },
+    {
+      t: 'fill',
+      q: ['Hoàn thành 3 lớp tài liệu:', 'Complete the 3 document layers:'],
+      doc: {
+        n: 'docs.md',
+        l: [
+          ['Pitch: thuyết phục xin đầu tư', 'Pitch: win funding'],
+          ['Vision: tầm nhìn chung', 'Vision: shared vision'],
+          ['___: yêu cầu chi tiết để làm', '___: detailed build requirements'],
+        ],
+      },
+      o: [['Specs', 'Specs'], ['Trailer', 'Trailer'], ['Patch note', 'Patch notes'], ['Fanpage', 'Fan page']],
+      a: 0,
+      e: ['Specs là nơi lập trình và art đọc để làm.', 'Specs are what code and art build from.'],
+    },
+    {
+      t: 'mc',
+      q: ['Muốn đo “độ vui” của một màn chơi, chỉ số gián tiếp nào hợp nhất?', 'To measure how “fun” a level is, which proxy fits best?'],
+      o: [
+        ['Tỉ lệ chơi lại sau khi thua', 'Replay-after-loss rate'],
+        ['Dung lượng file cài đặt', 'Install file size'],
+        ['Số màu trong bảng màu', 'Number of palette colours'],
+        ['Số dòng code', 'Lines of code'],
+      ],
+      a: 0,
+      e: ['Người chơi thua mà vẫn chơi lại nghĩa là thử thách còn hấp dẫn.', 'Players who retry after losing still find the challenge appealing.'],
+    },
+    {
+      t: 'order',
+      q: ['Sắp xếp vòng lặp cốt lõi của một game nhập vai:', 'Order an RPG core loop:'],
+      items: [
+        ['Đánh quái', 'Fight monsters'],
+        ['Nhận EXP và đồ', 'Get EXP and loot'],
+        ['Lên cấp, mặc đồ mạnh hơn', 'Level up, equip better gear'],
+        ['Mở khu vực khó hơn', 'Unlock a harder zone'],
+      ],
+      e: ['Khu mới lại dẫn về đánh quái, vòng lặp khép kín.', 'The new zone leads back to fighting, closing the loop.'],
+    },
+  ],
+};
+export default unit;

@@ -1,0 +1,25 @@
+// Khung chung của ô thử nghiệm: tên, việc nên thử, và phần tương tác tải riêng khi cần.
+import { lazy, Suspense, type ComponentType } from 'react';
+import { IconFlask } from '../components/Icons';
+import type { LabId, Text } from '../content/types';
+import { useT } from '../lib/text';
+import css from './Labs.module.css';
+
+const LABS: Record<LabId, { title: Text; todo: Text; view: ComponentType }> = {
+  nhay: { title: ['Thử nghiệm: cảm giác nhảy', 'Lab: jump feel'], todo: ['Nhảy qua vài hố, rồi tắt từng công tắc và nhảy lại. Bạn sẽ thấy game “khó chịu” đi dù luật không đổi.', 'Jump a few gaps, then switch the helpers off one by one. The game feels worse although the rules are the same.'], view: lazy(() => import('./JumpLab')) },
+  'do-kho': { title: ['Thử nghiệm: đường cong độ khó', 'Lab: difficulty curve'], todo: ['Kéo sao cho đường độ khó bám sát kỹ năng người chơi suốt 20 màn.', 'Drag until difficulty follows player skill across all 20 levels.'], view: lazy(() => import('./CurveLab')) },
+  gacha: { title: ['Thử nghiệm: gacha và bảo hiểm', 'Lab: gacha and pity'], todo: ['Đặt tỉ lệ 1% rồi so bảo hiểm 100 lượt với không có bảo hiểm. Nhìn nhóm người xui nhất.', 'Set 1% and compare a 100-pull pity with no pity. Watch the unluckiest group.'], view: lazy(() => import('./GachaLab')) },
+  'can-bang': { title: ['Thử nghiệm: cân bằng hai vũ khí', 'Lab: balancing two weapons'], todo: ['Chỉnh máu địch từng chút và xem lúc nào vũ khí thắng cuộc đổi chỗ.', 'Change enemy HP bit by bit and see when the winning weapon flips.'], view: lazy(() => import('./BalanceLab')) },
+  http: { title: ['Thử nghiệm: gửi request', 'Lab: send a request'], todo: ['Đổi phương thức, đường dẫn và quyền, đoán mã trạng thái trước khi bấm Gửi.', 'Change method, path and role, and guess the status code before sending.'], view: lazy(() => import('./HttpLab')) },
+};
+
+export default function Lab({ id }: { id: LabId }) {
+  const t = useT(), { title, todo, view: View } = LABS[id];
+  return (
+    <section className={`card ${css.lab}`}>
+      <h3><IconFlask />{t(title)}</h3>
+      <p>{t(todo)}</p>
+      <Suspense fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><View /></Suspense>
+    </section>
+  );
+}

@@ -1,0 +1,26 @@
+// Danh sách mục của web: menu trái, thanh dưới đáy và đường dẫn đều lấy từ đây.
+/* oxlint-disable react/only-export-components -- file khai báo danh sách mục, không phải component */
+import { lazy, type ComponentType, type ReactNode } from 'react';
+import { IconBook, IconHome, IconRepeat, IconUser } from './components/Icons';
+import type { Text } from './content/types';
+import HomePage from './features/trang-chu/HomePage';
+
+export const APP_NAME = 'Study Gym';
+
+export interface Section { path: string; label: Text; icon: ReactNode; page: ComponentType; sub?: [string, ComponentType][] }
+
+export const SECTIONS: Section[] = [
+  { path: '/', label: ['Trang chủ', 'Home'], icon: <IconHome />, page: HomePage },
+  {
+    path: '/mon', label: ['Môn học', 'Subjects'], icon: <IconBook />, page: lazy(() => import('./features/mon-hoc/SubjectsPage')),
+    sub: [
+      ['/mon/:mon', lazy(() => import('./features/mon-hoc/CoursePage'))],
+      ['/mon/:mon/:bai', lazy(() => import('./features/bai-hoc/LessonPage'))],
+      ['/mon/:mon/:bai/bai-tap', lazy(() => import('./features/bai-tap/PracticePage'))],
+    ],
+  },
+  { path: '/on-tap', label: ['Ôn tập', 'Review'], icon: <IconRepeat />, page: lazy(() => import('./features/on-tap/ReviewPage')) },
+  { path: '/toi', label: ['Của tôi', 'Me'], icon: <IconUser />, page: lazy(() => import('./features/ca-nhan/MePage')) },
+];
+
+export const isActive = (s: Section, path: string) => (s.path === '/' ? path === '/' : path === s.path || path.startsWith(s.path + '/'));
