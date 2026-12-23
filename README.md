@@ -35,7 +35,7 @@ Chép một file trong `src/mau/`, sửa phần đầu và các mục, rồi ch�
 Tạo thư mục `src/content/<ma-mon>/` có `index.ts` và `bai/` như trên. Web tự nhận môn mới, không phải sửa chỗ nào khác. Nhờ AI làm thì bảo nó đọc `CLAUDE.md` trước.
 
 ## Tiến độ học
-Luôn lưu trong trình duyệt của từng máy, nên không đăng nhập vẫn học được. Đăng nhập thì tiến độ được gộp giữa các máy. Không muốn tạo tài khoản: mục **Của tôi → Chép mã tiến độ**, rồi dán ở máy kia. Đã mở bài nào thì mất mạng vẫn xem lại được bài đó.
+Luôn lưu trong trình duyệt của từng máy, nên không đăng nhập vẫn học được. Đăng nhập thì tiến độ được gộp giữa các máy. Đã mở bài nào thì mất mạng vẫn xem lại được bài đó.
 
 **Giữ lửa**: làm xong một lượt câu hỏi là giữ được lửa hôm đó, theo giờ trên máy. Cứ 7 ngày lửa được một lá chắn (tối đa 2), lỡ một ngày thì tự dùng một lá.
 
@@ -54,4 +54,4 @@ Dùng Firebase gói Spark (miễn phí, không cần thẻ). Khi `src/dong-bo/co
 Thử ở máy với Firebase giả lập (cần Java): `npx firebase-tools emulators:start --project demo-study-gym`, rồi `VITE_FB_GIA_LAP=1 npm run dev`.
 
 ## Nguồn
-Danh sách đầy đủ ở mục **Của tôi → Nguồn tài liệu**. Chương “Làm nghề ở studio” của môn Game Design tóm tắt bài viết của thầy Teddy Phan (group Làm Game Hiện Đại), đưa vào với sự cho phép của thầy. Hai bài phỏng vấn dựa trên danh sách câu hỏi của ITviec. Phần bài giảng do Claude soạn thêm.
+Danh sách đầy đủ ở mục **Hồ sơ → Nguồn tài liệu**. Chương “Làm nghề ở studio” của môn Game Design tóm tắt bài viết của thầy Teddy Phan (group Làm Game Hiện Đại), đưa vào với sự cho phép của thầy. Hai bài phỏng vấn dựa trên danh sách câu hỏi của ITviec. Phần bài giảng do Claude soạn thêm.

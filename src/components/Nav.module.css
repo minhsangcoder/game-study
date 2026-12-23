@@ -8,13 +8,20 @@
 .nav a[aria-current] svg { color: var(--primary); }
 .course i { width: 30px; height: 30px; border-radius: var(--r); display: grid; place-items: center; background: var(--tint); color: var(--tint-ink); flex: none; }
 .course i svg { width: 18px; height: 18px; }
-.tabs { display: none; }
+.tabs, .shade { display: none; }
 @media (max-width: 896px) {
   .side { display: none; }
   .tabs { position: fixed; z-index: 20; inset: auto 0 0; height: var(--nav-h); padding-bottom: env(safe-area-inset-bottom, 0px); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--card); border-top: 1px solid var(--line); }
-  .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--muted); text-decoration: none; }
-  .tabs a svg { width: 23px; height: 23px; }
-  .tabs a[aria-current] { color: var(--ink); }
-  .tabs a[aria-current] svg { color: var(--primary); }
-  :global(.app:has([data-fullscreen])) .tabs { display: none; }
+  .tabs > :is(a, button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--muted); text-decoration: none; }
+  .tabs > :is(a, button) svg { width: 23px; height: 23px; }
+  .tabs > :is(a[aria-current], .here, [aria-expanded=true]) { color: var(--ink); }
+  .tabs > :is(a[aria-current], .here) svg { color: var(--primary); }
+  .tabs > button { border: 0; border-radius: 0; padding: 0; min-height: 0; background: none; }
+  .shade { display: block; position: fixed; z-index: 19; inset: 0; background: rgb(0 0 0 / 0.45); }
+  .more { position: absolute; right: 8px; bottom: calc(100% + 8px); min-width: 210px; display: grid; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-3); }
+  .more a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: var(--r); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .more a[aria-current] { background: var(--surface); }
+  .more svg { width: 23px; height: 23px; color: var(--muted); }
+  .more a[aria-current] svg { color: var(--primary); }
+  :global(.app:has([data-fullscreen])) :is(.tabs, .shade) { display: none; }
 }

@@ -18,7 +18,7 @@ Be Vietnam Pro (thay font riêng của bản gốc, đủ dấu tiếng Việt),
 Nút và ô nhập bo 8px (không phải viên thuốc), thẻ 12px, viên thuốc chỉ cho nhóm chọn một. Viền 1px, bóng rất nhẹ; thẻ Học tiếp ở Trang chủ có bóng sâu nhất. Vùng bấm tối thiểu 44px.
 
 ## Bố cục
-Máy tính: menu trái 232px. Dưới 896px: thanh dưới đáy 4 mục. Lúc làm bài tập ẩn hết menu (`data-fullscreen`). Bài giảng rộng tối đa 700px.
+Máy tính: menu trái 232px. Dưới 896px: thanh dưới đáy 4 mục và nút Thêm. Lúc làm bài tập ẩn hết menu (`data-fullscreen`). Bài giảng rộng tối đa 700px.
 
 ## Khác bản gốc
 Thêm chế độ tối, đổi màu nhấn đậm hơn một chút để đủ tương phản, tiêu đề nhỏ lại cho điện thoại.

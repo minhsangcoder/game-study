@@ -1,4 +1,4 @@
-// Tiến độ học: XP, bài đã xong, chuỗi ngày, câu hay sai. Lưu localStorage, có thể chép sang máy khác bằng mã.
+// Tiến độ học: XP, bài đã xong, chuỗi ngày, câu hay sai. Lưu localStorage; đăng nhập thì src/dong-bo/ gộp lên mạng.
 import { useSyncExternalStore } from 'react';
 import { fire, fmtDay } from './lua';
 
@@ -28,7 +28,7 @@ function daysOfStreak(n: number, last: string): string[] {
   return Array.from({ length: Math.min(n, MAX_DAYS) }, (_, i) => fmtDay(new Date(+m[1], +m[2] - 1, +m[3] - i))).reverse();
 }
 
-/** Đọc dữ liệu lạ (bản cũ, mã dán vào) thành Progress hợp lệ; trả null nếu không phải tiến độ học. */
+/** Đọc dữ liệu lạ (bản cũ, bản trên mạng) thành Progress hợp lệ; trả null nếu không phải tiến độ học. */
 export function parseProgress(raw: unknown): Progress | null {
   if (!isObj(raw) || !isObj(raw.done)) return null;
   const done: Progress['done'] = {};
@@ -97,7 +97,7 @@ export function saveQuiz(key: string | null, r: QuizResult) {
 export const resetProgress = () => set({ ...EMPTY, lang: state.lang, epoch: Math.max(Date.now(), (state.epoch ?? 0) + 1) });
 
 /** Gộp hai bản tiến độ, luôn giữ phần cao hơn nên không bao giờ mất bài đã học. */
-export function mergeProgress(a: Progress, b: Progress): Progress {
+function mergeProgress(a: Progress, b: Progress): Progress {
   const done = { ...a.done };
   for (const [k, v] of Object.entries(b.done)) { const o = done[k] ?? {}; done[k] = { notes: !!(o.notes || v.notes), best: Math.max(o.best ?? 0, v.best ?? 0), pass: !!(o.pass || v.pass) }; }
   return withDays({ ...a, xp: Math.max(a.xp, b.xp), done, wrong: { ...b.wrong, ...a.wrong }, last: a.last ?? b.last }, [...a.days, ...b.days]);
@@ -123,15 +123,3 @@ export const sameProgress = (a: Progress, b: Progress) => flat(a) === flat(b);
 /** Thay toàn bộ tiến độ đang dùng: sau khi đồng bộ hoặc đổi tài khoản. */
 export const replaceProgress = (p: Progress) => set(p);
 export const onProgress = subscribe;
-
-/** Mã chép sang máy khác (JSON dạng base64, chịu được dấu tiếng Việt). */
-export const exportCode = () => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state))));
-export function importCode(code: string): boolean {
-  try {
-    const bytes = Uint8Array.from(atob(code.trim()), c => c.charCodeAt(0));
-    const p = parseProgress(JSON.parse(new TextDecoder().decode(bytes)));
-    if (!p) return false;
-    set(mergeProgress(state, p));
-    return true;
-  } catch { return false; }
-}

@@ -12,7 +12,7 @@ const META = 'gdlearn-tai-khoan', STASH = 'gdlearn-cat-tam-';   // STASH + uid: 
 interface Meta { uid: string; base: Progress | null; out?: boolean; sent?: { rev: string; data: Progress } }
 export interface Account {
   status: 'off' | 'loading' | 'out' | 'in' | 'failed';       // off: chưa cần tải Firebase; failed: chưa tải được
-  uid?: string; label?: string;                               // label: email hoặc tên, chỉ hiện cho chính chủ
+  uid?: string; email?: string; password?: boolean;           // email chỉ hiện cho chính chủ; password: đăng nhập bằng mật khẩu
   sync: 'idle' | 'busy' | 'error'; at?: number;               // at: lần đồng bộ xong gần nhất
   rank?: Rank | null;                                         // null: không tham gia bảng xếp hạng
 }
@@ -37,30 +37,30 @@ let api: Promise<Api> | null = null;
 export function openAccount(): Promise<Api> {
   if (!api) {
     put({ status: 'loading' });
-    api = import('./firebase').then(m => { m.watchUser(u => (u ? enter(u.uid, u.email ?? u.displayName ?? '') : leave())); return m; });
+    api = import('./firebase').then(m => { m.watchUser(u => (u ? enter(u.uid, u.email ?? '', m.usesPassword(u)) : leave())); return m; });
     api.catch(() => { api = null; put({ status: 'failed' }); });
   }
   return api;
 }
 
-function enter(uid: string, label: string) {
+function enter(uid: string, email: string, password: boolean) {
   const old = getMeta();
   if (!old) setMeta({ uid, base: null });                    // lần đầu trên máy này: gộp phần đã học khi chưa đăng nhập
   else if (old.uid === uid) setMeta({ ...old, out: false });
   else {                                                     // người khác dùng chung máy: cất phần của người trước, không trộn
-    try { localStorage.setItem(STASH + old.uid, JSON.stringify({ ...old, mine: getProgress() })); } catch { return void put({ status: 'in', uid, label, sync: 'error' }); }
+    try { localStorage.setItem(STASH + old.uid, JSON.stringify({ ...old, mine: getProgress() })); } catch { return void put({ status: 'in', uid, email, password, sync: 'error' }); }
     const back = readJson(STASH + uid);
     setMeta({ uid, base: parseProgress(back?.base) });
     quietly(() => replaceProgress(parseProgress(back?.mine) ?? { ...EMPTY, lang: getProgress().lang }));
     localStorage.removeItem(STASH + uid);
   }
-  put({ status: 'in', uid, label, rank: undefined, sync: 'idle', at: undefined });
+  put({ status: 'in', uid, email, password, rank: undefined, sync: 'idle', at: undefined });
   void sync();
 }
 function leave() {
   const m = getMeta();
   if (m) setMeta({ ...m, out: true });
-  put({ status: 'out', uid: undefined, label: undefined, rank: undefined, sync: 'idle', at: undefined });
+  put({ status: 'out', uid: undefined, email: undefined, password: undefined, rank: undefined, sync: 'idle', at: undefined });
 }
 
 let muted = false, timer = 0, running: Promise<boolean> | null = null, again = false;
@@ -116,7 +116,7 @@ function later(ms = 2500) { clearTimeout(timer); timer = window.setTimeout(() =>
 /** Đăng xuất: đẩy nốt phần chưa lưu lên trước. Tiến độ vẫn còn trên máy để học tiếp. */
 export async function logout() { await Promise.race([sync(), new Promise(r => setTimeout(r, 6000))]); await (await openAccount()).logout(); }
 /** Xóa tài khoản và dữ liệu trên mạng, giữ tiến độ ở máy này. */
-export async function removeAccount() { await running; await (await openAccount()).removeAccount(); setMeta(null); }
+export async function removeAccount(password?: string) { const m = await openAccount(); await m.removeAccount(password); setMeta(null); }
 /** Xóa tiến độ. Đang đăng nhập thì xóa cả trên mạng; đã đăng xuất thì chỉ xóa ở máy, không đụng tới tài khoản. */
 export function eraseProgress() {
   const m = getMeta();

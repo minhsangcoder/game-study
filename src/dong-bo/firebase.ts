@@ -1,8 +1,8 @@
 // Phần duy nhất gọi Firebase. Chỉ tải khi cần (account.ts), vì thư viện nặng.
 import { initializeApp } from 'firebase/app';
 import {
-  browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider,
-  indexedDBLocalPersistence, initializeAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type User,
+  browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, EmailAuthProvider, GoogleAuthProvider,
+  indexedDBLocalPersistence, initializeAuth, onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type User,
 } from 'firebase/auth';
 import { collection, connectFirestoreEmulator, deleteDoc, doc, getCount, getDocs, getFirestore, limit, orderBy, query, runTransaction, serverTimestamp, where } from 'firebase/firestore/lite';
 import { EMULATOR, firebaseConfig } from './config';
@@ -39,11 +39,18 @@ export function exchange(uid: string, merge: (cloud: Saved | null, rank: Rank | 
   });
 }
 
-/** Xóa sạch dữ liệu rồi xóa tài khoản. Firebase chỉ cho xóa khi vừa đăng nhập, nên kiểm tra trước để không xóa dở dang. */
-export async function removeAccount() {
+/** Tài khoản này đăng nhập bằng mật khẩu (true) hay bằng Google (false). */
+export const usesPassword = (u: User) => !u.providerData.some(p => p.providerId === GoogleAuthProvider.PROVIDER_ID);
+
+/**
+ * Xóa sạch dữ liệu rồi xóa tài khoản. Firebase chỉ cho xóa khi vừa đăng nhập, nên xác nhận lại chủ tài khoản trước:
+ * nhập mật khẩu, hoặc mở cửa sổ Google nếu đăng nhập đã quá 4 phút. Xác nhận hỏng thì chưa có gì bị xóa.
+ */
+export async function removeAccount(password?: string) {
   const u = auth.currentUser;
-  if (!u) return;
-  if (Date.now() - new Date(u.metadata.lastSignInTime ?? 0).getTime() > 4 * 6e4) throw Object.assign(new Error('cần đăng nhập lại'), { code: 'auth/requires-recent-login' });
+  if (!u?.email) return;
+  if (usesPassword(u)) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password ?? ''));
+  else if (Date.now() - new Date(u.metadata.lastSignInTime ?? 0).getTime() > 4 * 6e4) await reauthenticateWithPopup(u, new GoogleAuthProvider());
   await deleteDoc(doc(db, 'ranks', u.uid));
   await deleteDoc(doc(db, 'progress', u.uid));
   await deleteUser(u);

@@ -20,6 +20,8 @@ export const IconAlert = () => <I><path d="M12 4l9 16H3zM12 10v4M12 17v.01" /></
 export const IconFile = () => <I><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h4M8.5 12.5h7M8.5 16h7" /></I>;
 export const IconShield = () => <I><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2.2 2.2L15 10" /></I>;
 export const IconTrophy = () => <I><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 5H4c0 3.5 1.5 5 4 5M16 5h4c0 3.5-1.5 5-4 5M12 14v4M8 20h8" /></I>;
+export const IconGear = () => <I><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="3" /><circle cx="8" cy="17" r="3" /></I>;
+export const IconMore = () => <I><path d="M5 12v.01M12 12v.01M19 12v.01" strokeWidth="3.4" /></I>;
 export const IconFire = () => <I><path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-3.5 2.5-4.5.2 1.5 1 2.5 2 3C11.5 8.5 11 6 12 3z" /></I>;
 
 const COURSE: Record<Course['icon'], ReactNode> = {

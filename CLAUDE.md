@@ -7,8 +7,8 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
   - `<mon>/index.ts`: tên môn, chương, danh sách bài, nguồn. `<mon>/bai/<ma-bai>.ts`: nội dung một bài, chỉ tải khi mở.
   - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
   - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
-- `src/sections.tsx`: mục trên menu và đường dẫn. `src/App.tsx`: khung web.
-- `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan`, `xep-hang`.
+- `src/sections.tsx`: mục trên menu và đường dẫn. Điện thoại chỉ đủ 5 nút: mục có `more: true` nằm trong nút Thêm. `src/App.tsx`: khung web.
+- `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan` (Hồ sơ, đường dẫn `/toi`), `xep-hang`, `cai-dat`.
 - `src/labs/`: ô thử nghiệm tương tác. Thêm ô mới: thêm mã vào `LabId` (`content/types.ts`), viết component, khai báo trong `Lab.tsx`.
 - `src/mau/*.md`: mẫu tài liệu cho công cụ format, thêm file là có mẫu mới. Đầu file: `ten`, `dung` (`việt ‖ anh`), `bai` (`<mon>/<bai>`), `thu`, `tieu-de`. Mỗi mục: `## Tên ‖ Name`, `? gợi ý ‖ hint`, `= từ khóa, cách gọi khác` để nhận ra tiêu đề trong file người dùng, rồi bài mẫu.
 - `src/tool/`: `doc.ts` đọc file thành Markdown, `xep.ts` xếp vào mục (không được làm mất chữ của người dùng), `xuat.ts` tạo Word/HTML/MD, `md.ts` bộ đọc Markdown. Giao diện ở `src/features/cong-cu/`. File xử lý trong trình duyệt, không gửi đi đâu.
