@@ -37,6 +37,7 @@ const unit: Unit = {
       p: ['Gồm: Concept đã sửa, Phân tích thị trường, Phân tích kỹ thuật (tính năng thử nghiệm, rủi ro, phương án thay thế, nhân lực, lịch), Pháp lý, Chi phí & doanh thu (3 kịch bản: bi quan, kỳ vọng, lạc quan), Mỹ thuật.', 'Contains: revised Concept, Market analysis, Technical analysis (experimental features, risks, alternatives, resources, schedule), Legal, Cost & revenue (pessimistic, expected, optimistic), Art.'],
       tip: ['Tránh “con số ma thuật”: mọi số phải có nguồn hoặc cách tính.', 'Avoid “magic numbers”: every figure needs a source or a calculation.'],
     },
+    { h: ['Một câu có 4 mảnh', 'Four parts of a one-liner'], tag: ['Mẹo viết', 'Writing'], p: ['Ai, làm gì, để làm gì, có gì lạ. Bỏ các từ khen như “độc đáo”, “hấp dẫn”.', 'Who, does what, why, and the twist. Cut praise words such as “unique” or “exciting”.'] },
   ],
   ex: [
     {
@@ -106,6 +107,12 @@ const unit: Unit = {
       ],
       e: ['Concept → góp ý → Proposal → thuyết trình.', 'Concept → feedback → Proposal → presentation.'],
     },
+    { t: 'mc', q: ['Câu giới thiệu nào giúp người nghe hình dung ra lối chơi?', 'Which one-liner lets you picture the gameplay?'], o: [['Bạn là bưu tá trên đảo gió, thả diều để đưa thư qua vực', 'You are a postman on a windy island, flying kites to send mail across cliffs'], ['Một cuộc phiêu lưu đầy cảm xúc', 'An emotional adventure'], ['Game nhập vai thế hệ mới', 'A next-generation RPG'], ['Trải nghiệm chưa từng có', 'An experience like no other']], a: 0, e: ['Có vai, có động từ, có mục tiêu và một chi tiết lạ.', 'It has a role, a verb, a goal and an odd detail.'] },
+    { t: 'mc', q: ['Bạn thử bản giấy với 6 người, 5 người thích. Viết thế nào cho trung thực?', 'Your paper test had 6 people and 5 liked it. How do you report it honestly?'], o: [['“83% thị trường yêu thích”', '“83% of the market loves it”'], ['“5 trên 6 người chơi thử muốn chơi tiếp, mẫu còn nhỏ”', '“5 of 6 testers wanted another round; small sample”'], ['“Hầu hết mọi người đều mê”', '“Almost everyone loves it”'], ['Không nhắc tới', 'Leave it out']], a: 1, e: ['Mẫu nhỏ vẫn có giá trị nếu nói rõ là nhỏ.', 'A small sample is still useful when you say it is small.'] },
+    { t: 'mc', q: ['Phần “đề nghị” tốt cần có gì?', 'What makes a good ask?'], o: [['Lời cảm ơn dài', 'A long thank-you'], ['Danh sách mọi tính năng', 'Every feature'], ['Xin bao nhiêu, trong bao lâu, và khi nào thì dừng', 'How much, for how long, and when to stop'], ['Doanh thu 5 năm tới', 'Five years of revenue']], a: 2, e: ['Điều kiện dừng làm người duyệt yên tâm hơn, vì họ biết mình mất tối đa bao nhiêu.', 'A stop condition reassures reviewers: they know the most they can lose.'] },
+    { t: 'mc', q: ['Bản đề xuất nói game “không có đối thủ nào”. Người duyệt sẽ nghĩ gì?', 'A proposal claims “no competitors”. What will the reviewer think?'], o: [['Ý tưởng chắc chắn thắng', 'The idea is a sure win'], ['Không cần xem tiếp phần rủi ro', 'The risk section can be skipped'], ['Nên tăng ngân sách', 'The budget should go up'], ['Người viết chưa tìm hiểu đủ', 'The author has not looked hard enough']], a: 3, e: ['Người chơi luôn có lựa chọn khác cho cùng khoảng thời gian đó.', 'Players always have something else to do with that time.'] },
+    { t: 'order', q: ['Sắp xếp một bản đề xuất ngắn:', 'Order a short proposal:'], items: [['Một câu giới thiệu', 'One-liner'], ['Lối chơi trong một phút', 'A minute of gameplay'], ['Khác gì so với game gần giống', 'What differs from close games'], ['Phạm vi và rủi ro', 'Scope and risks'], ['Lời đề nghị cụ thể', 'The specific ask']], e: ['Hiểu game trước, rồi mới xét giá và quyết định.', 'First understand the game, then its cost, then decide.'] },
+    { t: 'mc', q: ['Động từ nào hợp làm lõi một game hơn cả?', 'Which verb is the best core for a game?'], o: [['Trải nghiệm', 'Experience'], ['Kéo, thả, giữ thăng bằng', 'Drag, drop, balance'], ['Cảm nhận', 'Feel'], ['Khám phá bản thân', 'Discover yourself']], a: 1, e: ['Động từ tốt là việc ngón tay làm được và thử được bằng giấy.', 'A good verb is something fingers can do and paper can test.'] },
   ],
 };
 export default unit;

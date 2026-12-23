@@ -23,6 +23,21 @@ const lecture: Block[] = [
   { k: 'h', t: ['Vẽ flowchart cho chỗ có nhiều nhánh', 'Flowchart anything with branches'] },
   { k: 'doc', doc: { n: 'mua-do.txt', l: [['Bấm Mua → đủ tiền?', 'Tap Buy → enough money?'], ['Không → hiện gói nạp → đóng → về cửa hàng', 'No → show top-up → close → shop'], ['Có → túi còn chỗ?', 'Yes → bag has room?'], ['Không → báo đầy, KHÔNG trừ tiền → về cửa hàng', 'No → say full, do NOT charge → shop'], ['Có → trừ tiền + thêm đồ cùng lúc → số vàng nhảy, đồ gắn nhãn Mới', 'Yes → charge + add item together → gold ticks, New badge']] } },
   { k: 'hoi', q: ['Trong GDD lúc viết “Zombie”, lúc “quái thường”, lúc “Enemy 1”. Hậu quả dễ gặp nhất?', 'The GDD says “Zombie”, “normal enemy” and “Enemy 1” for one thing. Most likely result?'], o: [['Tài liệu dài hơn một chút', 'A slightly longer doc'], ['Lập trình viên tạo ba loại quái khác nhau', 'Programmers build three different enemies'], ['Không sao, ai cũng hiểu', 'Nothing, everyone understands']], a: 1, e: ['Một vật, một tên, dùng xuyên suốt GDD, bảng dữ liệu và code.', 'One thing, one name, across the GDD, data and code.'] },
+  { k: 'h', t: ['Bảng số chuẩn để dev nạp thẳng vào game', 'A data sheet devs can load directly'] },
+  { k: 'p', t: ['File số tốt là file máy đọc được. Quy tắc: hàng đầu là tên cột viết liền không dấu, mỗi hàng một vật, mỗi ô một giá trị, không gộp ô, không ghi đơn vị trong ô.', 'A good number file is machine-readable: first row holds plain column names, one item per row, one value per cell, no merged cells, no units inside cells.'] },
+  { k: 'bang', head: ['id', 'name_key', 'hp', 'speed', 'gold_drop', 'unlock_level'], rows: [
+      ['slime_01', 'enemy.slime', '30', '1.2', '5', '1'],
+      ['bat_01', 'enemy.bat', '18', '2.5', '4', '3'],
+      ['golem_01', 'enemy.golem', '220', '0.6', '40', '8'],
+    ] },
+  { k: 'so', bad: ['Ô ghi “30 máu (khoảng)”, tên quái gộp 3 hàng, màu đỏ nghĩa là chưa chốt.', 'Cells such as “30 HP (ish)”, enemy names merged over 3 rows, red meaning not final.'], good: ['Ô ghi 30. Cột `status` ghi `draft` hoặc `final`. Ghi chú nằm ở cột `note` riêng.', 'The cell says 30. A `status` column says `draft` or `final`. Notes go in their own `note` column.'] },
+  { k: 'p', t: ['Dùng **Data validation** trong Google Sheets hoặc Excel để ô chỉ nhận giá trị hợp lệ. Ví dụ `speed` phải từ 0,1 đến 5. Gõ nhầm 25 thay vì 2,5 sẽ bị báo ngay, không phải chờ con dơi bay xuyên bản đồ.', 'Use **Data validation** in Sheets or Excel so cells accept only legal values, for example `speed` from 0.1 to 5. Typing 25 instead of 2.5 is flagged at once, not when a bat flies through the map.'] },
+  { k: 'h', t: ['Lịch sử thay đổi giữ cả nhóm cùng một bản', 'A change log keeps everyone on one version'] },
+  { k: 'bang', head: [['Phiên bản', 'Version'], ['Ngày', 'Date'], ['Đổi gì', 'Change'], ['Vì sao', 'Why'], ['Ai cần biết', 'Who needs to know']], rows: [
+      ['1.3', '12/03', '`golem_01.hp` 260 → 220', ['5/6 người thua ở màn 8', '5 of 6 testers lost at level 8'], 'Dev, QA'],
+      ['1.2', '08/03', ['Thêm luật túi đầy', 'Added full-bag rule'], ['Dev hỏi khi làm rương', 'Dev asked while building chests'], 'Dev, Art'],
+    ] },
+  { k: 'mau', id: 'gdd' },
   { k: 'lam', h: ['Thực hành: chuyển GDD thành bộ file', 'Practice: split your GDD'], steps: [['Lấy đặc tả bạn viết ở bài 1.', 'Take the spec from lesson 1.'], ['Gom mọi con số sang một bảng tính, đặt tên biến cho từng số.', 'Move every number to a sheet and name each one.'], ['Vẽ flowchart cho tính năng nhiều nhánh nhất.', 'Flowchart the feature with the most branches.'], ['Tìm hai từ khác nhau cùng chỉ một thứ và thống nhất lại.', 'Find two words for one thing and unify them.']] },
 ];
 export default lecture;

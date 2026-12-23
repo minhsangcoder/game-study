@@ -28,6 +28,7 @@ const unit: Unit = {
       p: ['Gacha random thuần dễ làm người xui bỏ game, người hên khỏi nạp; cần cân bằng cảm xúc. Leaderboard như cuộc đua: đối thủ quá mạnh hay quá yếu đều khiến người chơi bỏ. Board giả với bot bám sát người chơi tạo cảm giác “cay”.', 'Pure-random gacha drives unlucky players away and lets lucky ones skip paying; balance the emotions. A leaderboard is a race: rivals too strong or too weak both make players quit. Fake boards with bots that shadow the player create a close race.'],
       tip: ['Wheel of Fate của Blood Moon giống Lucky Spin: kiểm soát phần thưởng để không phá kết quả level.', 'Blood Moon\'s Wheel of Fate is like a lucky spin: control rewards so they don\'t break levels.'],
     },
+    { h: ['LTV so với giá một lượt cài', 'LTV versus cost per install'], tag: ['Con số', 'Numbers'], p: ['LTV phải lớn hơn CPI thì chạy quảng cáo mới có lãi. Cải thiện giữ chân trước, vì nó kéo dài số ngày.', 'LTV must exceed CPI for ads to pay. Fix retention first, since it adds days.'] },
   ],
   ex: [
     {
@@ -85,6 +86,12 @@ const unit: Unit = {
       ],
       e: ['Không “sướng” thì quà hằng ngày cũng không cứu được.', 'Without delight, daily rewards can\'t save it.'],
     },
+    { t: 'mc', q: ['20.000 người chơi, doanh thu ngày 6.000.000 đ. ARPDAU là bao nhiêu?', '20,000 players and 6,000,000 đ a day. ARPDAU is…'], o: ['300 đ', ['3.000 đ', '3,000 đ'], '30 đ', '600 đ'], a: 0, e: ['6.000.000 ÷ 20.000 = 300.', '6,000,000 ÷ 20,000 = 300.'] },
+    { t: 'mc', q: ['LTV là 3.600 đ, giá một lượt cài 5.000 đ. Nên làm gì?', 'LTV is 3,600 đ and an install costs 5,000 đ. You should…'], o: [['Tăng gấp đôi quảng cáo', 'Double the ads'], ['Dừng tăng quảng cáo, cải thiện giữ chân trước', 'Stop scaling ads and improve retention first'], ['Không làm gì', 'Do nothing'], ['Giảm chất lượng game', 'Lower quality']], a: 1, e: ['Mỗi lượt cài đang lỗ 1.400 đ.', 'Each install loses 1,400 đ.'] },
+    { t: 'mc', q: ['D7 = 12% nghĩa là gì?', 'D7 = 12% means…'], o: [['Game giảm giá 12%', 'A 12% discount'], ['12% người trả tiền sau 7 ngày', '12% pay after 7 days'], ['Trong số người cài ngày 0, 12% còn chơi vào ngày thứ 7', '12% of day-0 installs play on day 7'], ['Mỗi ngày mất 7%', '7% leave daily']], a: 2, e: ['Luôn tính trên cùng một nhóm người cài.', 'Always measured on the same install cohort.'] },
+    { t: 'mc', q: ['Vàng vào 700, vàng ra 200 mỗi ngày. Hệ quả sau một tháng?', '700 gold in, 200 out per day. After a month…'], o: [['Người chơi hết vàng', 'Players run out'], ['Giá tự giảm', 'Prices fall'], ['Không đổi gì', 'Nothing changes'], ['Vàng dư 15.000, phần thưởng vàng mất ý nghĩa', '15,000 idle gold, and gold rewards mean nothing']], a: 3, e: ['500 × 30 = 15.000. Cần thêm chỗ tiêu đáng muốn.', '500 × 30 = 15,000. Add sinks worth wanting.'] },
+    { t: 'mc', q: ['Tỉ lệ gacha 1% mỗi lượt, không bảo hiểm. Quay 100 lượt, khả năng không trúng lần nào là khoảng?', '1% per pull, no pity. After 100 pulls, the chance of nothing is about…'], o: ['37%', '0%', '1%', '90%'], a: 0, e: ['0,99 mũ 100 ≈ 0,366. Hơn một phần ba số người trắng tay.', '0.99^100 ≈ 0.366. Over a third get nothing.'] },
+    { t: 'order', q: ['Thứ tự ưu tiên khi game mới ra còn yếu:', 'Priorities for a weak new release:'], items: [['Vui ngay phút đầu', 'Fun in the first minute'], ['Có lý do quay lại ngày mai', 'A reason to return tomorrow'], ['Có mục tiêu cho cả tuần', 'A goal for the week'], ['Cách thu tiền tôn trọng người chơi', 'Respectful monetization'], ['Tăng quảng cáo', 'Scale ads']], e: ['Đổ người vào một cái xô thủng thì tốn tiền vô ích.', 'Pouring players into a leaky bucket wastes money.'] },
   ],
 };
 export default unit;

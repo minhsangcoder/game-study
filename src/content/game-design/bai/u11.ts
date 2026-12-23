@@ -38,6 +38,7 @@ const unit: Unit = {
       p: ['Luôn ghi quy tắc làm tròn (sát thương 7.2 hiển thị 7, nhân đôi thì sao?). Đừng cộng thưởng mà không cho thấy: Gold cộng phải nhảy số, item mới phải có nhãn New, nếu không là mất lời kêu gọi hành động.', 'Always state rounding rules (7.2 damage shows 7; what if doubled?). Never give rewards silently: Gold must tick up visibly, new items need a New badge, or you lose the call to action.'],
       tip: ['Đổi một chức năng thì rà luôn chức năng liên quan (Daily Login có thể phá nhịp Progress).', 'Changing one feature? Check the linked ones too (Daily Login can break progression pacing).'],
     },
+    { h: ['File số cho máy đọc', 'Number files are for machines'], tag: ['Bảng tính', 'Spreadsheet'], p: ['Một hàng một vật, một ô một giá trị, không gộp ô, không mã hóa ý nghĩa bằng màu.', 'One item per row, one value per cell, no merged cells, no meaning hidden in colours.'] },
   ],
   ex: [
     {
@@ -96,6 +97,12 @@ const unit: Unit = {
       a: 0,
       e: ['Viết ngắn, đúng chuyên môn người đọc, không phải walkthrough.', 'Short, fit for each specialist, not a walkthrough.'],
     },
+    { t: 'mc', q: ['Ô nào máy đọc được?', 'Which cell can a machine read?'], o: ['220', ['220 máu', '220 HP'], ['khoảng 200', 'about 200'], '200–240'], a: 0, e: ['Đơn vị nằm ở tên cột hoặc tài liệu. Khoảng giá trị thì tách thành hai cột min và max.', 'Put units in the column name or docs. Split ranges into min and max columns.'] },
+    { t: 'mc', q: ['Vì sao không gộp ô trong file số?', 'Why avoid merged cells in data files?'], o: [['Nhìn không đẹp', 'It looks bad'], ['Khi xuất ra CSV, chỉ ô đầu có giá trị, các hàng sau bị trống', 'On CSV export only the first cell keeps the value'], ['Tốn bộ nhớ', 'It uses memory'], ['Excel cấm', 'Excel forbids it']], a: 1, e: ['Con quái ở hàng thứ hai sẽ không có tên.', 'The enemy on row two ends up nameless.'] },
+    { t: 'mc', q: ['Cột id nên thế nào?', 'What should an id column be like?'], o: [['Giống tên hiển thị', 'Same as the display name'], ['Đánh lại số khi sắp xếp', 'Renumbered after sorting'], ['Duy nhất, không dấu, không đổi khi đổi tên hiển thị', 'Unique, plain, unchanged when the display name changes'], ['Để trống cũng được', 'May be blank']], a: 2, e: ['Code và dữ liệu lưu của người chơi trỏ tới id.', 'Code and player saves point to the id.'] },
+    { t: 'mc', q: ['Tỉ lệ rơi đồ trong bảng cộng lại được 98%. Nên làm gì?', 'Drop rates in a sheet total 98%. What now?'], o: [['Bỏ qua 2%', 'Ignore the 2%'], ['Để dev tự chia', 'Let the dev split it'], ['Xóa bảng', 'Delete the sheet'], ['Thêm ô kiểm tra tổng và sửa cho đủ 100%', 'Add a sum check and fix it to 100%']], a: 3, e: ['Một ô `=SUM(C2:C9)=1` bắt lỗi này mãi mãi.', 'A cell with `=SUM(C2:C9)=1` catches this forever.'] },
+    { t: 'mc', q: ['Dòng thay đổi nào hữu ích nhất?', 'Which change log line helps most?'], o: [['`golem_01.hp` 260 → 220, vì 5/6 người thua màn 8', '`golem_01.hp` 260 → 220, since 5 of 6 lost at level 8'], ['Sửa vài số', 'Tweaked some numbers'], ['Cập nhật', 'Update'], ['Golem yếu hơn', 'Golem weaker']], a: 0, e: ['Có tên biến, giá trị cũ, giá trị mới và lý do.', 'It has the variable, old value, new value and reason.'] },
+    { t: 'fill', q: ['Đặt tên cột theo quy ước chung:', 'Name the column by convention:'], doc: { n: 'enemies.csv', l: ['id,name_key,hp,___'] }, o: ['gold_drop', ['Vàng rơi ra', 'Gold it drops'], 'gold drop!', ['cot5', 'column5']], a: 0, e: ['Chữ thường, gạch dưới, không dấu, nói rõ nghĩa.', 'Lowercase, underscores, plain characters, clear meaning.'] },
   ],
 };
 export default unit;

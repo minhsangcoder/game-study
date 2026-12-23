@@ -47,6 +47,25 @@ const unit: Unit = {
       '**Dễ bắt đầu, miễn phí mức nhỏ:** Sentry (bắt lỗi frontend + backend kèm stack trace), Better Stack / UptimeRobot (ping web mỗi phút, báo qua Telegram), Grafana Cloud.',
       '**Tự host:** Prometheus (metrics) + Grafana (dashboard) + Loki (log). Chuẩn chung để gửi dữ liệu: **OpenTelemetry**.',
     ] },
+    { k: 'h', t: 'Báo cáo sau sự cố, bản mẫu' },
+    { k: 'p', t: 'Sự cố nào cũng là bài học đắt tiền, viết ra mới không phải trả lần hai. Quy tắc quan trọng nhất: hỏi “vì sao hệ thống để chuyện này xảy ra”, không hỏi “ai làm”.' },
+    { k: 'mau', id: 'su-co' },
+    { k: 'so', bad: '“Nguyên nhân: Nam quên xoay vòng log.”', good: '“Nguyên nhân: log chưa được xoay vòng tự động, và không có cảnh báo khi ổ đĩa gần đầy.”' },
+    { k: 'h', t: 'Tính ngân sách lỗi' },
+    { k: 'p', t: 'SLO 99,9% trong 30 ngày cho phép ngừng bao lâu? 30 × 24 × 60 = 43.200 phút. 0,1% của số đó là **43,2 phút**.' },
+    { k: 'bang', head: ['SLO', 'Được ngừng mỗi 30 ngày'], rows: [
+      ['99%', '7 giờ 12 phút'],
+      ['99,5%', '3 giờ 36 phút'],
+      ['99,9%', '43 phút 12 giây'],
+      ['99,99%', 'khoảng 4 phút 19 giây'],
+    ] },
+    { k: 'p', t: 'Đã dùng 45 phút tháng này thì ngân sách hết: tạm ngừng tính năng mới và lo độ ổn định. Còn dư nhiều thì cứ phát hành mạnh tay hơn. Con số thay cho tranh cãi. Web nhỏ một người làm thì 99,5% là đủ thực tế.' },
+    { k: 'h', t: 'Cảnh báo tốt khác cảnh báo ồn' },
+    { k: 'bang', head: ['Ồn', 'Tốt'], rows: [
+      ['CPU trên 80%', 'Tỉ lệ lỗi trên 2% trong 5 phút'],
+      ['Có một lỗi 500', 'p95 trang thanh toán trên 2 giây trong 10 phút'],
+      ['Gửi vào nhóm 30 người', 'Gửi cho người trực, kèm link hướng dẫn xử lý'],
+    ] },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Dễ:** Gắn UptimeRobot cho một web bạn đang làm, báo về điện thoại khi sập.',
       '**Vừa:** Thêm pino + request id + Sentry vào backend. Cố tình ném lỗi và tìm ra nó trong Sentry.',
@@ -58,6 +77,7 @@ const unit: Unit = {
     { h: 'Bốn tín hiệu vàng', tag: 'Cần đo', p: 'Độ trễ, lượng truy cập, tỉ lệ lỗi, mức đầy của tài nguyên.' },
     { h: 'Request id', tag: 'Log', p: 'Mỗi request một mã, in kèm mọi dòng log. Tìm một mã là thấy cả câu chuyện.' },
     { h: 'Thứ không được ghi', tag: 'Riêng tư', p: 'Mật khẩu, token, số giấy tờ tùy thân, lương. Cấu hình `redact` để tự che.' },
+    { h: 'Báo cáo không đổ lỗi', tag: 'Sau sự cố', p: 'Tóm tắt, ảnh hưởng, diễn biến, nguyên nhân, bài học, việc phải làm có người và có hạn.' },
   ],
   ex: [
     { t: 'mc', q: '“Web đang chậm ở đâu: API, database hay Redis?” Xem gì?', o: ['Trace', 'Logo', 'File .env', 'Lịch sử Git'], a: 0, e: 'Trace đo thời gian từng chặng của một request.' },
@@ -65,6 +85,12 @@ const unit: Unit = {
     { t: 'mc', q: 'Vì sao đo p95 thay vì trung bình?', o: ['Trung bình che mất nhóm người dùng bị chậm', 'p95 dễ viết hơn', 'Trung bình bị cấm', 'p95 luôn nhỏ hơn'], a: 0, e: '95 người chờ 0,1 giây và 5 người chờ 10 giây: trung bình chỉ khoảng 0,6 giây, nghe vẫn ổn.' },
     { t: 'fill', q: 'Điền mức log cho việc cần người xử lý ngay:', doc: { n: 'app.js', l: ['log.___({ err, reqId }, "Không ghi được bảng lương")'] }, o: ['error', 'debug', 'info', 'trace'], a: 0, e: 'info là chuyện bình thường, warn là lạ nhưng vẫn chạy, error là cần xử lý.' },
     { t: 'order', q: 'Sắp xếp cách tìm nguyên nhân khi khách báo lỗi lúc 21:03:', items: ['Mở dashboard xem tỉ lệ lỗi quanh 21:03', 'Xác định API nào lỗi', 'Lọc log của API đó', 'Lấy một request id và đọc cả chuỗi', 'Sửa và thêm cảnh báo'], e: 'Đi từ bức tranh chung tới từng request.' },
+    { t: 'mc', q: 'SLO 99,9% trong 30 ngày cho phép ngừng khoảng?', o: ['43 phút', '4 phút', '7 giờ', '1 ngày'], a: 0, e: '43.200 phút × 0,1% = 43,2 phút.' },
+    { t: 'mc', q: 'Câu nào phù hợp trong báo cáo sau sự cố?', o: ['“Lỗi tại người trực”', '“Quy trình không có bước kiểm tra dung lượng ổ đĩa”', '“Không ai cẩn thận”', '“Chuyện nhỏ, bỏ qua”'], a: 1, e: 'Sửa được quy trình. Đổ lỗi thì lần sau không ai kể thật.' },
+    { t: 'mc', q: 'Việc phải làm nào viết tốt nhất?', o: ['“Cẩn thận hơn”', '“Xem lại hệ thống”', '“Thêm cảnh báo ổ đĩa trên 80%, nhóm hạ tầng, xong trước 14/11”', '“Sẽ cải thiện”'], a: 2, e: 'Có việc, có người, có hạn và kiểm tra được.' },
+    { t: 'mc', q: 'CPU lên 90% nhưng khách vẫn vào web nhanh, không lỗi. Có nên gọi người dậy lúc 2 giờ sáng?', o: ['Có, luôn luôn', 'Tắt máy ngay', 'Xóa log', 'Không, chỉ gọi khi khách bị ảnh hưởng'], a: 3, e: 'Cảnh báo theo triệu chứng của khách. CPU để xem vào sáng hôm sau.' },
+    { t: 'mc', q: 'Báo động kêu 50 lần mỗi ngày, đa số vô hại. Nguy hiểm nhất là gì?', o: ['Người trực quen tay bỏ qua cả báo động thật', 'Tốn pin', 'Hết chỗ lưu', 'Không nguy hiểm'], a: 0, e: 'Mỗi báo động phải cần một hành động. Không thì xóa nó.' },
+    { t: 'order', q: 'Sắp xếp một báo cáo sau sự cố:', items: ['Tóm tắt', 'Ảnh hưởng', 'Diễn biến', 'Nguyên nhân', 'Việc phải làm'], e: 'Đi từ chuyện gì xảy ra tới làm sao để không lặp lại.' },
   ],
 };
 export default unit;

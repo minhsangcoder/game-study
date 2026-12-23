@@ -29,6 +29,7 @@ const unit: Unit = {
       p: ['Bớt 3 lượt đi có thể đổi hẳn tỉ lệ thua. Chuỗi nổ dài nên chồng delay 0.5s. Mở khóa Blocker mới sớm 1 level để rơi vào cuối phiên chơi, tránh trùng mốc mở tính năng khác.', 'Removing 3 moves can change the fail rate a lot. Long chain explosions should overlap with 0.5s delays. Unlock a new blocker one level early so it lands at session end, away from other unlocks.'],
       tip: ['Blood Moon: mỗi debuff là một Blocker; mỗi phase nên có file ý đồ riêng.', 'Blood Moon: each debuff is a blocker; each phase deserves its own intent file.'],
     },
+    { h: ['Tỉ lệ thắng cần đi kèm tỉ lệ bỏ', 'Win rate needs quit rate'], tag: ['Dữ liệu', 'Data'], p: ['Level khó mà người chơi vẫn thử lại là thử thách. Level khó mà họ rời đi là lỗi thiết kế.', 'A hard level people retry is a challenge. One they leave is a design problem.'] },
   ],
   ex: [
     {
@@ -90,6 +91,12 @@ const unit: Unit = {
       a: 0,
       e: ['Người chơi cố thêm một chút để xem cái mới.', 'Players push a bit more to see the new thing.'],
     },
+    { t: 'mc', q: ['Level 7 có 31% qua lần đầu, hai level bên cạnh trên 80%. Việc đầu tiên nên làm?', 'Level 7 has 31% first-try wins, its neighbours over 80%. First step?'], o: [['Xem người thua chơi lại hay bỏ, và có luật mới chưa dạy không', 'See whether losers retry or quit, and whether a rule is untaught'], ['Xóa level', 'Delete it'], ['Bán vật phẩm hỗ trợ ngay', 'Sell boosters there'], ['Làm level 8 khó hơn', 'Make level 8 harder']], a: 0, e: ['Con số chỉ chỗ cần nhìn, chưa cho biết phải sửa gì.', 'The number says where to look, not what to fix.'] },
+    { t: 'mc', q: ['Sau một level rất khó, level tiếp theo nên thế nào?', 'What should follow a very hard level?'], o: [['Khó hơn nữa', 'Even harder'], ['Dễ và sướng tay để người chơi thở', 'Easy and satisfying, to let players breathe'], ['Y hệt', 'Identical'], ['Không có level nào', 'None']], a: 1, e: ['Khó liên tục làm mất cảm giác khó.', 'Constant difficulty stops feeling difficult.'] },
+    { t: 'mc', q: ['Hai level cùng 50 điểm khó. Một cái khó vì phải tính trước 5 bước, một cái vì may rủi. Khác nhau thế nào?', 'Two levels both rate 50. One needs planning, the other luck. The difference?'], o: [['Giống hệt', 'None'], ['May rủi luôn tốt hơn', 'Luck is always better'], ['Khó do tính toán cho cảm giác giỏi lên, khó do may rủi thì không', 'Planning makes players feel skilled; luck does not'], ['Tính toán luôn chán', 'Planning is always dull']], a: 2, e: ['Ghi thêm “khó vì sao” bên cạnh con số.', 'Note why it is hard beside the number.'] },
+    { t: 'mc', q: ['Muốn hướng mắt người chơi tới lối ra, cách nào ít lộ liễu nhất?', 'The subtlest way to guide eyes to the exit?'], o: [['Chữ “ĐI LỐI NÀY” nhấp nháy', 'Blinking “GO HERE” text'], ['Khóa camera', 'Lock the camera'], ['Popup hướng dẫn', 'A tutorial popup'], ['Ánh sáng ấm và đường nét dẫn về phía đó', 'Warm light and lines leading there']], a: 3, e: ['Mắt người bị hút bởi tương phản, chuyển động và đường dẫn.', 'Eyes follow contrast, motion and leading lines.'] },
+    { t: 'order', q: ['Xếp cụm 5 level theo nhịp tốt:', 'Order a 5-level set with good rhythm:'], items: [['Dạy luật mới ở chỗ an toàn', 'Teach the rule safely'], ['Luyện vài lần', 'Practise it'], ['Ghép với luật cũ', 'Mix with an old rule'], ['Level đỉnh, kiểm tra', 'Peak level, the test'], ['Level nghỉ', 'Rest level']], e: ['Dạy, luyện, ghép, kiểm tra, thả.', 'Teach, practise, mix, test, release.'] },
+    { t: 'mc', q: ['Bot giải level trung bình mất 14 lượt, bạn cho 15 lượt. Người mới sẽ thấy sao?', 'A bot needs 14 moves on average and you allow 15. New players will find it…'], o: [['Rất dễ', 'Very easy'], ['Có lẽ rất khó, vì họ chơi kém tối ưu hơn bot', 'Likely very hard, as they play less optimally'], ['Vừa sức chắc chắn', 'Surely just right'], ['Không liên quan', 'Unrelated']], a: 1, e: ['Bot cho một mốc so sánh. Cần đo khoảng cách bot với người bằng dữ liệu thật.', 'A bot is a benchmark; measure the gap to humans with real data.'] },
   ],
 };
 export default unit;

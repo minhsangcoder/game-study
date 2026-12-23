@@ -28,6 +28,7 @@ const unit: Unit = {
       p: ['Zeigarnik: việc dang dở làm ta nhớ mãi, nên mốc tiếp theo phải hấp dẫn và gần (không phải 10 trận nữa). Endowed Progress: hiển thị 5/15 thay vì 0/10 khiến người ta thấy mình đã đi được một đoạn.', 'Zeigarnik: unfinished tasks stick in the mind, so the next milestone must be appealing and close (not 10 more matches). Endowed Progress: show 5/15 instead of 0/10 so players feel already underway.'],
       tip: ['Blood Moon Endless: thiếu vài giây khi hết 7s là lúc mời hồi sinh qua Ads hợp lý nhất.', 'Blood Moon Endless: a few seconds short of the 7s limit is the best moment for a revive ad.'],
     },
+    { h: ['Phép thử “nếu họ biết”', 'The “if they knew” test'], tag: ['Đạo đức', 'Ethics'], p: ['Người chơi biết rõ cách làm mà vẫn thấy ổn thì là thiết kế. Họ thấy bị lừa thì là thao túng.', 'If players know and are fine, it is design. If they feel tricked, it is manipulation.'] },
   ],
   ex: [
     {
@@ -79,6 +80,12 @@ const unit: Unit = {
       a: 0,
       e: ['Mốc xa quá thì việc dang dở thành nản.', 'Too far and the unfinished task becomes discouraging.'],
     },
+    { t: 'mc', q: ['Đặt gói 500.000 đ cạnh gói 99.000 đ để gói sau trông rẻ là hiệu ứng gì?', 'Placing a 500,000 đ pack beside a 99,000 đ one uses which effect?'], o: [['Neo giá', 'Anchoring'], 'Zeigarnik', 'Near Miss', ['Đỉnh và kết', 'Peak-end']], a: 0, e: ['Con số đầu thành mốc so sánh.', 'The first number becomes the reference.'] },
+    { t: 'mc', q: ['Bộ sưu tập 9/10 khiến người chơi cố thêm. Đó là gì?', 'A 9/10 collection makes players push on. This is…'], o: [['Neo giá', 'Anchoring'], ['Càng gần đích càng cố', 'The goal gradient'], ['Sợ mất', 'Loss aversion'], ['Nút thắt', 'Bottleneck']], a: 1, e: ['Khoảng cách còn lại càng ngắn, động lực càng mạnh.', 'The shorter the gap, the stronger the push.'] },
+    { t: 'mc', q: ['Đồng hồ “còn 10 phút” chạy hết rồi tự đếm lại. Đánh giá thế nào?', 'A “10 minutes left” timer restarts itself. How do you judge it?'], o: [['Mẹo hay', 'A clever tip'], ['Bình thường', 'Normal'], ['Thao túng, vì tạo khan hiếm giả', 'Manipulation: fake scarcity'], ['Giúp người chơi tiết kiệm', 'It helps players save']], a: 2, e: ['Người chơi biết sự thật sẽ thấy bị lừa, nên trượt phép thử.', 'Players who learned the truth would feel tricked, so it fails the test.'] },
+    { t: 'mc', q: ['Theo quy luật đỉnh và kết, nên kết một buổi chơi bằng gì?', 'By peak-end, how should a session end?'], o: [['Popup mời mua', 'A sales popup'], ['Bảng lỗi', 'An error'], ['Màn khó nhất', 'The hardest level'], ['Một thành tựu nhỏ hoặc hình ảnh đẹp', 'A small achievement or lovely image']], a: 3, e: ['Phần cuối ảnh hưởng nhiều tới ký ức về cả buổi.', 'The ending weighs heavily on how the whole is remembered.'] },
+    { t: 'mc', q: ['Coyote time cho nhảy trễ một chút sau khi rời mép. Vì sao không phải thao túng?', 'Coyote time lets you jump slightly after leaving a ledge. Why is it not manipulation?'], o: [['Nó phục vụ ý định của người chơi, biết rồi họ vẫn thấy ổn', 'It serves the player’s intent, and knowing it changes nothing'], ['Vì không ai biết', 'Nobody knows'], ['Vì miễn phí', 'It is free'], ['Vì game nào cũng có', 'Every game has it']], a: 0, e: ['Giấu một chi tiết kỹ thuật khác với giấu một mục đích gây hại.', 'Hiding a technical detail differs from hiding a harmful aim.'] },
+    { t: 'mc', q: ['Trước khi dùng một hiệu ứng tâm lý, câu hỏi nào nên hỏi đầu tiên?', 'Before using a psychology effect, ask first…'], o: [['Có tăng doanh thu nhanh không?', 'Does it raise revenue fast?'], ['Nó giúp người chơi đạt điều họ muốn, hay chỉ điều mình muốn?', 'Does it help players get what they want, or only what we want?'], ['Đối thủ có dùng không?', 'Do rivals use it?'], ['Code có dễ không?', 'Is it easy to code?']], a: 1, e: ['Hai bên cùng được thì hiệu ứng mới bền.', 'It only lasts when both sides gain.'] },
   ],
 };
 export default unit;

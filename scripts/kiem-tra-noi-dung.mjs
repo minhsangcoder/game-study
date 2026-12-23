@@ -8,6 +8,7 @@ const root = resolve('src/content');
 const errors = [];
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const load = async f => (await server.ssrLoadModule(pathToFileURL(f).pathname)).default;
+const { TEMPLATES } = await server.ssrLoadModule(resolve('src/tool/mau.ts'));
 let units = 0, questions = 0;
 
 const checkText = (v, where, viOnly) => {
@@ -40,13 +41,20 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
       if (b.k === 'hoi' && !(b.a >= 0 && b.a < b.o.length)) errors.push(`${w}: vị trí đáp án không có`);
       if (b.k === 'bang' && b.rows.some(r => r.length !== b.head.length)) errors.push(`${w}: có hàng khác số cột`);
       if (b.k === 'ma' && !b.l.length) errors.push(`${w}: đoạn mã trống`);
+      if (b.k === 'mau' && !TEMPLATES.some(t => t.id === b.id)) errors.push(`${w}: không có mẫu src/mau/${b.id}.md`);
       if (b.k === 'dap') checkText(b.h, w, c.viOnly);
       if (b.k === 'p' || b.k === 'h') checkText(b.t, w, c.viOnly);
     });
   }
 }
+for (const t of TEMPLATES) {
+  const w = `mau/${t.id}.md`;
+  if (!t.title || !t.order || !existsSync(`${root}/${(t.lesson ?? '').replace('/', '/bai/')}.ts`)) errors.push(`${w}: phần đầu cần tieu-de, thu và bai trỏ tới bài có thật`);
+  for (const x of [t.name, t.use, ...t.parts.flatMap(p => [p.h, p.hint])]) checkText(x, w, false);
+  for (const p of t.parts) if (!p.sample || !p.keys.length) errors.push(`${w}: mục "${p.h}" thiếu bài mẫu hoặc từ khóa`);
+}
 const { PATHWAY } = await server.ssrLoadModule(`${root}/lo-trinh.ts`);
 for (const k of PATHWAY.flatMap(s => s.keys)) if (!existsSync(`${root}/${k.replace('/', '/bai/')}.ts`)) errors.push(`lo-trinh: không có bài ${k}`);
 await server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập.`);
+console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${TEMPLATES.length} mẫu tài liệu.`);

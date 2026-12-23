@@ -1,7 +1,7 @@
 // Danh sách mục của web: menu trái, thanh dưới đáy và đường dẫn đều lấy từ đây.
 /* oxlint-disable react/only-export-components -- file khai báo danh sách mục, không phải component */
 import { lazy, type ComponentType, type ReactNode } from 'react';
-import { IconBook, IconHome, IconRepeat, IconUser } from './components/Icons';
+import { IconBook, IconFile, IconHome, IconRepeat, IconUser } from './components/Icons';
 import type { Text } from './content/types';
 import HomePage from './features/trang-chu/HomePage';
 
@@ -18,6 +18,10 @@ export const SECTIONS: Section[] = [
       ['/mon/:mon/:bai', lazy(() => import('./features/bai-hoc/LessonPage'))],
       ['/mon/:mon/:bai/bai-tap', lazy(() => import('./features/bai-tap/PracticePage'))],
     ],
+  },
+  {
+    path: '/cong-cu', label: ['Công cụ', 'Tools'], icon: <IconFile />, page: lazy(() => import('./features/cong-cu/ToolPage')),
+    sub: [['/cong-cu/:mau', lazy(() => import('./features/cong-cu/ToolPage'))]],
   },
   { path: '/on-tap', label: ['Ôn tập', 'Review'], icon: <IconRepeat />, page: lazy(() => import('./features/on-tap/ReviewPage')) },
   { path: '/toi', label: ['Của tôi', 'Me'], icon: <IconUser />, page: lazy(() => import('./features/ca-nhan/MePage')) },

@@ -40,5 +40,6 @@ export const SOURCES: Record<string, Source> = {
   },
   sdt: { t: 'Ryan & Deci – Self-Determination Theory (American Psychologist, 2000)' },
   nunes: { t: 'Nunes & Drèze – The Endowed Progress Effect (Journal of Consumer Research, 2006)' },
+  ink: { t: 'inkle – Writing with ink', u: 'https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md' },
   celeste: { t: 'Maddy Thorson – Celeste & Forgiveness', u: 'https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html' },
 };

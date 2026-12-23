@@ -42,6 +42,26 @@ const unit: Unit = {
     { k: 'h', t: 'A/B test và ý nghĩa thống kê' },
     { k: 'p', t: 'Nút "Đặt chỗ sự kiện" màu xanh: 5,0% bấm, màu cam: 5,6%. Cam tốt hơn thật hay do may? Cần đủ cỡ mẫu và kiểm định (p-value < 0,05 nghĩa là nếu hai bản như nhau thì chỉ dưới 5% khả năng thấy chênh lệch lớn thế này). Quy tắc thực hành: quyết định số người cần trước, chạy đủ rồi mới xem kết quả, đừng dừng giữa chừng khi thấy "đẹp".' },
     { k: 'nho', t: '**Tương quan không phải nhân quả:** Tháng có nhiều quảng cáo cũng là tháng Tết. Doanh số tăng vì Tết hay vì quảng cáo? Muốn biết nhân quả cần thí nghiệm có đối chứng (A/B test).', kind: 'luu-y' },
+    { k: 'h', t: 'Tính tay một lần cho hiểu' },
+    { k: 'p', t: 'Số đơn 7 ngày: 8, 9, 10, 10, 11, 12, 45. Ngày cuối có khuyến mãi.' },
+    { k: 'bang', head: ['Đại lượng', 'Cách tính', 'Kết quả'], rows: [
+      ['Trung bình', 'Cộng hết chia 7: 105 ÷ 7', '15'],
+      ['Trung vị', 'Xếp tăng dần, lấy số đứng giữa', '10'],
+      ['Khoảng', 'Lớn nhất trừ nhỏ nhất', '37'],
+      ['Độ lệch chuẩn', 'Căn của trung bình bình phương độ lệch', 'khoảng 12,3'],
+    ] },
+    { k: 'p', t: 'Sáu trong bảy ngày dưới mức “trung bình 15”. Báo cáo chỉ ghi số 15 sẽ khiến người đọc chuẩn bị dư hàng. Viết: “thường khoảng 10 đơn một ngày, ngày khuyến mãi lên 45”.' },
+    { k: 'h', t: 'Khoảng tin cậy: nói rõ mình chắc tới đâu' },
+    { k: 'p', t: 'Hỏi 100 khách, 60 người thích bìa mới. Không nên viết “60% khách thích”. Sai số xấp xỉ ở mức tin cậy 95% là 1,96 × √(0,6 × 0,4 ÷ 100) ≈ 0,096. Vậy viết: “khoảng **50% đến 70%**”.' },
+    { k: 'bang', head: ['Số người hỏi', 'Khoảng quanh 60%'], rows: [
+      ['100', '50% đến 70%'],
+      ['400', '55% đến 65%'],
+      ['1.600', '58% đến 62%'],
+    ] },
+    { k: 'p', t: 'Muốn khoảng hẹp đi một nửa thì phải hỏi gấp **bốn** lần, không phải gấp đôi.' },
+    { k: 'h', t: 'Định lý Bayes bằng 10.000 người' },
+    { k: 'p', t: 'Một bộ lọc gian lận bắt đúng 99% đơn gian lận, và báo nhầm 1% đơn thường. Trong 10.000 đơn có 10 đơn gian lận. Bộ lọc báo động: 9,9 đơn thật và 99,9 đơn nhầm. Vậy khi có báo động, khả năng gian lận thật chỉ khoảng **9%**.' },
+    { k: 'hoi', q: 'Vì sao bộ lọc “chính xác 99%” mà đa số báo động lại sai?', o: ['Đơn thường nhiều gấp cả nghìn lần nên 1% của chúng vẫn áp đảo', 'Bộ lọc bị hỏng', '99% là số làm tròn'], a: 0, e: 'Việc hiếm thì phần lớn báo động là nhầm. Luôn hỏi: bình thường chuyện này xảy ra bao nhiêu lần?' },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Dễ:** Mô phỏng 100.000 người chơi với tỉ lệ rơi 2%, vẽ histogram số lần đánh cần thiết. Tính p50, p90, p99.',
       '**Vừa:** Thiết kế hệ thống pity cho một game nhập vai sao cho p99 ≤ 3 lần kỳ vọng. Chứng minh bằng mô phỏng.',
@@ -53,6 +73,7 @@ const unit: Unit = {
     { h: 'Ít nhất một lần', tag: 'Xác suất', p: '1 − (1 − p)^n. Với p = 5%, n = 60 thì khoảng 95%.' },
     { h: 'Dừng sớm là tự lừa mình', tag: 'A/B test', p: 'Chọn cỡ mẫu trước, chạy đủ rồi mới xem. Thấy đẹp rồi dừng thì rất dễ gặp may rủi.' },
     { h: 'Tương quan khác nhân quả', tag: 'Đọc số', p: 'Hai thứ cùng tăng có thể do thứ ba, như dịp Tết. Muốn biết nguyên nhân thì làm thí nghiệm có đối chứng.' },
+    { h: 'Khoảng, không phải một điểm', tag: 'Khảo sát', p: 'Sai số 95% ≈ 1,96 × √(p(1 − p) ÷ n). Muốn hẹp một nửa, hỏi gấp bốn.', tip: 'Công thức này cần mẫu chọn ngẫu nhiên. Hỏi toàn bạn bè thì hỏi bao nhiêu cũng lệch.' },
   ],
   ex: [
     { t: 'mc', q: '9 người lương 10 triệu, giám đốc 200 triệu. Con số nào mô tả lương “điển hình”?', o: ['Trung vị: 10 triệu', 'Trung bình: 29 triệu', 'Lớn nhất: 200 triệu', 'Tổng: 290 triệu'], a: 0, e: 'Không ai trong công ty nhận 29 triệu cả.' },
@@ -60,6 +81,12 @@ const unit: Unit = {
     { t: 'fill', q: 'Điền xác suất có ít nhất một món sau n lần, tỉ lệ rơi 5%:', doc: { n: 'roi-do.js', l: ['const xs = n => 1 - Math.pow(___, n);'] }, o: ['0.95', '0.05', '1.05', 'n'], a: 0, e: '0.95 là xác suất trượt một lần. Mũ n là trượt cả n lần, lấy 1 trừ đi là có ít nhất một lần trúng.' },
     { t: 'mc', q: 'Nút cam 5,6% và nút xanh 5,0%, mỗi bản 10.000 lượt. Kiểm định hai phía cho p khoảng 0,06. Kết luận theo mức 0,05?', o: ['Chưa đủ bằng chứng là cam tốt hơn', 'Chắc chắn cam tốt hơn', 'Chắc chắn xanh tốt hơn', 'Hai nút giống hệt nhau'], a: 0, e: 'Chưa đủ bằng chứng không có nghĩa là bằng nhau. Muốn chắc hơn thì chạy lần mới với cỡ mẫu lớn hơn, chọn trước.' },
     { t: 'order', q: 'Sắp xếp một A/B test đúng cách:', items: ['Chọn chỉ số cần đo', 'Tính số người cần có', 'Chia ngẫu nhiên hai nhóm', 'Chạy đủ số người', 'Tính kết quả và quyết định'], e: 'Chọn cỡ mẫu trước khi chạy giúp bạn không dừng đúng lúc số đang đẹp.' },
+    { t: 'mc', q: 'Các số 2, 3, 3, 4, 100. Trung vị là?', o: ['3', '22,4', '4', '100'], a: 0, e: 'Số đứng giữa khi đã xếp. Trung bình là 22,4 vì bị số 100 kéo lên.' },
+    { t: 'mc', q: 'Khảo sát 100 người có sai số khoảng ±10%. Muốn ±5% cần hỏi khoảng bao nhiêu?', o: ['200 người', '400 người', '150 người', '1.000 người'], a: 1, e: 'Sai số giảm theo căn bậc hai của số người.' },
+    { t: 'mc', q: 'Bệnh hiếm 1 trên 10.000 người. Xét nghiệm báo nhầm 1%. Kết quả dương tính thì sao?', o: ['Chắc chắn có bệnh', '99% có bệnh', 'Nhiều khả năng vẫn là báo nhầm, cần xét nghiệm lại', 'Không có ý nghĩa gì'], a: 2, e: 'Trong 10.000 người có 1 ca thật nhưng khoảng 100 ca báo nhầm.' },
+    { t: 'mc', q: 'Kem bán nhiều thì số người đuối nước tăng. Kết luận nào đúng?', o: ['Kem gây đuối nước', 'Đuối nước làm bán kem', 'Số liệu sai', 'Trời nóng làm cả hai cùng tăng'], a: 3, e: 'Yếu tố thứ ba như vậy gọi là biến gây nhiễu.' },
+    { t: 'mc', q: 'Hỏi ý kiến khách trong nhóm fan của hiệu sách, 95% hài lòng. Vấn đề?', o: ['Mẫu lệch, người không thích không ở trong nhóm', 'Số quá thấp', 'Cần thêm biểu đồ', 'Không có vấn đề'], a: 0, e: 'Mẫu to mấy mà chọn lệch thì vẫn lệch.' },
+    { t: 'fill', q: 'Điền để lấy trung vị trong Pandas:', doc: { n: 'don.py', l: ['df[\'so_don\'].___()'] }, o: ['median', 'mean', 'mode', 'middle'], a: 0, e: '`mean` là trung bình, `mode` là giá trị xuất hiện nhiều nhất.' },
   ],
 };
 export default unit;

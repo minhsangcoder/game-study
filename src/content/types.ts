@@ -26,6 +26,7 @@ export type Block =
   | { k: 'nho'; t: Text; kind?: 'meo' | 'luu-y' }               // mẹo (mặc định) hoặc lưu ý
   | { k: 'hoi'; q: Text; o: Text[]; a: number; e: Text }        // câu hỏi nhanh giữa bài (a: vị trí đáp án đúng)
   | { k: 'lab'; id: LabId }                                     // ô thử nghiệm tương tác
+  | { k: 'mau'; id: string }                                    // tài liệu mẫu kèm công cụ format (id: tên file trong src/mau/)
   | { k: 'lam'; h: Text; steps: Text[] };                       // bài thực hành tự làm
 
 export type Exercise =

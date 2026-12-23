@@ -1,5 +1,5 @@
 // Hiện từng loại khối của bài giảng (kiểu Block ở content/types.ts). Thêm loại khối mới thì thêm một nhánh ở đây.
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import CodeBlock from '../../components/CodeBlock';
 import DocBlock from '../../components/DocBlock';
 import { IconAlert, IconBulb, IconCheck, IconClose, IconPencil } from '../../components/Icons';
@@ -8,6 +8,8 @@ import Lab from '../../labs/Lab';
 import { shuffle } from '../../lib/quiz';
 import { rich, useT } from '../../lib/text';
 import css from './BaiHoc.module.css';
+
+const SampleBlock = lazy(() => import('../cong-cu/SampleBlock'));
 
 function QuickCheck({ b }: { b: Extract<Block, { k: 'hoi' }> }) {
   const t = useT();
@@ -48,6 +50,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
           case 'nho': return <aside key={i} className={`card tint ${css.aside}`} data-tint={b.kind === 'luu-y' ? 'peach' : 'yellow'}>{b.kind === 'luu-y' ? <IconAlert /> : <IconBulb />}<p>{rich(t(b.t))}</p></aside>;
           case 'hoi': return <QuickCheck key={i} b={b} />;
           case 'lab': return <Lab key={i} id={b.id} />;
+          case 'mau': return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><SampleBlock id={b.id} /></Suspense>;
           case 'lam': return <section key={i} className={`card ${css.task}`}><h3><IconPencil />{t(b.h)}</h3><ol>{b.steps.map((x, j) => <li key={j}>{rich(t(x))}</li>)}</ol></section>;
         }
       })}

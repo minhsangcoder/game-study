@@ -38,6 +38,22 @@ const lecture: Block[] = [
   { k: 'h', t: ['Dạy bằng màn chơi: 4 bước', 'Teaching through levels: 4 steps'] },
   { k: 'vd', h: ['Bệ gỗ sập khi đứng lên', 'A platform that collapses'], t: [['**Giới thiệu:** bệ sập nằm sát mặt đất. Rơi cũng không sao, người chơi tự hiểu.', '**Introduce:** it sits just above ground. Falling is harmless and players learn alone.'], ['**Phát triển:** ba bệ liên tiếp trên hố.', '**Develop:** three in a row over a pit.'], ['**Bước ngoặt:** phải cố tình làm sập để rơi xuống lối bí mật.', '**Twist:** you must collapse it on purpose to reach a secret path.'], ['**Kết:** một đoạn dài kết hợp mọi thứ, kết thúc bằng phần thưởng.', '**Conclude:** a long stretch combining everything, ending in a reward.']] },
   { k: 'hoi', q: ['Thống kê cho thấy súng ngắm có tỉ lệ thắng 48% nhưng chỉ 3% người dùng. Nên nghĩ gì?', 'The sniper rifle wins 48% but only 3% use it. What should you think?'], o: [['Nó cân bằng tuyệt đối, xong việc', 'Perfectly balanced, done'], ['Có thể nó khó dùng hoặc không vui, dù sức mạnh ổn', 'It may be hard to use or not fun, though its power is fine'], ['Nó quá mạnh, giảm sát thương', 'It is too strong, cut damage']], a: 1, e: ['Luôn đọc tỉ lệ thắng cùng tỉ lệ chọn. Nhóm 3% đó có thể toàn người rất giỏi, nên con số 48% dễ gây hiểu nhầm.', 'Read win rate together with pick rate. That 3% may all be experts, which makes 48% misleading.'] },
+  { k: 'h', t: ['Đường cong giá: hai kiểu tăng', 'Cost curves: two ways to grow'] },
+  { k: 'p', t: ['Số vàng để nâng cấp nên tăng thế nào? So hai công thức với cấp 1 giá 100:', 'How should upgrade cost grow? Compare two formulas, with level 1 costing 100:'] },
+  { k: 'bang', head: [['Cấp', 'Level'], ['Cộng đều: 100 × cấp', 'Linear: 100 × level'], ['Nhân đều: 100 × 1,5^(cấp − 1)', 'Exponential: 100 × 1.5^(level − 1)']], rows: [
+      ['1', '100', '100'],
+      ['5', '500', '506'],
+      ['10', ['1.000', '1,000'], ['3.844', '3,844']],
+      ['20', ['2.000', '2,000'], ['221.684', '221,684']],
+    ] },
+  { k: 'p', t: ['Đến cấp 5 hai đường gần như trùng nhau, nên chỉ thử vài cấp đầu sẽ không thấy sự khác biệt. Tới cấp 20 thì một bên gấp hơn trăm lần bên kia. Luôn kéo công thức tới cấp cuối trong bảng tính trước khi đưa vào game.', 'At level 5 they almost match, so testing early levels hides the difference. At level 20 one is over a hundred times the other. Always extend a formula to the last level in a spreadsheet before shipping it.'] },
+  { k: 'ma', n: 'bang-tinh', l: [
+      'A2: 1          B2: =100*A2     C2: =ROUND(100*1.5^(A2-1), 0)',
+      'A3: =A2+1      B3: =100*A3     C3: =ROUND(100*1.5^(A3-1), 0)',
+      '# Kéo hàng 3 xuống hàng 21, rồi Insert → Chart để nhìn hai đường',
+    ] },
+  { k: 'h', t: ['Khắc chế vòng tròn, có con số', 'Rock-paper-scissors with numbers'] },
+  { k: 'p', t: ['Kiếm thắng cung, cung thắng giáo, giáo thắng kiếm. Nếu bên khắc chế thắng 100%, trận đấu quyết định từ lúc chọn quân. Cho bên khắc chế lợi khoảng 60 đến 70% thì người chơi giỏi vẫn lật được. Con số đúng phải tìm bằng chơi thử.', 'Sword beats bow, bow beats spear, spear beats sword. If counters win 100% of the time, the match ends at army selection. Give the counter roughly a 60 to 70% edge and skill can still flip it. The right figure comes from playtests.'] },
   { k: 'lam', h: ['Thực hành: bảng cân bằng đầu tiên', 'Practice: a first balance sheet'], steps: [['Mở Google Sheets, tạo 4 vũ khí với sát thương, tốc độ, giá.', 'In Google Sheets create 4 weapons with damage, speed and price.'], ['Thêm cột DPS và cột TTK với 3 loại địch: 50, 120, 300 máu.', 'Add DPS and TTK columns for 3 enemies: 50, 120 and 300 HP.'], ['Tìm vũ khí nào không bao giờ là tốt nhất, rồi cho nó một lý do để tồn tại.', 'Find the weapon that is never best and give it a reason to exist.']] },
 ];
 export default lecture;

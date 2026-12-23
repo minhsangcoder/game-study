@@ -11,6 +11,9 @@ Web tự học nhiều môn, chạy trên điện thoại và máy tính. Mỗi 
 
 Bốn môn sau chỉ có tiếng Việt. Lộ trình 8 tuần nằm ở trang Môn học (`src/content/lo-trinh.ts`).
 
+## Công cụ format tài liệu
+Mục **Công cụ** có 11 mẫu: GDD, đặc tả tính năng, đề xuất, thiết kế màn, báo cáo chơi thử, báo lỗi, ca kiểm thử, API, README, báo cáo dữ liệu, báo cáo sự cố. Tải lên Word, PDF, Excel, CSV, TXT, Markdown, JSON hoặc HTML, công cụ xếp nội dung vào từng mục, chỉ ra mục còn thiếu, rồi xuất Word, PDF, Markdown hoặc chép sang Google Docs. File chỉ được đọc trên máy của bạn.
+
 ## Chạy và build
 ```bash
 npm install
@@ -24,6 +27,9 @@ npm run build    # xuất ra dist/
 1. Tạo `src/content/<mon>/bai/<ma-bai>.ts` (chép một bài có sẵn làm mẫu, ví dụ `web-backend/bai/http.ts`).
 2. Thêm một dòng `{ id, title, sub }` vào chương phù hợp trong `src/content/<mon>/index.ts`.
 3. Chạy `npm run check`.
+
+## Thêm một mẫu tài liệu
+Chép một file trong `src/mau/`, sửa phần đầu và các mục, rồi chạy `npm run check`. Muốn hiện trong bài thì thêm khối `{ k: 'mau', id: '<tên file>' }`.
 
 ## Thêm một môn
 Tạo thư mục `src/content/<ma-mon>/` có `index.ts` và `bai/` như trên. Web tự nhận môn mới, không phải sửa chỗ nào khác. Nhờ AI làm thì bảo nó đọc `CLAUDE.md` trước.

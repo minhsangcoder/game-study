@@ -60,6 +60,24 @@ const unit: Unit = {
       'Nhầm 401 và 403, frontend không biết nên chuyển trang đăng nhập hay báo "không có quyền".',
       'Đổi DNS xong thấy chưa ăn: chờ hết TTL hoặc xoá cache DNS.',
     ] },
+    { k: 'h', t: 'Tự soi từng chặng bằng lệnh' },
+    { k: 'ma', n: 'soi-mang.sh', l: [
+      'dig +short shop.example            # DNS trả về IP nào?',
+      'dig +short MX shop.example         # thư gửi tới tên miền này đi đâu?',
+      'nc -vz shop.example 443            # cổng 443 có mở không?',
+      'curl -v https://shop.example/ 2>&1 | grep -E \'Connected|SSL|HTTP/\'',
+      'traceroute shop.example            # gói tin đi qua những đâu',
+    ] },
+    { k: 'p', t: 'Đi theo thứ tự từ dưới lên: có IP chưa, cổng mở chưa, chứng chỉ ổn chưa, HTTP trả gì. Chặng nào hỏng trước thì sửa chặng đó, khỏi đoán.' },
+    { k: 'bang', head: ['Triệu chứng', 'Chặng hỏng', 'Hay do'], rows: [
+      ['`Could not resolve host`', 'DNS', 'Sai bản ghi, hoặc vừa đổi nên chưa lan hết'],
+      ['`Connection refused`', 'Cổng', 'App chưa chạy, hoặc chỉ nghe ở 127.0.0.1'],
+      ['`Connection timed out`', 'Đường đi', 'Tường lửa bỏ gói tin'],
+      ['`certificate has expired`', 'TLS', 'Chưa tự gia hạn chứng chỉ'],
+      ['`502 Bad Gateway`', 'HTTP', 'Nginx sống, app phía sau chết'],
+    ] },
+    { k: 'h', t: 'Ví dụ: đổi máy chủ mà khách không thấy gián đoạn' },
+    { k: 'list', num: true, items: ['Hai ngày trước: hạ TTL của bản ghi A từ 86400 xuống 300 giây.', 'Chờ hết TTL cũ, tức một ngày, để mọi nơi biết TTL mới.', 'Dựng máy mới, thử bằng `curl --resolve shop.example:443:203.0.113.9 https://shop.example/`.', 'Đổi bản ghi A. Trong khoảng 5 phút, đa số khách sang máy mới. Giữ máy cũ chạy thêm vài ngày.', 'Ổn rồi thì nâng TTL lên lại.'] },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Dễ:** Mở DevTools ở một web bạn đang làm, chụp màn hình tab Timing của request chậm nhất và giải thích từng giai đoạn.',
       '**Vừa:** Dùng `curl -v` gọi một API công khai, chỉ ra: dòng TLS handshake, header request, mã trạng thái, header Cache-Control.',
@@ -91,6 +109,7 @@ const unit: Unit = {
     { h: 'TCP và UDP', tag: 'Vận chuyển', p: 'TCP đủ và đúng thứ tự, hợp với web. UDP nhanh nhưng có thể mất gói, hợp với game bắn súng và gọi thoại.' },
     { h: 'Cookie an toàn', tag: 'Header', p: '`HttpOnly` để JavaScript không đọc được, `Secure` để chỉ đi qua HTTPS, `SameSite=Lax` để đỡ bị trang khác lợi dụng.' },
     { h: 'Preflight', tag: 'CORS', p: 'Trước request có JSON hay Authorization từ domain khác, trình duyệt gửi `OPTIONS` để hỏi server có cho phép không.' },
+    { h: 'Refused khác timed out', tag: 'Gỡ lỗi', p: 'Refused: tới được máy nhưng không ai nghe ở cổng đó. Timed out: gói tin không có hồi âm, thường do tường lửa.' },
   ],
   ex: [
     { t: 'mc', q: 'Bản ghi DNS nào trỏ tên miền tới một địa chỉ IPv4?', o: ['A', 'CNAME', 'TXT', 'MX'], a: 0, e: 'CNAME trỏ tới một tên miền khác, còn A trỏ thẳng tới IPv4.' },
@@ -98,6 +117,12 @@ const unit: Unit = {
     { t: 'fill', q: 'Điền để trình duyệt không lưu lại dữ liệu nhân sự:', doc: { n: 'response', l: ['HTTP/1.1 200 OK', 'Cache-Control: ___'] }, o: ['no-store', 'immutable', 'public', 'max-age=31536000'], a: 0, e: 'no-store nghĩa là không được giữ bản sao nào.' },
     { t: 'order', q: 'Sắp xếp điều xảy ra khi mở một trang HTTPS:', items: ['DNS tìm địa chỉ IP', 'TCP bắt tay', 'TLS thống nhất khóa mã hóa', 'Gửi request HTTP', 'Trình duyệt vẽ trang'], e: 'Phải biết địa chỉ, nối được, mã hóa xong thì mới nói chuyện.' },
     { t: 'mc', q: 'Web trả 502 qua Nginx. Khả năng cao nhất?', o: ['App đứng sau Nginx đã chết hoặc không trả lời', 'Khách gõ sai mật khẩu', 'Ảnh quá nặng', 'Hết pin'], a: 0, e: 'Nginx vẫn sống nên mới trả được 502. Hãy xem log của app.' },
+    { t: 'mc', q: '`Connection refused` khác `timed out` thế nào?', o: ['Refused là tới nơi nhưng không ai nghe cổng, timed out là không có hồi âm', 'Giống nhau', 'Refused do DNS', 'Timed out do sai mật khẩu'], a: 0, e: 'Refused: xem app có chạy không. Timed out: xem tường lửa.' },
+    { t: 'mc', q: 'Vì sao hạ TTL trước khi đổi máy chủ?', o: ['Để web nhanh hơn', 'Để bản ghi cũ bị quên nhanh, khách sang máy mới sớm', 'Để chứng chỉ còn hạn', 'Để giấu IP'], a: 1, e: 'TTL là số giây nơi khác được phép nhớ câu trả lời DNS.' },
+    { t: 'mc', q: 'App chạy trong máy chủ gọi được, từ ngoài thì refused. Khả năng cao?', o: ['DNS sai', 'Hết RAM', 'App chỉ nghe ở 127.0.0.1', 'Sai mật khẩu'], a: 2, e: 'Nghe ở `127.0.0.1` thì chỉ máy đó gọi được. Thường thì để vậy và cho Nginx đứng trước.' },
+    { t: 'mc', q: 'Địa chỉ nào là mạng nội bộ?', o: ['8.8.8.8', '1.1.1.1', '203.0.113.9', '192.168.1.20'], a: 3, e: 'Các dải riêng: 10.x, 172.16 đến 172.31 và 192.168.x.' },
+    { t: 'mc', q: 'CORS lỗi, nhưng gọi bằng curl thì được. Vì sao?', o: ['CORS là luật của trình duyệt, curl không áp dụng', 'curl có quyền admin', 'Máy chủ thích curl', 'curl dùng HTTP/3'], a: 0, e: 'CORS không bảo vệ API khỏi kẻ xấu. Bạn vẫn cần xác thực.' },
+    { t: 'order', q: 'Tìm lỗi khi web không vào được:', items: ['DNS có trả về IP không', 'Cổng 443 có mở không', 'Chứng chỉ còn hạn không', 'HTTP trả mã gì', 'Xem log của app'], e: 'Đi từ chặng thấp lên chặng cao.' },
   ],
 };
 export default unit;

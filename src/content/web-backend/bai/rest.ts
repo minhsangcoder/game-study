@@ -27,6 +27,26 @@ const unit: Unit = {
     { k: 'h', t: 'Đổi API mà không làm gãy app cũ' },
     { k: 'p', t: '**Thêm** một trường mới thì an toàn. **Đổi tên, đổi kiểu hoặc xóa** trường sẽ làm hỏng app đang chạy. Khi buộc phải đổi: thêm trường mới, cho hai trường sống song song, chờ mọi nơi chuyển xong rồi mới bỏ trường cũ.' },
     { k: 'hoi', q: 'Bạn cần đổi `phone` (một số) thành `phones` (nhiều số). Cách an toàn nhất?', o: ['Đổi tên trường ngay trong đêm', 'Trả cả hai trường một thời gian, rồi mới bỏ `phone`', 'Đổi `phone` thành mảng'], a: 1, e: 'App cũ vẫn đọc được `phone`, còn app mới dùng `phones`. Không ai bị gãy giữa chừng.' },
+    { k: 'h', t: 'Cả một API đặt trong một bảng' },
+    { k: 'p', t: 'Trước khi viết code, hãy làm bảng này cho mỗi tài nguyên. Bảng cho hiệu sách:' },
+    { k: 'bang', head: ['Request', 'Ai gọi được', 'Thành công', 'Lỗi có thể gặp'], rows: [
+      ['`GET /books?q=mèo&limit=20`', 'Mọi người', '200', '422 limit quá 100'],
+      ['`POST /orders`', 'Khách', '201', '409 hết sách, 422 sai số lượng'],
+      ['`GET /orders/1042`', 'Chủ đơn, nhân viên', '200', '404'],
+      ['`POST /orders/1042/cancel`', 'Chủ đơn, nhân viên', '200', '409 đơn đã giao'],
+    ] },
+    { k: 'p', t: 'Khách xem đơn của người khác thì trả **404**, không trả 403. Trả 403 là vô tình xác nhận đơn 1042 có tồn tại.' },
+    { k: 'mau', id: 'api' },
+    { k: 'h', t: 'Con trỏ phân trang hoạt động ra sao?' },
+    { k: 'p', t: 'Con trỏ chỉ là “dòng cuối bạn đã thấy”, được mã hóa lại cho gọn. Phải kèm `id` để không bỏ sót hai đơn tạo cùng một thời điểm.' },
+    { k: 'ma', n: 'trang-sau.sql', l: [
+      '-- con trỏ giải ra: created_at = \'2026-12-23 09:15\', id = 1042',
+      'SELECT id, total, created_at',
+      'FROM orders',
+      'WHERE (created_at, id) < (\'2026-12-23 09:15\', 1042)',
+      'ORDER BY created_at DESC, id DESC',
+      'LIMIT 21;   -- lấy dư 1 dòng để biết còn trang sau không',
+    ] },
     { k: 'lam', h: 'Thực hành: API cho hiệu sách', steps: ['Liệt kê 4 tài nguyên của một hiệu sách, ví dụ sản phẩm, đơn hàng.', 'Viết bảng 8 request như bảng ở trên, có mã trả về.', 'Với mỗi request ghi ai được gọi: khách, nhân viên hay chủ.', 'Đánh dấu danh sách nào cần phân trang.'] },
   ],
   notes: [
@@ -34,6 +54,7 @@ const unit: Unit = {
     { h: 'Hai kiểu phân trang', tag: 'Danh sách', p: 'Số trang: dễ, nhảy trang được. Con trỏ: nhanh, ổn định khi dữ liệu thay đổi liên tục.' },
     { h: 'Lỗi tốt có 3 phần', tag: 'Báo lỗi', p: 'Mã HTTP đúng, mã lỗi để máy đọc, và câu dễ hiểu để người đọc.', tip: 'Đừng bao giờ trả 200 cho một việc thất bại.' },
     { h: 'Thay đổi an toàn', tag: 'Về sau', p: 'Thêm thì được. Đổi tên, đổi kiểu, xóa thì phải cho hai bản sống song song một thời gian.' },
+    { h: 'Bảng trước, code sau', tag: 'Thiết kế', p: 'Mỗi request ghi: ai gọi được, mã khi thành công, các lỗi có thể gặp. Bảng này gần như là tài liệu API.' },
   ],
   ex: [
     { t: 'mc', q: 'Đường dẫn nào đúng tinh thần REST để xóa nhân viên 7?', o: ['DELETE /employees/7', 'GET /employees/delete/7', 'POST /deleteEmployee', 'DELETE /employees'], a: 0, e: 'Danh từ và mã nằm ở đường dẫn, hành động nằm ở phương thức.' },
@@ -41,6 +62,12 @@ const unit: Unit = {
     { t: 'fill', q: 'Điền phương thức để sửa riêng số điện thoại:', doc: { n: 'request', l: ['___ /employees/7', '{ "phone": "0900000000" }'] }, o: ['PATCH', 'GET', 'DELETE', 'HEAD'], a: 0, e: 'PATCH sửa một phần. PUT thì phải gửi toàn bộ hồ sơ.' },
     { t: 'mc', q: 'Vì sao không nên trả 200 khi lưu thất bại?', o: ['Người gọi và công cụ giám sát tưởng là thành công', 'Vì 200 chậm hơn', 'Vì trình duyệt cấm', 'Không có lý do'], a: 0, e: 'Mã trạng thái là thứ đầu tiên code và công cụ giám sát nhìn vào.' },
     { t: 'order', q: 'Sắp xếp các bước đổi tên một trường mà không gãy app cũ:', items: ['Thêm trường mới, vẫn giữ trường cũ', 'Chuyển các app sang trường mới', 'Kiểm tra không còn ai dùng trường cũ', 'Xóa trường cũ'], e: 'Thêm trước, xóa sau cùng.' },
+    { t: 'mc', q: 'Khách A mở đơn của khách B. Vì sao nhiều API trả 404 thay vì 403?', o: ['Để không tiết lộ đơn đó có tồn tại', 'Vì 404 nhanh hơn', 'Vì 403 đã bị bỏ', 'Để dễ gỡ lỗi'], a: 0, e: '403 cho biết “có, nhưng không phải của bạn”.' },
+    { t: 'mc', q: 'Hủy đơn đã giao. Mã nào hợp?', o: ['200 OK', '409 Conflict', '500', '301'], a: 1, e: 'Yêu cầu đúng dạng nhưng xung đột với trạng thái hiện tại của đơn.' },
+    { t: 'mc', q: 'Vì sao lấy 21 dòng khi trang có 20?', o: ['Để bù dòng bị lỗi', 'Vì SQL đếm từ 0', 'Có dòng thứ 21 nghĩa là còn trang sau, khỏi đếm cả bảng', 'Để trang đẹp hơn'], a: 2, e: '`COUNT(*)` trên bảng lớn có thể chậm hơn chính câu lấy dữ liệu.' },
+    { t: 'mc', q: 'Lọc sách theo tác giả nên đặt ở đâu?', o: ['`POST /filterBooks`', '`GET /books/author/12/filter/true`', '`DELETE /books?author=12`', '`GET /books?author=12`'], a: 3, e: 'Điều kiện lọc, sắp xếp, tìm kiếm nằm ở phần sau dấu hỏi.' },
+    { t: 'fill', q: 'Điền đường dẫn để lấy các đánh giá của sách 12:', doc: { n: 'request', l: ['GET /books/12/___'] }, o: ['reviews', 'getReviews', 'review?list=true', 'REVIEWS_LIST'], a: 0, e: 'Danh từ số nhiều, nằm dưới tài nguyên cha.' },
+    { t: 'mc', q: 'API trả thêm trường `discount`. App cũ có hỏng không?', o: ['Chắc chắn hỏng', 'Không, nếu app bỏ qua trường lạ', 'Chỉ hỏng trên iPhone', 'Phải ra phiên bản v2 ngay'], a: 1, e: 'Vì vậy khi viết app, đừng báo lỗi chỉ vì có trường không quen.' },
   ],
 };
 export default unit;

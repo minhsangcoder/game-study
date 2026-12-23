@@ -27,6 +27,7 @@ const unit: Unit = {
       tag: ['Tư duy', 'Mindset'],
       p: ['Người chơi muốn an toàn cộng một chút mới. Clone để xem chỉ số của game gốc rồi cải thiện; chưa hiểu thì đừng đoán, đừng sáng tạo bừa.', 'Players want safety plus a bit of novelty. Clone to see the original\'s metrics, then improve; if you don\'t understand it yet, don\'t guess or invent blindly.'],
     },
+    { h: ['CTR và CPI', 'CTR and CPI'], tag: ['Đọc số', 'Reading data'], p: ['CTR = bấm ÷ xem. CPI = chi phí ÷ lượt cài. CPI thấp mà giữ chân thấp thì vẫn chưa ổn.', 'CTR = clicks ÷ views. CPI = cost ÷ installs. A low CPI with low retention is still a problem.'] },
   ],
   ex: [
     {
@@ -75,6 +76,12 @@ const unit: Unit = {
       a: 0,
       e: ['Chưa hiểu thì đừng đoán.', 'Don\'t guess before you understand.'],
     },
+    { t: 'mc', q: ['“Bạn là quả táo né con rắn” dùng chữ nào của SCAMPER?', '“You are the apple dodging the snake” uses which letter?'], o: [['R, đảo ngược', 'R, Reverse'], ['S, thay thế', 'S, Substitute'], ['E, bỏ bớt', 'E, Eliminate'], ['C, kết hợp', 'C, Combine']], a: 0, e: ['Đổi vai người đuổi và người bị đuổi.', 'Hunter and hunted swap roles.'] },
+    { t: 'mc', q: ['50.000 lượt xem, 1.000 lượt bấm. CTR là?', '50,000 views, 1,000 clicks. CTR is…'], o: ['5%', '2%', ['0,5%', '0.5%'], '20%'], a: 1, e: ['1.000 ÷ 50.000 = 0,02.', '1,000 ÷ 50,000 = 0.02.'] },
+    { t: 'mc', q: ['Chi 600.000 đ, được 150 lượt cài. CPI là?', '600,000 đ spent, 150 installs. CPI is…'], o: [['6.000 đ', '6,000 đ'], '400 đ', ['4.000 đ', '4,000 đ'], ['9.000 đ', '9,000 đ']], a: 2, e: ['600.000 ÷ 150 = 4.000.', '600,000 ÷ 150 = 4,000.'] },
+    { t: 'mc', q: ['Video có cảnh không hề có trong game, CPI rất thấp. Rủi ro là gì?', 'A video shows scenes not in the game and CPI is very low. The risk?'], o: [['Không có rủi ro', 'None'], ['CPI sẽ âm', 'CPI turns negative'], ['Game chạy chậm', 'The game slows'], ['Người cài thất vọng, xóa ngay, và nền tảng có thể phạt quảng cáo sai sự thật', 'Disappointed players uninstall, and platforms may penalise misleading ads']], a: 3, e: ['Quảng cáo là lời hứa đầu tiên của game.', 'An ad is the game’s first promise.'] },
+    { t: 'mc', q: ['Động não ra 7 ý thì 5 ý dở. Đánh giá?', '5 of 7 brainstorm ideas are bad. Your view?'], o: [['Bình thường, số lượng trước rồi mới lọc', 'Normal: quantity first, then filter'], ['Phương pháp hỏng', 'The method failed'], ['Bạn không có khiếu', 'You lack talent'], ['Nên dừng lại', 'Stop']], a: 0, e: ['Vừa nghĩ vừa chê thì không ra được ý thứ sáu.', 'Judge while generating and you never reach idea six.'] },
+    { t: 'order', q: ['Từ ý tưởng tới quyết định làm:', 'From idea to go decision:'], items: [['Ra nhiều ý bằng SCAMPER', 'Generate with SCAMPER'], ['Chọn 2 ý, thử bằng giấy', 'Paper-test 2'], ['Làm bản chơi được 3 màn', 'Build 3 playable levels'], ['Quay video, chạy thử quảng cáo nhỏ', 'Record a video, run a small ad test'], ['Xem CPI và giữ chân rồi quyết', 'Decide on CPI and retention']], e: ['Mỗi bước đắt hơn bước trước, nên lọc sớm thì đỡ tốn.', 'Each step costs more than the last, so filter early.'] },
   ],
 };
 export default unit;

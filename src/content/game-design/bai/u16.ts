@@ -47,6 +47,7 @@ const unit: Unit = {
       tag: ['Chỉ số', 'Metrics'],
       p: ['Retention (D1, D7, D30), độ khó, tỉ lệ thắng, tần suất chọn (pick rate), tiến độ người chơi qua từng màn. Với thứ khó đo như “vui”, dùng chỉ số gián tiếp: thời lượng phiên, tỉ lệ chơi lại sau khi thua, tỉ lệ bỏ giữa chừng.', 'Retention (D1, D7, D30), difficulty, win rate, pick rate, player progress per level. For hard-to-measure things like “fun”, use proxies: session length, replay-after-loss rate, quit rate.'],
     },
+    { h: ['Trả lời bằng 3 mảnh', 'Answer in 3 parts'], tag: ['Phỏng vấn', 'Interview'], p: ['Định nghĩa ngắn, ví dụ cụ thể, việc mình đã làm. Khoảng 40 giây.', 'Short definition, concrete example, something you did. About 40 seconds.'] },
   ],
   ex: [
     {
@@ -113,6 +114,12 @@ const unit: Unit = {
       ],
       e: ['Khu mới lại dẫn về đánh quái, vòng lặp khép kín.', 'The new zone leads back to fighting, closing the loop.'],
     },
+    { t: 'mc', q: ['Câu trả lời phỏng vấn nào mạnh nhất về playtest?', 'Which interview answer about playtesting is strongest?'], o: [['“Em cho 6 người chơi, 4 người kẹt ở màn 3 nên em bỏ hiệu ứng nhấp nháy, vòng sau chỉ 1 người kẹt”', '“6 people tried it, 4 got stuck on level 3, I removed a blinking effect, and next round only 1 did”'], ['“Playtest rất quan trọng”', '“Playtesting is vital”'], ['“Em luôn lắng nghe người chơi”', '“I always listen to players”'], ['“Em chưa cần vì game dễ”', '“Not needed, the game is easy”']], a: 0, e: ['Có con số, hành động và kết quả.', 'It has numbers, an action and a result.'] },
+    { t: 'mc', q: ['Portfolio có 1 game nhỏ chơi được và 5 bản ý tưởng dở dang. Nên đặt gì lên đầu?', 'You have 1 small finished game and 5 unfinished ideas. What goes first?'], o: [['Ý tưởng lớn nhất', 'The biggest idea'], ['Game nhỏ đã xong', 'The finished small game'], ['Cả 6 ngang nhau', 'All equally'], ['Không đưa gì', 'Nothing']], a: 1, e: ['Làm xong một thứ nhỏ hiếm hơn có một ý tưởng lớn.', 'Finishing something small is rarer than a big idea.'] },
+    { t: 'mc', q: ['Người phỏng vấn hỏi về công cụ bạn chưa dùng. Trả lời thế nào?', 'You are asked about a tool you have not used. You say…'], o: [['“Em dùng thành thạo”', '“I am an expert”'], ['Im lặng', 'Silence'], ['“Em chưa dùng, nhưng đã dùng công cụ tương tự và cách em học là…”', '“I have not used it, but I used a similar one, and here is how I learn…”'], ['“Công cụ đó không quan trọng”', '“That tool does not matter”']], a: 2, e: ['Nói dối về công cụ lộ ngay ở câu hỏi thứ hai.', 'A lie about tools collapses at the second question.'] },
+    { t: 'mc', q: ['Bảng cân bằng trong portfolio nên có gì để ghi điểm?', 'What makes a balance sheet impressive?'], o: [['Thật nhiều màu', 'Many colours'], ['Chỉ số cuối cùng', 'Only final numbers'], ['Ảnh chụp mờ', 'A blurry screenshot'], ['Công thức, biểu đồ và lý do chọn con số', 'Formulas, a chart and reasons for the numbers']], a: 3, e: ['Người xem muốn thấy cách bạn nghĩ, không chỉ kết quả.', 'Reviewers want your thinking, not only the result.'] },
+    { t: 'mc', q: ['Vì sao kể về một thất bại lại có thể ghi điểm?', 'Why can a failure story score points?'], o: [['Nó cho thấy bạn nhận ra vấn đề và biết đổi cách làm', 'It shows you noticed a problem and adapted'], ['Người ta thích chuyện buồn', 'People like sad stories'], ['Nó kéo dài thời gian', 'It fills time'], ['Không bao giờ ghi điểm', 'It never does']], a: 0, e: ['Cần kết bằng điều bạn làm khác đi ở lần sau.', 'End with what you did differently next time.'] },
+    { t: 'fill', q: ['Hoàn thành công thức trả lời:', 'Complete the answer formula:'], doc: { n: 'tra-loi.md', l: [['Định nghĩa ngắn', 'Short definition'], '___'] }, o: [['ví dụ cụ thể', 'a concrete example'], ['lời khen công ty', 'praise for the company'], ['một thuật ngữ khó hơn', 'a harder term'], ['xin lỗi trước', 'an apology']], a: 0, e: ['Ví dụ chứng minh bạn hiểu, định nghĩa thì ai cũng thuộc được.', 'An example proves understanding; anyone can memorise a definition.'] },
   ],
 };
 export default unit;

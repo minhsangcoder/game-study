@@ -28,6 +28,7 @@ const unit: Unit = {
       tag: ['Thuyết trình', 'Pitch'],
       p: ['2–4 slide, 3 phút nói về: đội, ý tưởng game, MVP dự kiến cho mốc đầu; 1 phút hỏi đáp.', '2–4 slides, 3 minutes on: the team, the game idea, the planned MVP for the first milestone; 1 minute Q&A.'],
     },
+    { h: ['Cắt bằng con số', 'Cut with numbers'], tag: ['Phạm vi', 'Scope'], p: ['Ước lượng giờ từng việc, so với giờ có thật, chừa khoảng một phần ba cho sửa lỗi và việc quên tính.', 'Estimate each task, compare with real hours, and keep about a third for bugs and forgotten work.'], tip: ['Một phần ba là kinh nghiệm làm việc, hãy chỉnh theo lịch sử của chính bạn.', 'A third is a rule of thumb; adjust it to your own history.'] },
   ],
   ex: [
     {
@@ -89,6 +90,12 @@ const unit: Unit = {
       ],
       e: ['Từ tổng quan đến việc cụ thể.', 'From overview to concrete tasks.'],
     },
+    { t: 'mc', q: ['Bạn có 40 giờ. Các việc cộng lại 38 giờ. Vì sao vẫn nên cắt bớt?', 'You have 40 hours and tasks add up to 38. Why still cut?'], o: [['Chưa có giờ cho lỗi và việc quên tính', 'There is no time for bugs and forgotten work'], ['Để nghỉ sớm', 'To finish early'], ['Vì 38 là số chẵn', 'Because 38 is even'], ['Không nên cắt', 'You should not']], a: 0, e: ['Ước lượng ban đầu thường thiếu, vì ta chỉ đếm việc mình nhớ ra.', 'First estimates run short because we only count what we remember.'] },
+    { t: 'mc', q: ['Đâu là câu hỏi tốt cho một MVP?', 'Which is a good MVP question?'], o: [['Game có thành công không?', 'Will the game succeed?'], ['Người chơi có tự muốn thử thêm một lần lai nữa không?', 'Do players want to try one more crossing unprompted?'], ['Đồ họa có đẹp không?', 'Is the art pretty?'], ['Nên đặt tên game là gì?', 'What should we call it?']], a: 1, e: ['Câu hỏi tốt trả lời được bằng quan sát trong một buổi.', 'A good question can be answered by watching one session.'] },
+    { t: 'mc', q: ['Theo MoSCoW, “sổ sưu tập có tranh vẽ riêng từng loài” ở bản đầu thuộc nhóm nào?', 'In MoSCoW, “a book with unique art per species” in version one is…'], o: [['Must, bắt buộc', 'Must'], ['Không thuộc nhóm nào', 'None'], ['Could, có thì tốt', 'Could, nice to have'], ['Lỗi thiết kế', 'A design bug']], a: 2, e: ['Lõi vẫn chạy với sổ chỉ có chữ, nên tranh là phần thêm.', 'The core works with a text-only book, so art is an extra.'] },
+    { t: 'order', q: ['Sắp xếp cách đi từ canvas tới bản thử:', 'Order the path from canvas to prototype:'], items: [['Trả lời 6 câu hỏi', 'Answer the 6 questions'], ['Tìm câu hỏi rủi ro nhất', 'Find the riskiest question'], ['Chọn ít việc nhất để trả lời nó', 'Pick the least work that answers it'], ['Ước lượng giờ rồi cắt', 'Estimate hours and cut'], ['Làm và cho người khác chơi', 'Build it and let others play']], e: ['Rủi ro đi trước, tính năng đi sau.', 'Risk first, features later.'] },
+    { t: 'mc', q: ['Người chơi thử MVP nói “đồ họa xấu quá”. Nên làm gì?', 'An MVP tester says “the art is ugly”. What do you do?'], o: [['Cảm ơn, ghi lại, và nhìn xem họ có hiểu và muốn chơi tiếp không', 'Thank them, note it, and watch if they understand and keep playing'], ['Thuê họa sĩ ngay', 'Hire an artist now'], ['Bỏ ý tưởng', 'Drop the idea'], ['Giải thích rằng họ sai', 'Explain they are wrong']], a: 0, e: ['MVP này hỏi về luật lai, không hỏi về hình.', 'This MVP asks about crossing rules, not looks.'] },
+    { t: 'mc', q: ['Pitch 3 phút, bạn nên để dành bao lâu cho hình ảnh hoặc bản chơi được?', 'In a 3-minute pitch, what earns the most time?'], o: [['Giới thiệu bản thân 2 phút', 'Two minutes on yourself'], ['Cho xem lối chơi càng sớm càng tốt, chiếm phần lớn thời gian', 'Show the gameplay early and for most of it'], ['Đọc hết slide', 'Read every slide'], ['Bảng doanh thu', 'The revenue table']], a: 1, e: ['Người nghe tin điều họ thấy chuyển động hơn điều được kể.', 'People trust what they see moving over what they are told.'] },
   ],
 };
 export default unit;

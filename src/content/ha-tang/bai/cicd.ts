@@ -60,6 +60,13 @@ const unit: Unit = {
       '**Rollback** phải nhanh hơn sửa lỗi: biết cách quay về bản trước trong 1 phút.',
     ] },
     { k: 'hoi', q: 'Bản mới vừa lên thì lỗi nặng, khách đang dùng. Làm gì trước?', o: ['Quay về bản trước, rồi mới tìm nguyên nhân', 'Ngồi sửa trực tiếp trên server', 'Chờ khách phản ánh thêm'], a: 0, e: 'Rollback mất một phút, còn tìm và sửa lỗi thì không biết mất bao lâu.' },
+    { k: 'h', t: 'Đọc một pipeline hỏng' },
+    { k: 'p', t: 'Pipeline đỏ. Đi theo thứ tự này, thường mất dưới 5 phút:' },
+    { k: 'list', num: true, items: ['Mở job đỏ, cuộn tới dòng lỗi **đầu tiên**. Các lỗi sau thường chỉ là hậu quả.', 'Máy mình có lỗi không? Chạy đúng lệnh đó sau `npm ci`, không phải `npm install`.', 'Chỉ CI lỗi thì so: phiên bản Node, biến môi trường, múi giờ, chữ hoa chữ thường trong tên file.', 'Lúc được lúc không thì là kiểm thử chập chờn. Tìm nguyên nhân, đừng chỉ bấm chạy lại.'] },
+    { k: 'vd', h: 'Lỗi chỉ có trên CI', t: ['`import Button from \'./button\'`, còn file tên là `Button.tsx`. Trên Windows và macOS thường vẫn chạy, vì hệ thống file không phân biệt hoa thường. CI chạy Linux nên báo không tìm thấy file.', 'Sửa import cho khớp. Bật `forceConsistentCasingInFileNames` trong tsconfig để bắt lỗi này ngay trên máy.'] },
+    { k: 'h', t: 'Quay lui nhanh hơn sửa gấp' },
+    { k: 'p', t: 'Bản mới lỗi lúc 17:30. Hai lựa chọn: sửa gấp rồi đẩy, hoặc quay về bản trước. Quay về mất 2 phút và chắc chắn, vì bản đó đã chạy ổn. Muốn quay về được thì cần:' },
+    { k: 'list', items: ['Mỗi bản có mã riêng, ví dụ image gắn mã commit, không chỉ `latest`.', 'Đổi database theo hai bước: thêm cột mới trước, xóa cột cũ ở bản sau. Nhờ vậy bản code cũ vẫn chạy được với database mới.', 'Thử quay lui ít nhất một lần khi không có sự cố.'] },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Vừa:** Thêm workflow CI ở trên cho một repo của bạn (phần Python thì dùng `actions/setup-python` + pytest). Bật branch protection.',
       '**Khó:** Thêm job build Docker image và đẩy lên GitHub Container Registry (ghcr.io) với tag là commit SHA, rồi deploy tự động lên Render/Fly.io.',
@@ -70,6 +77,7 @@ const unit: Unit = {
     { h: 'Người gác cổng', tag: 'Branch protection', p: 'Bắt buộc CI xanh mới được merge vào `main`. Càng nhiều AI agent sửa code càng cần.' },
     { h: 'Canary và feature flag', tag: 'Phát hành', p: 'Canary: cho một phần nhỏ người dùng thử trước. Feature flag: code đã lên nhưng tính năng còn tắt.' },
     { h: 'Bí mật trong CI', tag: 'An toàn', p: 'Để trong GitHub Secrets, không viết vào file workflow, không in ra log.' },
+    { h: 'Quay lui trước, tìm hiểu sau', tag: 'Sự cố', p: 'Khách cần web chạy lại ngay. Quay về bản trước rồi mới bình tĩnh tìm nguyên nhân.' },
   ],
   ex: [
     { t: 'fill', q: 'Điền để job deploy chỉ chạy khi job test qua:', doc: { n: 'ci.yml', l: ['deploy:', '  ___: test'] }, o: ['needs', 'runs-on', 'uses', 'env'], a: 0, e: 'needs tạo quan hệ phụ thuộc. Test đỏ thì deploy không chạy.' },
@@ -77,6 +85,12 @@ const unit: Unit = {
     { t: 'mc', q: 'Muốn 5% người dùng thử bản mới trước. Đó là chiến lược gì?', o: ['Canary', 'Blue-green', 'Rollback', 'Lint'], a: 0, e: 'Blue-green thì chuyển cả công tắc từ môi trường này sang môi trường kia.' },
     { t: 'mc', q: 'npm ci khác npm install ở điểm nào hợp với CI?', o: ['Cài đúng theo file lock', 'Cài nhanh vì bỏ thư viện', 'Tự nâng cấp bản mới', 'Không cần mạng'], a: 0, e: 'Lần nào cũng ra cùng một bộ thư viện, nên kết quả lặp lại được.' },
     { t: 'order', q: 'Sắp xếp một pipeline CI/CD:', items: ['Cài thư viện', 'Lint và kiểm tra kiểu', 'Chạy test', 'Build', 'Deploy'], e: 'Kiểm tra rẻ chạy trước để báo lỗi sớm.' },
+    { t: 'mc', q: 'Import `./button` chạy trên máy bạn nhưng CI báo không thấy file `Button.tsx`. Vì sao?', o: ['Linux phân biệt chữ hoa chữ thường trong tên file', 'CI thiếu RAM', 'Chưa đăng nhập', 'TypeScript cũ'], a: 0, e: 'Sửa import cho đúng tên file.' },
+    { t: 'mc', q: 'Log CI có 40 lỗi. Nên đọc lỗi nào trước?', o: ['Lỗi cuối cùng', 'Lỗi đầu tiên', 'Lỗi dài nhất', 'Chọn ngẫu nhiên'], a: 1, e: 'Một file không biên dịch được kéo theo hàng chục lỗi khác.' },
+    { t: 'mc', q: 'Bản mới làm hỏng thanh toán. Việc đầu tiên?', o: ['Họp tìm nguyên nhân', 'Viết lại tính năng', 'Quay về bản trước', 'Chờ khách báo thêm'], a: 2, e: 'Dừng thiệt hại trước, phân tích sau.' },
+    { t: 'mc', q: 'Bản mới cần đổi tên cột trong database. Làm sao để vẫn quay lui được?', o: ['Đổi tên thẳng', 'Xóa bảng', 'Tắt web cả ngày', 'Thêm cột mới, chạy song song, bản sau mới xóa cột cũ'], a: 3, e: 'Cách này gọi là mở rộng rồi thu hẹp (expand and contract).' },
+    { t: 'mc', q: 'Kiểm thử chập chờn, cứ chạy lại là xanh. Hậu quả lâu dài?', o: ['Mọi người quen bỏ qua màu đỏ, kể cả khi lỗi thật', 'CI nhanh hơn', 'Không có hậu quả', 'Code tốt hơn'], a: 0, e: 'Tín hiệu không đáng tin thì không còn ai nghe.' },
+    { t: 'fill', q: 'Điền để image có mã riêng cho từng commit:', doc: { n: 'deploy.yml', l: ['docker build -t shop:${{ ___ }} .'] }, o: ['github.sha', 'latest', 'secrets.TOKEN', 'runner.os'], a: 0, e: 'Mỗi commit một nhãn, quay lui là chọn lại nhãn cũ.' },
   ],
 };
 export default unit;

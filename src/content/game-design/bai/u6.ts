@@ -36,6 +36,7 @@ const unit: Unit = {
         ],
       },
     },
+    { h: ['3 câu hỏi cho quyết định', '3 questions for a decision'], tag: ['Kiểm tra', 'Check'], p: ['Có thông tin không, có cái giá không, kết quả có thấy được không.', 'Is there information, is there a cost, is the result visible.'] },
   ],
   ex: [
     {
@@ -78,6 +79,12 @@ const unit: Unit = {
       items: [['Hành động', 'Act'], ['Phản hồi / phần thưởng', 'Feedback / reward'], ['Tiến bộ', 'Progress'], ['Lặp lại', 'Repeat']],
       e: ['Hành động → phần thưởng → tiến bộ → lặp lại.', 'Act → reward → progress → repeat.'],
     },
+    { t: 'mc', q: ['Hai cánh cửa giống hệt nhau, chọn một. Vì sao đây chưa phải quyết định thú vị?', 'Two identical doors, pick one. Why is it not an interesting decision?'], o: [['Người chơi không có thông tin để cân nhắc', 'Players have nothing to weigh'], ['Có quá ít cửa', 'There are too few doors'], ['Cửa không đẹp', 'The doors are ugly'], ['Không có thời gian giới hạn', 'There is no time limit']], a: 0, e: ['Thêm tiếng thở hoặc ánh sáng là có thông tin để đoán.', 'Add breathing or light and there is something to reason about.'] },
+    { t: 'mc', q: ['Cờ caro cho mỗi người đúng 12 quân là đổi yếu tố nào?', 'Giving each player exactly 12 pieces changes which element?'], o: [['Người chơi', 'Players'], ['Tài nguyên', 'Resources'], ['Kết quả', 'Outcome'], ['Ranh giới', 'Boundaries']], a: 1, e: ['Quân trở thành thứ có hạn nên phải tính toán.', 'Pieces become scarce, so they must be budgeted.'] },
+    { t: 'mc', q: ['Vũ khí mới mạnh hơn, rẻ hơn, nhẹ hơn cây cũ. Vấn đề là gì?', 'A new weapon is stronger, cheaper and lighter. What is wrong?'], o: [['Quá đẹp', 'It is too pretty'], ['Quá nhiều thông tin', 'Too much information'], ['Không còn quyết định, ai cũng chọn nó', 'No decision remains; everyone picks it'], ['Không có vấn đề', 'Nothing']], a: 2, e: ['Một lựa chọn hơn mọi mặt thì xóa các lựa chọn còn lại.', 'An option better in every way erases the others.'] },
+    { t: 'mc', q: ['“Chơi có ý nghĩa” cần hành động của người chơi có kết quả thế nào?', '“Meaningful play” needs outcomes that are…'], o: [['Luôn có lợi', 'Always beneficial'], ['Luôn bất ngờ', 'Always surprising'], ['Ẩn đi để bí ẩn', 'Hidden for mystery'], ['Thấy được và gắn với toàn bộ trò chơi', 'Discernible and integrated into the larger game']], a: 3, e: ['Salen và Zimmerman dùng hai từ: discernable và integrated.', 'Salen and Zimmerman use the words discernable and integrated.'] },
+    { t: 'order', q: ['Làm một biến thể từ game cũ:', 'Make a variant of an old game:'], items: [['Liệt kê các yếu tố hình thức', 'List the formal elements'], ['Chọn đúng một yếu tố để đổi', 'Pick exactly one to change'], ['Chơi thử bằng giấy 3 ván', 'Play 3 rounds on paper'], ['Ghi hành vi mới xuất hiện', 'Note new behaviour'], ['Giữ, đổi tiếp hoặc bỏ', 'Keep, change again or drop']], e: ['Đổi hai thứ cùng lúc thì không biết thứ nào tạo ra khác biệt.', 'Change two things and you cannot tell which made the difference.'] },
+    { t: 'mc', q: ['Vòng lặp cốt lõi của game trồng trọt là gì?', 'What is the core loop of a farming game?'], o: [['Mở game, xem quảng cáo', 'Launch, watch an ad'], ['Trồng, chờ, thu hoạch, bán, mua hạt mới', 'Plant, wait, harvest, sell, buy seeds'], ['Màn 1, màn 2, màn 3', 'Level 1, 2, 3'], ['Đọc cốt truyện một lần', 'Read the story once']], a: 1, e: ['Vòng lặp là chuỗi việc lặp lại, bước cuối nuôi bước đầu.', 'A loop repeats, and its last step feeds the first.'] },
   ],
 };
 export default unit;

@@ -61,6 +61,24 @@ const unit: Unit = {
       'Secret có bị hard-code không?',
       'Thư viện có lỗ hổng đã biết không?',
     ] },
+    { k: 'h', t: 'Ba lỗi hay gặp, sửa ngay trong code' },
+    { k: 'ma', n: 'ssrf.js', l: [
+      '// Tính năng: dán link ảnh, máy chủ tải về giúp',
+      '// SAI: await fetch(req.body.url)  → kẻ xấu dán http://169.254.169.254/ để đọc khóa của máy chủ đám mây',
+      'const choPhep = new Set([\'images.shop.example\', \'cdn.shop.example\']);',
+      'const u = new URL(req.body.url);',
+      'if (u.protocol !== \'https:\' || !choPhep.has(u.hostname)) return res.sendStatus(422);',
+      'const r = await fetch(u, { redirect: \'error\', signal: AbortSignal.timeout(5000) });',
+    ] },
+    { k: 'p', t: '`redirect: \'error\'` cần thiết vì một địa chỉ được phép vẫn có thể chuyển hướng sang địa chỉ nội bộ.' },
+    { k: 'ma', n: 'duong-dan.js', l: [
+      '// SAI: fs.readFile(\'files/\' + ten)  → ten = \'../../etc/passwd\'',
+      'const goc = path.resolve(\'files\');',
+      'const file = path.resolve(goc, ten);',
+      'if (!file.startsWith(goc + path.sep)) return res.sendStatus(404);',
+    ] },
+    { k: 'h', t: 'Thư viện của người khác cũng là code của bạn' },
+    { k: 'list', items: ['Chạy `npm audit` trong CI. Đọc xem lỗi có chạm tới phần mình dùng không, đừng sửa mù.', 'Commit file khóa (`package-lock.json`) và cài bằng `npm ci`, để mọi máy dùng đúng một phiên bản.', 'Trước khi thêm gói mới: gõ đúng tên chưa, còn ai bảo trì không, có cần nó thật không? Tên gói gần giống tên nổi tiếng là một chiêu lừa quen thuộc.'] },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Dễ:** Chạy `npm audit` và bật Dependabot cho mọi repo của bạn.',
       '**Vừa:** Học xong 10 bài lab miễn phí đầu tiên ở PortSwigger Web Security Academy (SQL injection, XSS, Access control).',
@@ -72,6 +90,7 @@ const unit: Unit = {
     { h: 'Chống XSS', tag: 'Hiển thị', p: 'Dùng `textContent` hoặc để React tự thoát ký tự. Thêm Content-Security-Policy và cookie `HttpOnly` làm lớp sau.' },
     { h: 'Nhận file từ người lạ', tag: 'Upload', p: 'Giới hạn dung lượng, kiểm tra nội dung file, đổi tên thành UUID, để ngoài thư mục web, giới hạn thời gian xử lý.' },
     { h: 'SSRF', tag: 'Gọi URL hộ', p: 'Khi server tải một URL do người dùng đưa, họ có thể bắt nó gọi vào mạng nội bộ. Chặn IP nội bộ và chỉ cho domain trong danh sách.' },
+    { h: 'SSRF và đường dẫn', tag: 'Hai lỗi', p: 'Máy chủ tải link hộ thì chỉ cho tên miền đã liệt kê, chặn chuyển hướng. Mở file theo tên thì `resolve` rồi kiểm tra vẫn nằm trong thư mục gốc.' },
   ],
   ex: [
     { t: 'mc', q: 'Client game gửi “tôi vừa nhặt 9999 vàng” và server cộng luôn. Sai ở đâu?', o: ['Server tin dữ liệu từ client', 'Thiếu index', 'Dùng WebSocket', 'Quên nén ảnh'], a: 0, e: 'Server phải tự tính: có quái đó không, có đứng đủ gần không, rơi bao nhiêu.' },
@@ -79,6 +98,12 @@ const unit: Unit = {
     { t: 'fill', q: 'Điền cách gán an toàn:', doc: { n: 'chat.js', l: ['const dong = document.createElement("div");', 'dong.___ = tinNhan;'] }, o: ['textContent', 'innerHTML', 'outerHTML', 'onclick'], a: 0, e: 'textContent không chạy mã nằm trong tin nhắn.' },
     { t: 'mc', q: 'OWASP Top 10 bản 2025 xếp lỗi nào ở vị trí số một?', o: ['Broken Access Control', 'Injection', 'Cryptographic Failures', 'Mất mạng'], a: 0, e: 'Phân quyền sai vẫn đứng đầu như bản 2021.' },
     { t: 'order', q: 'Sắp xếp cách xử lý một file người dùng tải lên:', items: ['Kiểm tra dung lượng', 'Kiểm tra loại bằng nội dung', 'Đổi tên thành UUID', 'Xử lý trong container có giới hạn thời gian', 'Xóa file khi xong'], e: 'Kiểm tra rẻ làm trước, xử lý nặng làm trong môi trường bị giới hạn.' },
+    { t: 'mc', q: 'Máy chủ tải ảnh từ link người dùng dán. Lỗi nào dễ xảy ra?', o: ['SSRF', 'CSRF', 'Clickjacking', 'Tràn số'], a: 0, e: 'Kẻ xấu mượn máy chủ của bạn để gọi vào mạng nội bộ.' },
+    { t: 'mc', q: 'Tên file người dùng gửi là `../../etc/passwd`. Chặn thế nào chắc nhất?', o: ['Xóa chuỗi `../` một lần', 'Tính đường dẫn đầy đủ rồi kiểm tra còn nằm trong thư mục cho phép', 'Đổi đuôi file', 'Viết hoa tên file'], a: 1, e: 'Xóa `../` một lần khỏi `....//` lại ra đúng `../`.' },
+    { t: 'mc', q: 'Vì sao dùng `npm ci` trong CI thay vì `npm install`?', o: ['Vì tên ngắn hơn', 'Vì cài thêm gói bảo mật', 'Cài đúng phiên bản trong file khóa, lệch thì báo lỗi', 'Vì không cần mạng'], a: 2, e: 'Bản chạy trên CI giống hệt bản trên máy bạn.' },
+    { t: 'mc', q: 'CSRF bị chặn hiệu quả bởi gì?', o: ['Mật khẩu dài', 'Nén ảnh', 'HTTP/2', 'Cookie `SameSite` và mã chống giả mạo trong form'], a: 3, e: 'CSRF lợi dụng việc trình duyệt tự gửi cookie từ trang khác.' },
+    { t: 'mc', q: 'Bình luận chứa `<script>`. React hiện ra thế nào nếu dùng `{binhLuan}`?', o: ['Hiện thành chữ, không chạy', 'Chạy mã', 'Xóa bình luận', 'Báo lỗi trang'], a: 0, e: 'Nguy hiểm khi dùng `dangerouslySetInnerHTML` với dữ liệu lạ.' },
+    { t: 'fill', q: 'Điền để fetch không đi theo chuyển hướng:', doc: { n: 'tai-anh.js', l: ['await fetch(u, { redirect: \'___\' });'] }, o: ['error', 'follow', 'always', 'yes'], a: 0, e: 'Mặc định là `follow`, tức là tự đi theo.' },
   ],
 };
 export default unit;

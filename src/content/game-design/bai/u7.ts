@@ -31,6 +31,7 @@ const unit: Unit = {
       tag: ['Bartle', 'Bartle'],
       p: ['Achiever (thành tích), Explorer (khám phá), Socializer (giao lưu), Killer (áp đảo người khác). Lưu ý: rút ra từ game MUD nhiều người chơi, không phải thang đo khoa học cho mọi game.', 'Achiever, Explorer, Socializer, Killer. Note: drawn from multiplayer MUDs, not a scientific scale for every game.'],
     },
+    { h: ['Tự chủ, năng lực, gắn kết', 'Autonomy, competence, relatedness'], tag: ['Động lực', 'Motivation'], p: ['Ba nhu cầu trong thuyết tự quyết. Game nhạt thường thiếu một trong ba.', 'The three needs of self-determination theory. A flat game usually lacks one.'] },
   ],
   ex: [
     {
@@ -86,6 +87,12 @@ const unit: Unit = {
       a: 0,
       e: ['Có quãng nghỉ để người chơi thở và tận hưởng kỹ năng mới.', 'Breathers let players enjoy new skill.'],
     },
+    { t: 'mc', q: ['Game cho 3 cách qua một cây cầu gãy. Nó nuôi nhu cầu nào?', 'A game offers 3 ways across a broken bridge. Which need does it feed?'], o: [['Tự chủ', 'Autonomy'], ['Gắn kết', 'Relatedness'], ['May mắn', 'Luck'], ['Sưu tập', 'Collection']], a: 0, e: ['Được chọn cách của mình là tự chủ.', 'Choosing your own way is autonomy.'] },
+    { t: 'mc', q: ['Thắng thua hoàn toàn do tung xúc xắc làm hỏng nhu cầu nào nhất?', 'Pure dice results hurt which need most?'], o: [['Gắn kết', 'Relatedness'], ['Năng lực', 'Competence'], ['Tự chủ', 'Autonomy'], ['Không nhu cầu nào', 'None']], a: 1, e: ['Không thấy mình giỏi lên thì không có lý do luyện tiếp.', 'Without improvement there is no reason to practise.'] },
+    { t: 'mc', q: ['Trả tiền thưởng cho việc người chơi vốn thích làm có thể gây gì?', 'Rewarding something players already enjoy can…'], o: [['Luôn làm họ thích hơn', 'Always increase enjoyment'], ['Không ảnh hưởng gì', 'Never matter'], ['Làm họ bớt thích việc đó khi hết thưởng', 'Make them enjoy it less once rewards stop'], ['Làm game khó hơn', 'Make it harder']], a: 2, e: ['Động lực bên ngoài có thể lấn át động lực bên trong, nhất là phần thưởng biết trước và gắn với việc phải làm.', 'External reward can crowd out internal drive, especially expected rewards tied to doing the task.'] },
+    { t: 'mc', q: ['Một người chơi thích đọc mọi mẩu giấy, thử mọi ngõ cụt. Theo Bartle là kiểu nào?', 'A player reads every note and tries every dead end. Which Bartle type?'], o: [['Killer, người áp đảo', 'Killer'], ['Achiever, người chinh phục', 'Achiever'], ['Socializer, người giao lưu', 'Socializer'], ['Explorer, người khám phá', 'Explorer']], a: 3, e: ['Phần thưởng của họ là hiểu thế giới.', 'Their reward is understanding the world.'] },
+    { t: 'mc', q: ['Vì sao không nên coi 4 kiểu Bartle là hộp phân loại cứng?', 'Why not treat Bartle’s types as rigid boxes?'], o: [['Một người đổi kiểu theo game, theo ngày, và mô hình gốc viết cho game nhập vai nhiều người', 'People shift by game and by day, and the model was written for multiplayer worlds'], ['Vì chỉ có 2 kiểu', 'There are only two types'], ['Vì đã bị cấm', 'It is banned'], ['Vì chỉ đúng cho cờ', 'It only fits chess']], a: 0, e: ['Dùng nó để hỏi “mình đang bỏ quên ai?”, không phải để dán nhãn.', 'Use it to ask “who am I ignoring?”, not to label people.'] },
+    { t: 'fill', q: ['Điền nhu cầu còn thiếu:', 'Fill in the missing need:'], doc: { n: 'nhu-cau.md', l: [['Tự chủ', 'Autonomy'], ['Năng lực', 'Competence'], '___'] }, o: [['Gắn kết', 'Relatedness'], ['Giàu có', 'Wealth'], ['Tốc độ', 'Speed'], ['Nổi tiếng', 'Fame']], a: 0, e: ['Ba nhu cầu của Ryan và Deci.', 'Ryan and Deci’s three needs.'] },
   ],
 };
 export default unit;

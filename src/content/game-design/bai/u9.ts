@@ -32,6 +32,7 @@ const unit: Unit = {
       tag: ['Màn chơi', 'Levels'],
       p: ['Dùng Asset Revelation Schedule: mỗi màn chỉ giới thiệu ít yếu tố mới, để người chơi kịp học trước khi bị kết hợp.', 'Use an Asset Revelation Schedule: introduce few new elements per level so players learn each before they\'re combined.'],
     },
+    { h: ['Luôn nhìn tới cấp cuối', 'Always look at the last level'], tag: ['Công thức', 'Formula'], p: ['Tăng cộng và tăng nhân giống nhau ở vài cấp đầu, rồi cách xa hàng trăm lần.', 'Linear and exponential growth look alike early, then differ by hundreds of times.'] },
   ],
   ex: [
     {
@@ -87,6 +88,12 @@ const unit: Unit = {
       a: 0,
       e: ['Học từng khuôn mẫu một.', 'Learn one pattern at a time.'],
     },
+    { t: 'mc', q: ['Giá tăng 1,5 lần mỗi cấp, cấp 1 là 100. Cấp 3 giá bao nhiêu?', 'Cost grows 1.5× per level and level 1 costs 100. Level 3 costs…'], o: ['225', '150', '300', '450'], a: 0, e: ['100 × 1,5 × 1,5 = 225.', '100 × 1.5 × 1.5 = 225.'] },
+    { t: 'mc', q: ['Người chơi kiếm vàng tăng đều, còn giá nâng cấp tăng theo cấp số nhân. Điều gì chắc chắn xảy ra?', 'Income grows linearly, cost exponentially. What must happen?'], o: [['Người chơi giàu mãi', 'Players get richer forever'], ['Tới một cấp nào đó, việc nâng cấp chậm lại rất nhiều', 'At some level, upgrades slow to a crawl'], ['Không có gì', 'Nothing'], ['Giá sẽ giảm', 'Costs fall']], a: 1, e: ['Biết trước “bức tường” nằm ở đâu thì mới chủ động đặt nội dung mới ở đó.', 'Knowing where the wall is lets you place new content there.'] },
+    { t: 'mc', q: ['Quân khắc chế thắng 100%. Hậu quả lớn nhất?', 'Counters win 100% of the time. The main result?'], o: [['Trận đấu dài hơn', 'Matches get longer'], ['Đồ họa xấu đi', 'Art gets worse'], ['Kết quả định sẵn từ lúc chọn quân, kỹ năng mất ý nghĩa', 'The match is decided at selection and skill stops mattering'], ['Dễ học hơn', 'It is easier to learn']], a: 2, e: ['Khắc chế nên tạo lợi thế, không nên viết sẵn kết quả.', 'A counter should be an edge, not a verdict.'] },
+    { t: 'mc', q: ['Súng A: 100 sát thương, 1 phát/giây. Súng B: 50 sát thương, 2 phát/giây. Địch 60 máu. Súng nào hạ địch nhanh hơn, nếu phát đầu bắn ngay?', 'Gun A: 100 damage, 1 shot/s. Gun B: 50 damage, 2 shots/s. Enemy has 60 HP. Which kills faster if the first shot is instant?'], o: [['Súng B', 'Gun B'], ['Bằng nhau vì cùng 100 mỗi giây', 'Equal, both do 100 per second'], ['Không tính được', 'Impossible to say'], ['Súng A, hạ ngay phát đầu', 'Gun A, on the first shot']], a: 3, e: ['A cần 0 giây. B cần 2 phát, tức 0,5 giây. Cùng DPS mà khác hẳn.', 'A needs 0 s. B needs 2 shots, 0.5 s. Same DPS, different result.'] },
+    { t: 'order', q: ['Quy trình chỉnh một vũ khí quá mạnh:', 'Fix an overpowered weapon:'], items: [['Xem dữ liệu: tỉ lệ dùng và tỉ lệ thắng', 'Check pick rate and win rate'], ['Tìm vì sao nó mạnh', 'Find why it is strong'], ['Đổi một chỉ số, một bước nhỏ', 'Change one stat a little'], ['Cho máy tự đấu hoặc chơi thử', 'Simulate or playtest'], ['Theo dõi sau khi cập nhật', 'Watch after the update']], e: ['Dùng nhiều chưa chắc là mạnh, có khi chỉ vì đẹp hoặc dễ dùng.', 'Popular is not always strong; it may just be pretty or easy.'] },
+    { t: 'mc', q: ['Vũ khí được 70% người chơi chọn nhưng tỉ lệ thắng 50%. Đọc thế nào?', 'A weapon has a 70% pick rate and a 50% win rate. What does that suggest?'], o: [['Quá mạnh, giảm ngay', 'Overpowered, nerf now'], ['Có lẽ nó dễ dùng hoặc được thích, chưa chắc quá mạnh', 'It is probably easy or well liked, not clearly too strong'], ['Quá yếu', 'Too weak'], ['Dữ liệu sai', 'The data is wrong']], a: 1, e: ['Giảm sức mạnh thứ được yêu thích mà không quá mạnh sẽ làm người chơi giận vô cớ.', 'Nerfing something loved but fair angers players for nothing.'] },
   ],
 };
 export default unit;

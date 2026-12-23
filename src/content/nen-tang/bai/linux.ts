@@ -92,6 +92,24 @@ const unit: Unit = {
       'Chạy app bằng root. Hãy tạo user riêng cho mỗi dịch vụ.',
       'Quên ổ đầy: log phình to làm server chết. Kiểm tra `df -h` định kỳ, dùng logrotate.',
     ] },
+    { k: 'h', t: 'Tình huống thật: ổ đĩa đầy lúc 9 giờ sáng' },
+    { k: 'p', t: 'Web báo lỗi 500. Bạn vào máy chủ và làm lần lượt. Đây là chuỗi lệnh đáng nhớ hơn một danh sách 25 lệnh rời rạc.' },
+    { k: 'ma', n: 'o-dia-day.sh', l: [
+      'df -h                                   # ổ nào đầy? tìm dòng Use% gần 100%',
+      'sudo du -xh --max-depth=2 /var | sort -h | tail -5   # thư mục nào to nhất trong /var',
+      'sudo journalctl --disk-usage            # log hệ thống chiếm bao nhiêu',
+      'sudo journalctl --vacuum-time=7d        # giữ lại 7 ngày log',
+      'df -i                                   # vẫn lỗi dù còn chỗ? có thể hết inode vì quá nhiều file nhỏ',
+    ] },
+    { k: 'nho', kind: 'luu-y', t: 'Xóa một file log đang được chương trình ghi thì dung lượng **chưa** trả lại ngay, vì chương trình còn giữ file. Dùng `sudo truncate -s 0 app.log`, hoặc khởi động lại dịch vụ. Xem file đã xóa mà còn bị giữ bằng `sudo lsof +L1`.' },
+    { k: 'h', t: 'grep, awk, sed: mỗi thứ một ví dụ' },
+    { k: 'bang', head: ['Lệnh', 'Làm gì', 'Ví dụ'], rows: [
+      ['`grep`', 'Lọc dòng', '`grep -rn "TODO" src/` tìm chữ TODO kèm số dòng'],
+      ['`awk`', 'Lấy cột, cộng số', '`awk \'{s += $5} END {print s}\' ds.txt` cộng cột thứ 5'],
+      ['`sed`', 'Thay chữ hàng loạt', '`sed \'s/http:/https:/g\' in.txt > out.txt` đổi mọi http thành https'],
+      ['`find`', 'Tìm file theo điều kiện', '`find . -name "*.log" -mtime +7` file log cũ hơn 7 ngày'],
+    ] },
+    { k: 'vd', h: 'Đếm lỗi 500 theo giờ', t: ['Log có dạng `23/Dec/2026:09:15:02 ... 500`. Lệnh: `grep \' 500 \' access.log | cut -d: -f2 | sort | uniq -c`.', '`cut -d: -f2` tách theo dấu hai chấm và lấy phần thứ hai, chính là giờ. Kết quả `41 09` nghĩa là 41 lỗi trong khung 9 giờ.'] },
     { k: 'lam', h: 'Bài tập', steps: [
       '**Dễ:** Cài WSL (Windows) hoặc dùng terminal Mac. Tạo cây `~/lab/{logs,src,backup}` bằng một lệnh, tạo 5 file rỗng trong `src`, rồi đặt quyền 600 cho một file.',
       '**Vừa:** Tải một file log Nginx mẫu (hoặc lấy log của một web bạn đang làm). Viết 1 dòng lệnh in ra 5 đường dẫn bị lỗi 404 nhiều nhất.',
@@ -112,6 +130,7 @@ const unit: Unit = {
     { h: 'Pipe và chuyển hướng', tag: 'Ghép lệnh', p: '`|` đưa kết quả lệnh trước cho lệnh sau. `>` ghi đè file, `>>` ghi nối vào cuối.' },
     { h: 'Đọc số quyền', tag: 'Quyền file', p: 'r = 4, w = 2, x = 1, cộng lại cho từng nhóm: chủ, nhóm, người khác. 755 là chủ làm mọi thứ, người khác chỉ đọc và chạy.', tip: 'File chứa mật khẩu như `.env` thì đặt 600.' },
     { h: 'Hai thói quen an toàn', tag: 'Bash', p: 'Mở đầu script bằng `set -euo pipefail`, và kiểm tra biến trước khi `rm -r`. Linux không có thùng rác cho dòng lệnh.' },
+    { h: 'Ổ đĩa đầy', tag: 'Tình huống', p: '`df -h` tìm ổ, `du` tìm thư mục, `journalctl --vacuum-time` dọn log. Còn chỗ mà vẫn lỗi thì xem `df -i`.', tip: 'Đừng xóa file log đang mở, hãy làm rỗng bằng `truncate`.' },
   ],
   ex: [
     { t: 'mc', q: 'File .env chứa mật khẩu database nên đặt quyền nào?', o: ['600', '777', '755', '644'], a: 0, e: '600 là chỉ chủ file đọc và ghi được. 644 thì ai trên máy cũng đọc được.' },
@@ -119,6 +138,12 @@ const unit: Unit = {
     { t: 'mc', q: 'Web đột nhiên không ghi được file nào. Nên kiểm tra gì trước?', o: ['Ổ đĩa còn chỗ không, bằng df -h', 'Màu nền của trang', 'Tên miền', 'Phiên bản Git'], a: 0, e: 'Log phình to làm đầy ổ đĩa là nguyên nhân rất hay gặp.' },
     { t: 'order', q: 'Sắp xếp để ra 10 IP gọi web nhiều nhất:', items: ['Lấy cột IP bằng awk', 'Xếp các IP giống nhau cạnh nhau bằng sort', 'Đếm mỗi IP bằng uniq -c', 'Xếp từ nhiều xuống ít bằng sort -rn', 'Lấy 10 dòng đầu bằng head'], e: 'uniq chỉ gộp các dòng giống nhau nằm cạnh nhau, nên phải sort trước.' },
     { t: 'mc', q: 'Muốn theo dõi log đang được ghi thêm liên tục thì dùng gì?', o: ['tail -f', 'head -n 20', 'mv', 'mkdir -p'], a: 0, e: 'tail -f giữ file mở và in ngay từng dòng mới.' },
+    { t: 'mc', q: '`df -h` báo còn 40% trống mà vẫn không tạo được file. Kiểm tra gì tiếp?', o: ['`df -i` xem còn inode không', 'Cài lại Linux', '`top` xem CPU', '`ping` ra mạng'], a: 0, e: 'Mỗi file cần một inode. Hàng triệu file nhỏ dùng hết inode trước khi hết dung lượng.' },
+    { t: 'mc', q: 'Lệnh nào tìm file `.log` cũ hơn 7 ngày?', o: ['`ls *.log 7`', '`find . -name "*.log" -mtime +7`', '`grep 7 *.log`', '`find . -size +7`'], a: 1, e: '`-mtime +7` nghĩa là lần sửa cuối đã hơn 7 ngày.' },
+    { t: 'mc', q: 'Vì sao nên chạy `find ...` xem kết quả trước, rồi mới thêm `-delete`?', o: ['Cho nhanh', 'Vì `-delete` cần chạy hai lần', 'Để chắc danh sách đúng, vì xóa ở dòng lệnh không có thùng rác', 'Để tạo bản sao'], a: 2, e: 'Một dấu cách sai chỗ có thể xóa cả thư mục.' },
+    { t: 'mc', q: '`chmod 640 config` cho nhóm quyền gì?', o: ['Đọc và ghi', 'Không có quyền', 'Chạy', 'Chỉ đọc'], a: 3, e: '6 là chủ đọc ghi, 4 là nhóm chỉ đọc, 0 là người khác không có gì.' },
+    { t: 'fill', q: 'Điền để đếm số dòng có chữ ERROR:', doc: { n: 'bash', l: ['grep -c ___ app.log'] }, o: ['"ERROR"', '| wc', '> ERROR', '--count-all'], a: 0, e: '`-c` in ra số dòng khớp thay vì in từng dòng.' },
+    { t: 'mc', q: 'Lệnh `ls thu-muc-khong-co > kq.txt` vẫn in lỗi ra màn hình. Vì sao?', o: ['File kq.txt hỏng', '`>` chỉ chuyển đầu ra thường, lỗi đi đường riêng là stderr', 'Thiếu quyền root', '`>` không dùng được với ls'], a: 1, e: 'Thêm `2> loi.txt` để ghi lỗi, hoặc `&> tat-ca.txt` để ghi cả hai.' },
   ],
 };
 export default unit;

@@ -20,6 +20,32 @@ const unit: Unit = {
     { k: 'list', items: ['Không lưu mật khẩu dạng đọc được. Dùng hàm băm **chậm** dành riêng cho mật khẩu như Argon2id hoặc bcrypt. MD5 và SHA-256 quá nhanh nên dễ bị dò.', 'Tốt hơn nữa: dùng đăng nhập Google hoặc một dịch vụ có sẵn, khỏi phải giữ mật khẩu.', 'API key và chuỗi kết nối database để trong **biến môi trường** trên máy chủ, không bao giờ đưa vào Git.', 'Biến có tiền tố `VITE_` hay `NEXT_PUBLIC_` được đóng gói vào web, ai cũng đọc được.'] },
     { k: 'nho', kind: 'luu-y', t: 'Lỡ đẩy khóa lên GitHub thì xóa commit là chưa đủ, vì bot có thể đã đọc. Việc đầu tiên là **thu hồi khóa và tạo khóa mới**.' },
     { k: 'hoi', q: 'Nút Xóa chỉ hiện với quản lý. Như vậy đã an toàn chưa?', o: ['Rồi, nhân viên không thấy nút thì không xóa được', 'Chưa, máy chủ vẫn phải kiểm tra quyền khi nhận request', 'Rồi, nếu nút được ẩn bằng CSS'], a: 1, e: 'Nhân viên vẫn gửi được request DELETE bằng công cụ khác. Ẩn nút chỉ làm giao diện gọn.' },
+    { k: 'h', t: 'Cùng một API, hai cách viết' },
+    { k: 'ma', n: 'sai.js', l: [
+      'app.get(\'/payslips/:id\', async (req, res) => {',
+      '  const r = await db.query(`SELECT * FROM payslips WHERE id = ${req.params.id}`);   // SQL injection',
+      '  res.json(r.rows[0]);                                                              // ai cũng xem được',
+      '});',
+    ] },
+    { k: 'ma', n: 'dung.js', l: [
+      'app.get(\'/payslips/:id\', canDangNhap, async (req, res) => {',
+      '  const r = await db.query(',
+      '    \'SELECT id, month, total FROM payslips WHERE id = $1 AND employee_id = $2\',',
+      '    [req.params.id, req.user.id],                // điều kiện chủ sở hữu nằm ngay trong câu hỏi',
+      '  );',
+      '  if (!r.rows[0]) return res.sendStatus(404);',
+      '  res.json(r.rows[0]);',
+      '});',
+    ] },
+    { k: 'p', t: 'Bản đúng khác ở ba chỗ: phải đăng nhập, dữ liệu tách khỏi câu lệnh, và chỉ lấy dòng thuộc về người đang hỏi. Bản đúng cũng chỉ chọn cột cần thiết thay vì `*`.' },
+    { k: 'h', t: 'Lập bảng mối nguy trong 15 phút' },
+    { k: 'p', t: 'Trước khi làm một tính năng, vẽ đường đi của dữ liệu rồi hỏi từng chặng. Ví dụ cho chức năng tải ảnh đại diện:' },
+    { k: 'bang', head: ['Hỏi', 'Chuyện xấu', 'Cách chặn'], rows: [
+      ['Ai gửi được?', 'Người lạ tải file lấp đầy ổ đĩa', 'Đăng nhập, tối đa 5 MB, giới hạn số lần'],
+      ['Dữ liệu có thật như nó nói?', 'File HTML đổi đuôi thành .jpg', 'Đọc nội dung, chuyển lại thành ảnh mới'],
+      ['Ai xem được?', 'Đoán tên file của người khác', 'Tên ngẫu nhiên, kiểm tra quyền khi tải về'],
+      ['Làm sao biết đã xảy ra?', 'Không ai hay', 'Ghi log ai tải gì, cảnh báo khi tăng đột biến'],
+    ] },
     { k: 'lam', h: 'Thực hành: soát web của chính bạn', steps: ['Chỉ làm trên web của bạn. Thử trên web người khác khi chưa được phép là phạm pháp.', 'Tạo hai tài khoản A và B. Đăng nhập A, thử mở dữ liệu của B bằng cách đổi mã trên đường dẫn.', 'Tìm trong code mọi chỗ nối chuỗi vào câu SQL.', 'Tìm trong lịch sử Git các chữ key, secret, password.', 'Ghi lại từng lỗi, sửa, rồi thử lại đúng cách đã phá được.'] },
   ],
   notes: [
@@ -27,6 +53,7 @@ const unit: Unit = {
     { h: 'Hai câu hỏi về quyền', tag: 'Phân quyền', p: 'Bạn là ai (xác thực)? Bạn có được chạm vào **đúng món này** không (phân quyền)? Quên câu thứ hai là lỗi hay gặp nhất.' },
     { h: 'Tách lệnh và dữ liệu', tag: 'Injection', p: 'Luôn dùng câu lệnh có tham số, không nối chuỗi vào SQL.' },
     { h: 'Lộ khóa thì làm gì?', tag: 'Sự cố', p: 'Thu hồi và tạo khóa mới ngay, sau đó mới dọn lịch sử Git.' },
+    { h: 'Chủ sở hữu nằm trong câu SQL', tag: 'Phân quyền', p: 'Thêm `AND employee_id = $2` vào mọi câu lấy dữ liệu riêng. Quên kiểm tra ở code vẫn không lộ.' },
   ],
   ex: [
     { t: 'mc', q: 'Đổi /payslips/107 thành /payslips/108 và xem được lương người khác. Lỗi gì?', o: ['Phân quyền sai (Broken Access Control)', 'SQL injection', 'XSS', 'Quên HTTPS'], a: 0, e: 'Máy chủ biết bạn là ai nhưng không kiểm tra món dữ liệu này có thuộc về bạn không.' },
@@ -34,6 +61,12 @@ const unit: Unit = {
     { t: 'mc', q: 'Nên lưu mật khẩu thế nào?', o: ['Băm bằng Argon2id hoặc bcrypt', 'Mã hóa rồi để khóa trong code', 'Băm bằng MD5', 'Để nguyên cho dễ khôi phục'], a: 0, e: 'Hàm băm chậm khiến việc dò hàng loạt trở nên rất tốn kém.' },
     { t: 'mc', q: 'Biến nào để lộ khóa cho mọi người dùng web?', o: ['VITE_SECRET_KEY dùng trong code giao diện', 'SECRET_KEY chỉ dùng ở máy chủ', 'Khóa trong trình quản lý bí mật của Vercel', 'Khóa trong file .env không đưa lên Git'], a: 0, e: 'Tiền tố VITE_ khiến giá trị được đóng gói vào file JavaScript gửi tới trình duyệt.' },
     { t: 'order', q: 'Bạn vừa đẩy nhầm API key lên GitHub. Sắp xếp việc cần làm:', items: ['Thu hồi khóa cũ, tạo khóa mới', 'Cập nhật biến môi trường trên máy chủ', 'Xem lịch sử dùng khóa có gì lạ không', 'Dọn khóa khỏi lịch sử Git và thêm file vào .gitignore'], e: 'Thu hồi trước hết, vì khóa đã lộ thì xóa commit không lấy lại được.' },
+    { t: 'mc', q: 'Vì sao thêm `AND employee_id = $2` vào câu SQL tốt hơn lấy ra rồi mới so?', o: ['Dữ liệu của người khác không bao giờ rời database', 'Câu SQL ngắn hơn', 'Database thích vậy', 'Không cần đăng nhập nữa'], a: 0, e: 'Ít bước hơn thì ít chỗ để quên hơn.' },
+    { t: 'mc', q: 'Nút “Xóa người dùng” bị ẩn với nhân viên thường. Đã an toàn chưa?', o: ['Rồi', 'Chưa, họ vẫn gọi thẳng API được', 'Rồi, nếu nút màu xám', 'Chỉ cần HTTPS'], a: 1, e: 'Ẩn nút là vì trải nghiệm. Chặn phải nằm ở máy chủ.' },
+    { t: 'mc', q: 'Tên bảng cần thay đổi theo lựa chọn sắp xếp. Tham số `$1` không dùng được cho tên cột. Làm sao?', o: ['Nối thẳng chuỗi người dùng gửi', 'Bỏ dấu nháy', 'Đối chiếu với danh sách tên cột cho phép viết sẵn trong code', 'Mã hóa base64'], a: 2, e: 'Ví dụ chỉ nhận `price` hoặc `created_at`, còn lại dùng mặc định.' },
+    { t: 'mc', q: 'Thông báo đăng nhập nào an toàn hơn?', o: ['“Email này chưa đăng ký”', '“Sai mật khẩu, còn 2 ký tự đúng”', '“Tài khoản admin sai mật khẩu”', '“Email hoặc mật khẩu không đúng”'], a: 3, e: 'Câu cụ thể giúp kẻ xấu dò xem email nào có tài khoản.' },
+    { t: 'mc', q: 'Khóa API lộ trên GitHub, bạn xóa commit đó đi. Đủ chưa?', o: ['Chưa, phải thu hồi khóa vì có thể đã bị sao chép', 'Đủ rồi', 'Đủ nếu repo ít sao', 'Chỉ cần đổi tên file'], a: 0, e: 'Có công cụ tự động quét khóa trên GitHub liên tục.' },
+    { t: 'fill', q: 'Điền để người khác không đọc được cookie bằng JavaScript:', doc: { n: 'Set-Cookie', l: ['phien=9f2c; ___; Secure; SameSite=Lax'] }, o: ['HttpOnly', 'NoScript', 'Hidden', 'Private'], a: 0, e: 'Trang có lỗi XSS thì mã xấu vẫn không đọc được cookie này.' },
   ],
 };
 export default unit;

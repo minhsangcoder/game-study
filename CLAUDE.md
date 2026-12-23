@@ -10,17 +10,20 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
 - `src/sections.tsx`: mục trên menu và đường dẫn. `src/App.tsx`: khung web.
 - `src/features/`: `trang-chu`, `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan`.
 - `src/labs/`: ô thử nghiệm tương tác. Thêm ô mới: thêm mã vào `LabId` (`content/types.ts`), viết component, khai báo trong `Lab.tsx`.
+- `src/mau/*.md`: mẫu tài liệu cho công cụ format, thêm file là có mẫu mới. Đầu file: `ten`, `dung` (`việt ‖ anh`), `bai` (`<mon>/<bai>`), `thu`, `tieu-de`. Mỗi mục: `## Tên ‖ Name`, `? gợi ý ‖ hint`, `= từ khóa, cách gọi khác` để nhận ra tiêu đề trong file người dùng, rồi bài mẫu.
+- `src/tool/`: `doc.ts` đọc file thành Markdown, `xep.ts` xếp vào mục (không được làm mất chữ của người dùng), `xuat.ts` tạo Word/HTML/MD, `md.ts` bộ đọc Markdown. Giao diện ở `src/features/cong-cu/`. File xử lý trong trình duyệt, không gửi đi đâu.
 - `src/lib/`: `progress.ts` (tiến độ, XP, chuỗi ngày, câu hay sai), `quiz.ts` (xáo câu), `text.tsx` (hai ngôn ngữ, `**đậm**`), `theme.ts`.
 - `DESIGN.md`: quy tắc giao diện. Màu khai báo ở đầu `src/index.css`.
 
 ## Viết bài
 - Mỗi bài giảng: mở bằng một vấn đề hoặc hình ảnh quen thuộc, có ví dụ cụ thể với con số, ít nhất một câu hỏi nhanh (`hoi`), kết bằng bài thực hành (`lam`). Khoảng 5 phút đọc.
-- 4–6 câu bài tập. `a` là vị trí đáp án đúng, lúc hiện web tự xáo. `order` viết theo đúng thứ tự.
+- Mỗi kiến thức phải có ví dụ. Bài về tài liệu thì có khối `mau` (tài liệu mẫu kèm công cụ) và cách tự định dạng bằng công cụ thật.
+- Ít nhất 10 câu bài tập. `a` là vị trí đáp án đúng, lúc hiện web tự xáo. `order` viết theo đúng thứ tự.
 - Môn Game Design viết đủ `['việt', 'anh']`. Môn chỉ có tiếng Việt thì đặt `viOnly: true` và viết chuỗi thường.
 - Không bịa số liệu, nghiên cứu. Số minh họa thì nói rõ là minh họa; ý lấy từ nguồn thì thêm nguồn vào `sources`. Không gán lời bài giảng cho thầy Teddy Phan ngoài phần tóm tắt bài của thầy.
 
 - Mã nguồn nhiều dòng dùng khối `ma` (cuộn ngang, có nút chép); đáp án mở ra xem dùng `dap`. Tài liệu ngắn, công thức dùng `doc`.
-- Repo công khai: không ghi chuyện riêng của người học vào bài, tên miền ví dụ dùng `.example` hoặc `example.com`.
+- Repo công khai: không ghi tên dự án riêng, chuyện riêng của người học vào bài, mã hay commit; dùng ví dụ trung tính (hiệu sách, app mẫu), tên miền ví dụ dùng `.example` hoặc `example.com`.
 
 ## Không được làm
 - **Không đổi mã bài, mã môn, khóa `gdlearn-v1`**: tiến độ của người học gắn với chúng. `legacyKeys` chỉ dành cho Game Design.

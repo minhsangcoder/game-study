@@ -35,6 +35,7 @@ const unit: Unit = {
       tag: ['Chuẩn bị', 'Prep'],
       p: ['Tìm hiểu game của chính công ty đó và chuẩn bị nhận xét có lý do. Mang portfolio: 1–2 game chơi được (link web), một bản spec hoặc GDD, một bảng cân bằng, một bài phân tích game. Ghi sẵn thành tích có con số để kể.', 'Study that company\'s own games and prepare reasoned feedback. Bring a portfolio: 1–2 playable games (web links), a spec or GDD, a balance sheet, a game teardown. Note achievements with numbers ready to tell.'],
     },
+    { h: ['Vấn đề, tính năng, lý do, đo, rủi ro', 'Problem, feature, reason, measure, risk'], tag: ['Khung', 'Frame'], p: ['Năm mảnh cho câu “bạn sẽ thêm gì?”. Bắt đầu từ vấn đề, đừng bắt đầu từ ý tưởng.', 'Five parts for “what would you add?”. Start from a problem, not an idea.'] },
   ],
   ex: [
     {
@@ -110,6 +111,12 @@ const unit: Unit = {
       a: 0,
       e: ['Có chỉ số, có quá trình, có con số cụ thể.', 'Metrics, process, concrete numbers.'],
     },
+    { t: 'mc', q: ['Với câu “thêm tính năng gì?”, nên mở đầu bằng gì?', 'For “what feature would you add?”, open with…'], o: [['Vấn đề mình thấy khi chơi', 'A problem you met while playing'], ['Tính năng to nhất mình nghĩ ra', 'The biggest feature you can imagine'], ['Doanh thu', 'Revenue'], ['Lời khen game', 'Praise']], a: 0, e: ['Tính năng không gắn vấn đề thì không có cách đo thành công.', 'A feature without a problem has no measure of success.'] },
+    { t: 'mc', q: ['Bài test ghi “3 đến 5 trang”. Bạn viết được 15 trang. Nên?', 'The test says 3 to 5 pages; you wrote 15. You should…'], o: [['Nộp cả 15 để thể hiện nỗ lực', 'Send all 15 to show effort'], ['Rút còn 5 trang, phần thêm để phụ lục', 'Cut to 5 and move the rest to an appendix'], ['Giảm cỡ chữ', 'Shrink the font'], ['Bỏ nộp', 'Do not submit']], a: 1, e: ['Làm theo giới hạn cũng là một phần của bài test.', 'Following limits is part of the test.'] },
+    { t: 'mc', q: ['Người phỏng vấn phản biện ý tưởng của bạn. Tốt nhất là?', 'The interviewer challenges your idea. Best response?'], o: [['Bảo vệ tới cùng', 'Defend to the end'], ['Bỏ ý tưởng ngay', 'Drop it at once'], ['Hỏi lại cho rõ, công nhận điểm đúng, rồi chỉnh ý tưởng', 'Clarify, accept the valid point, adjust'], ['Đổi chủ đề', 'Change topic']], a: 2, e: ['Họ đang xem bạn làm việc với phản hồi thế nào.', 'They are watching how you work with feedback.'] },
+    { t: 'mc', q: ['Cuối buổi, bạn được hỏi “có câu hỏi nào không?”. Câu nào tốt?', '“Any questions for us?” Which is good?'], o: [['“Không ạ”', '“No”'], ['“Công ty làm gì ạ?”', '“What does the company do?”'], ['“Em đậu chưa?”', '“Did I pass?”'], ['“Một tính năng đi từ ý tưởng tới phát hành ở đây qua những bước nào?”', '“How does a feature go from idea to release here?”']], a: 3, e: ['Câu hỏi về cách làm việc cho thấy bạn hình dung mình ở trong đó.', 'Asking about process shows you picture yourself in it.'] },
+    { t: 'mc', q: ['Vì sao bài test nên có một trang tóm tắt?', 'Why add a 1-page summary?'], o: [['Người chấm có nhiều bài và đọc trang đầu trước', 'Reviewers have many entries and read page one first'], ['Cho đẹp', 'For looks'], ['Để dài hơn', 'To add length'], ['Bắt buộc theo luật', 'It is the law']], a: 0, e: ['Trang đầu quyết định họ có đọc kỹ phần sau không.', 'Page one decides whether they read the rest closely.'] },
+    { t: 'order', q: ['Sắp xếp câu trả lời “thêm tính năng gì?”:', 'Order the “what would you add?” answer:'], items: [['Vấn đề có bằng chứng', 'Problem with evidence'], ['Tính năng trong một câu', 'Feature in one line'], ['Vì sao nó giải quyết vấn đề', 'Why it solves the problem'], ['Cách đo', 'How to measure'], ['Rủi ro và cách giảm', 'Risk and mitigation']], e: ['Vấn đề trước, giải pháp sau.', 'Problem first, solution second.'] },
   ],
 };
 export default unit;

@@ -28,6 +28,7 @@ const unit: Unit = {
       tag: ['Swink', 'Swink'],
       p: ['Steve Swink: cảm giác điều khiển gồm điều khiển thời gian thực, không gian mô phỏng và trau chuốt (polish). Độ trễ nhỏ cũng làm game “nặng tay”.', 'Steve Swink: feel comes from real-time control, simulated space and polish. Even small input lag makes a game feel sluggish.'],
     },
+    { h: ['Thấy, vì sao, làm gì', 'Saw, why, do'], tag: 'Playtest', p: ['Ghi quan sát trước, giải thích sau, việc cần sửa cuối cùng. Ba phần đứng riêng.', 'Observations first, explanations next, fixes last. Keep them apart.'] },
   ],
   ex: [
     {
@@ -86,6 +87,12 @@ const unit: Unit = {
       a: 0,
       e: ['Bắt đầu từ trải nghiệm muốn tạo ra.', 'Start from the experience you want.'],
     },
+    { t: 'mc', q: ['“4 trên 6 người chạm vào đom đóm thay vì gương” là gì?', '“4 of 6 people tapped the firefly instead of the mirror” is…'], o: [['Quan sát', 'An observation'], ['Phân tích', 'Analysis'], ['Việc cần sửa', 'A fix'], ['Ý kiến', 'An opinion']], a: 0, e: ['Nó chỉ nói điều đã thấy, chưa nói vì sao.', 'It states what was seen, not why.'] },
+    { t: 'mc', q: ['Câu hỏi nào tốt sau buổi chơi thử?', 'Which is a good question after a playtest?'], o: [['“Game hay đúng không?”', '“It is fun, right?”'], ['“Kể lại xem lúc bị kẹt bạn đã thử những gì?”', '“Tell me what you tried when you got stuck?”'], ['“Bạn thấy nhạc hay chứ?”', '“You liked the music, yes?”'], ['“Bạn sẽ chấm 10 điểm chứ?”', '“Would you give it a 10?”']], a: 1, e: ['Câu mở về việc đã làm cho bạn dữ liệu, câu gài cho bạn lời khen.', 'Open questions about actions give data; loaded ones give compliments.'] },
+    { t: 'mc', q: ['Người chơi bị kẹt và hỏi “bấm đâu?”. Bạn nên nói gì?', 'A tester is stuck and asks “where do I tap?”. You say…'], o: [['Chỉ ngay chỗ bấm', 'Point at it'], ['“Dễ mà”', '“It is easy”'], ['“Bạn nghĩ là ở đâu?” rồi ghi lại', '“Where do you think?” and take notes'], ['Giải thích cả hệ thống', 'Explain the system']], a: 2, e: ['Lúc người chơi bối rối là lúc bạn học được nhiều nhất.', 'Confusion is when you learn the most.'] },
+    { t: 'mc', q: ['Vì sao với 6 người nên viết “3/6” thay vì “50%”?', 'With 6 testers, why write “3/6” rather than “50%”?'], o: [['Phần trăm khó tính', 'Percentages are hard'], ['3/6 ngắn hơn', '3/6 is shorter'], ['Không khác gì', 'No difference'], ['Phần trăm khiến mẫu nhỏ trông chắc chắn hơn thực tế', 'A percentage makes a tiny sample look more certain than it is']], a: 3, e: ['Người đọc cần thấy ngay là chỉ có 6 người.', 'Readers should see at once that it was 6 people.'] },
+    { t: 'mc', q: ['Vì sao nên cho phép tắt rung màn hình?', 'Why allow screen shake to be turned off?'], o: [['Nó làm một số người chóng mặt hoặc khó chịu', 'It makes some people dizzy or unwell'], ['Để tiết kiệm pin', 'To save battery'], ['Vì không ai thích', 'Nobody likes it'], ['Vì tốn dung lượng', 'It takes storage']], a: 0, e: ['Hiệu ứng tốt cho người này có thể khiến người khác không chơi được.', 'An effect that helps one player can shut another out.'] },
+    { t: 'mc', q: ['Bạn sửa 5 thứ cùng lúc rồi chơi thử lại thấy tốt hơn. Vấn đề là gì?', 'You change 5 things and the next test goes better. What is the problem?'], o: [['Không có vấn đề', 'None'], ['Không biết thay đổi nào có tác dụng', 'You cannot tell which change worked'], ['Nên sửa 10 thứ', 'You should change 10'], ['Người chơi nói dối', 'Testers lie']], a: 1, e: ['Có thể 4 thay đổi vô ích và một cái đang gây hại mà bạn không biết.', 'Four may be useless and one harmful, and you would not know.'] },
   ],
 };
 export default unit;

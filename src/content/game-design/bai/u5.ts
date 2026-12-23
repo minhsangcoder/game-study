@@ -36,6 +36,7 @@ const unit: Unit = {
       tag: ['Ứng dụng', 'Practice'],
       p: ['Hỏi 3 câu: cơ chế là gì? nó tạo hành vi gì khi chơi? người chơi cảm thấy gì? Nếu cảm xúc không đúng mục tiêu, sửa cơ chế chứ không sửa cảm xúc.', 'Ask: what\'s the mechanic? what behaviour does it create? how does the player feel? If the feeling misses the target, change the mechanic, not the feeling.'],
     },
+    { h: ['Chỉnh số là đổi hành vi', 'Numbers change behaviour'], tag: ['Thực hành', 'Practice'], p: ['Đổi nhịp nước dâng từ 10 xuống 4 giây khiến người chơi thôi tham. Cùng luật, khác động lực.', 'Going from 10 to 4 seconds stops greed. Same rule, different dynamics.'] },
   ],
   ex: [
     {
@@ -92,6 +93,12 @@ const unit: Unit = {
       items: [['Mechanics', 'Mechanics'], ['Dynamics', 'Dynamics'], ['Aesthetics', 'Aesthetics']],
       e: ['M → D → A.', 'M → D → A.'],
     },
+    { t: 'mc', q: ['“Người chơi hay gom quái lại một chỗ rồi mới đánh” thuộc lớp nào?', '“Players herd enemies together before attacking” is which layer?'], o: [['Động lực', 'Dynamics'], ['Cơ chế', 'Mechanics'], ['Cảm xúc', 'Aesthetics'], ['Đồ họa', 'Art']], a: 0, e: ['Không luật nào bảo họ gom. Đó là hành vi nảy ra từ luật sát thương theo vùng.', 'No rule says to herd. It emerges from area damage.'] },
+    { t: 'mc', q: ['“Mỗi lượt rút 2 lá bài” thuộc lớp nào?', '“Draw 2 cards each turn” is which layer?'], o: [['Động lực', 'Dynamics'], ['Cơ chế', 'Mechanics'], ['Cảm xúc', 'Aesthetics'], ['Kiểu vui', 'A kind of fun']], a: 1, e: ['Đó là luật viết trực tiếp trong game.', 'It is a rule written into the game.'] },
+    { t: 'mc', q: ['Muốn người chơi thấy mình là một đội, nên bắt đầu sửa từ đâu?', 'You want players to feel like a team. Where do you start?'], o: [['Ghi chữ “Hãy đoàn kết”', 'Write “Stick together”'], ['Đổi nhạc nền', 'Change the music'], ['Thêm luật khiến họ cần nhau, ví dụ chỉ người khác mới hồi sinh được bạn', 'Add rules that make them need each other, such as only teammates can revive you'], ['Thêm bảng xếp hạng cá nhân', 'Add a solo leaderboard']], a: 2, e: ['Cảm xúc đến từ hành vi, hành vi đến từ luật.', 'Feeling comes from behaviour, behaviour from rules.'] },
+    { t: 'mc', q: ['Bảng xếp hạng thêm vào game thư giãn làm người chơi căng thẳng. Đọc theo MDA thế nào?', 'A leaderboard makes a relaxing game stressful. How does MDA read it?'], o: [['Bảng xếp hạng luôn xấu', 'Leaderboards are always bad'], ['Người chơi sai', 'Players are wrong'], ['Cần thêm màu', 'It needs more colour'], ['Cơ chế mới sinh ra động lực ganh đua, lệch với cảm xúc mục tiêu', 'A new mechanic creates rivalry that clashes with the target feeling']], a: 3, e: ['Tính năng tốt ở game này có thể hại game khác, vì cảm xúc đích khác nhau.', 'A feature that helps one game can hurt another with a different target feeling.'] },
+    { t: 'order', q: ['Sửa một game theo MDA:', 'Fix a game with MDA:'], items: [['Nói rõ cảm xúc muốn có', 'Name the target feeling'], ['Quan sát người chơi đang làm gì', 'Watch what players do'], ['Tìm luật gây ra hành vi đó', 'Find the rule behind it'], ['Đổi một luật hoặc một con số', 'Change one rule or number'], ['Chơi thử lại', 'Playtest again']], e: ['Đổi từng thứ một mới biết thứ nào có tác dụng.', 'Change one thing at a time to know what worked.'] },
+    { t: 'mc', q: ['Kiểu vui “khám phá” hợp với cơ chế nào nhất?', 'Which mechanic suits “discovery” fun best?'], o: [['Đếm ngược 60 giây', 'A 60-second countdown'], ['Bản đồ mở dần khi đi tới, có lối tắt giấu kín', 'A map that reveals as you walk, with hidden shortcuts'], ['Bấm nhanh để thắng', 'Mash to win'], ['Điểm danh nhận quà', 'Daily check-in']], a: 1, e: ['Khám phá cần có thứ chưa biết và quyền tự đi tìm.', 'Discovery needs unknowns and freedom to look for them.'] },
   ],
 };
 export default unit;

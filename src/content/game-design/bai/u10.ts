@@ -28,6 +28,7 @@ const unit: Unit = {
       tag: ['Review', 'Review'],
       p: ['“Gameplay hay, hình đẹp” là vô nghĩa. Sếp cần: làm được không và vấn đề bên trong; làm bao lâu, cần ai; kiếm tiền ở đâu (Hook, điểm xem Ads); góp ý cải tiến kèm lý do. Bài review cho thấy tư duy của bạn. Khi xin việc, review chính game của studio đó là tốt nhất.', '“Fun gameplay, nice art” says nothing. A lead needs: can we build it and what\'s inside; how long, who; how it earns (hooks, ad points); improvements with reasons. A review shows how you think. When applying, review that studio\'s own game.'],
     },
+    { h: ['Review 4 đoạn', '4-paragraph review'], tag: ['Mẫu', 'Template'], p: ['Kết luận, thấy gì, vì sao có tác dụng, áp dụng cho mình.', 'Verdict, what I saw, why it works, what we should do.'] },
   ],
   ex: [
     {
@@ -93,6 +94,12 @@ const unit: Unit = {
       ],
       e: ['Có kế hoạch thì mới thành thư viện cá nhân.', 'A plan builds your personal library.'],
     },
+    { t: 'mc', q: ['Trong review cho sếp, câu nào nên đứng đầu?', 'What goes first in a review for your boss?'], o: [['Kết luận và việc nên làm', 'The verdict and what to do'], ['Lịch sử studio làm game đó', 'The studio’s history'], ['Danh sách mọi tính năng', 'A full feature list'], ['Điểm đồ họa', 'An art score']], a: 0, e: ['Người bận chỉ đọc vài dòng đầu.', 'Busy people read the first lines.'] },
+    { t: 'mc', q: ['Câu nào là quan sát chứ không phải cảm tính?', 'Which is an observation rather than taste?'], o: [['“Quảng cáo khó chịu”', '“The ads are annoying”'], ['“Quảng cáo đầu tiên hiện sau màn 5, ở phút 3:10”', '“The first ad appears after level 5, at 3:10”'], ['“Game này tham tiền”', '“This game is greedy”'], ['“Mình không thích”', '“I do not like it”']], a: 1, e: ['Người khác mở game ra kiểm tra lại được câu đó.', 'Someone else can open the game and verify it.'] },
+    { t: 'mc', q: ['Bạn ghét một game đang rất thành công. Là GD, nên làm gì?', 'You hate a very successful game. As a GD you…'], o: [['Kết luận người chơi kém gu', 'Decide players have bad taste'], ['Bỏ qua', 'Skip it'], ['Tìm hiểu nó làm tốt điều gì cho ai', 'Find out what it does well, and for whom'], ['Viết review 1 sao', 'Write a 1-star review']], a: 2, e: ['Bạn không phải người chơi mục tiêu của mọi game.', 'You are not the target player of every game.'] },
+    { t: 'mc', q: ['Vì sao ghi mốc thời gian khi tháo game?', 'Why log timestamps in a teardown?'], o: [['Để tính tiền công', 'To bill hours'], ['Để chép y nguyên', 'To clone it exactly'], ['Không cần thiết', 'No reason'], ['Để thấy nhịp: bao lâu có một thứ mới, một phần thưởng', 'To see pacing: how often something new or rewarding arrives']], a: 3, e: ['So nhịp của 5 game cùng loại sẽ thấy quy ước chung và chỗ khác biệt.', 'Compare 5 similar games and conventions and outliers appear.'] },
+    { t: 'mc', q: ['Tuần đầu đi làm, bạn không hiểu một từ trong cuộc họp. Tốt nhất là?', 'In week one you do not know a term used in a meeting. Best move?'], o: [['Ghi lại rồi hỏi ngay sau họp, thêm vào sổ thuật ngữ', 'Note it, ask right after, add it to your glossary'], ['Gật đầu', 'Nod along'], ['Đoán', 'Guess'], ['Nghỉ họp lần sau', 'Skip the next one']], a: 0, e: ['Người mới được hỏi thoải mái. Ba tháng sau hỏi lại thì khó hơn.', 'Newcomers may ask freely; it is harder three months in.'] },
+    { t: 'order', q: ['Từ chơi tới đề xuất:', 'From playing to proposing:'], items: [['Chơi một lượt cho vui', 'Play once for fun'], ['Chơi lại, ghi mốc và cảm giác', 'Replay, logging times and feelings'], ['Hỏi vì sao nó có tác dụng', 'Ask why it works'], ['So với 2 game cùng loại', 'Compare 2 similar games'], ['Viết đề xuất cho game mình', 'Write a proposal for your game']], e: ['Lượt đầu chơi như người chơi, để giữ cảm giác thật.', 'The first run is as a player, to keep the real feeling.'] },
   ],
 };
 export default unit;
