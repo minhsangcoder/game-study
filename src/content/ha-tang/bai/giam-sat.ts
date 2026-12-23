@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: '"Web hôm qua bị sao ấy" là câu bạn sẽ nghe từ người dùng. Không có log và số liệu thì bạn chỉ đoán. Có observability thì bạn mở dashboard là thấy 21:03 bị lỗi 500 ở API chấm công do database hết kết nối.',
   src: ['otel', 'sre'],
+  tu: [
+    { t: 'Bốn tín hiệu vàng', n: 'Độ trễ, lưu lượng, lỗi và độ bão hòa. Theo Google, chỉ đo được bốn thứ thì đo bốn thứ này.', dung: 'Đo độ trễ của yêu cầu lỗi riêng với yêu cầu thành công.', vd: 'Độ bão hòa là hệ thống đã “đầy” tới đâu, ví dụ bộ nhớ còn bao nhiêu.', loi: 'Chỉ nhìn CPU.', src: ['sreMon'] },
+    { t: 'SLI và SLO', n: 'SLI là số đo chất lượng dịch vụ. SLO là mức mà số đo đó phải đạt.', dung: 'Chọn số đo khách cảm nhận được, rồi mới đặt mức.', vd: 'Google từng cố tình cho dịch vụ Chubby ngừng một lúc, vì nó chạy tốt hơn SLO khiến người khác quên chuẩn bị cho lúc nó hỏng.', loi: 'Đặt SLO 100%.', src: ['sreSlo'] },
+    { t: 'Vết (trace) và đoạn (span)', n: 'Vết là đường đi của một yêu cầu qua các dịch vụ. Mỗi việc trong đó là một đoạn.', dung: 'Khi trang chậm, mở vết ra xem đoạn nào dài nhất.', vd: 'Yêu cầu “đặt hàng” có các đoạn: kiểm tra kho, trừ tiền, gửi thư.', loi: 'Ghi log ba nơi mà không có mã chung để nối lại.', src: ['otelGloss'] },
+    { t: 'Báo cáo sau sự cố không đổ lỗi', n: 'Bản ghi lại sự cố, ảnh hưởng, cách xử lý, nguyên nhân và việc cần làm, mà không quy tội cho ai.', dung: 'Quy định trước khi nào phải viết, ví dụ có mất dữ liệu hoặc khách không vào được.', vd: 'Theo sách SRE của Google, bản này tin rằng mọi người đều có ý tốt và làm theo thông tin họ có lúc đó.', loi: 'Kết luận “do người trực bất cẩn” rồi dừng.', src: ['srePost'] },
+  ],
   lecture: [
     { k: 'h', t: 'Ba trụ cột của observability' },
     { k: 'vd', h: 'Logs', t: ['Chuyện gì đã xảy ra, chi tiết từng sự kiện.'] },

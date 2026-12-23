@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Test giống dây an toàn khi leo núi: không làm bạn leo nhanh hơn, nhưng cho bạn dám bước. Khi AI viết phần lớn code, dây này càng quan trọng.',
   src: ['playwright', 'fastcheck', 'stryker'],
+  tu: [
+    { t: 'Kim tự tháp kiểm thử', n: 'Nên có nhiều test nhỏ chạy nhanh ở đáy, và ít test chạy qua giao diện ở đỉnh.', dung: 'Lỗi lọt tới test giao diện thì viết thêm một test nhỏ bắt đúng lỗi đó.', vd: 'Mike Cohn phổ biến hình ảnh này trong cuốn Succeeding with Agile (2009).', loi: 'Chỉ có test bấm qua giao diện: chậm và hay hỏng.', src: ['fPyr'] },
+    { t: 'Mock, stub, fake', n: 'Vật thay thế trong test. Stub trả câu trả lời soạn sẵn, mock kiểm tra được gọi đúng không, fake chạy thật nhưng đơn giản hơn.', dung: 'Chỉ thay những thứ ở ngoài: mạng, giờ, thanh toán.', vd: 'Database chạy trong bộ nhớ là fake. Dịch vụ thư ghi lại số thư đã gửi là spy.', loi: 'Thay hết mọi thứ, test chỉ còn kiểm tra vật thay thế.', src: ['fMock'] },
+    { t: 'Test chập chờn (flaky)', n: 'Test lúc qua lúc không dù code không đổi.', dung: 'Chờ điều kiện cụ thể, đừng chờ số giây cố định. Playwright tự chờ nút hiện ra và bấm được rồi mới bấm.', vd: 'Playwright đánh dấu “flaky” cho test hỏng lần đầu nhưng chạy lại thì qua.', loi: 'Bật chạy lại rồi quên luôn nguyên nhân.', src: ['pwRetry', 'pwAuto'] },
+    { t: 'Kiểm thử theo tính chất', n: 'Nêu một điều luôn đúng, máy tự sinh nhiều đầu vào ngẫu nhiên để tìm chỗ sai.', dung: 'Bắt đầu với hàm có thể đi rồi về, như nén rồi giải nén.', vd: '“Sắp xếp xong thì số phần tử không đổi.” fast-check mặc định thử 100 đầu vào, và tự rút gọn ca bị sai.', loi: 'Viết lại y nguyên công thức của hàm trong test.', src: ['fcProp'] },
+  ],
   lecture: [
     { k: 'h', t: 'Test cái gì, bao nhiêu là đủ?' },
     { k: 'list', items: [

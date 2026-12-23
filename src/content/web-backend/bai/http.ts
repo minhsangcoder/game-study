@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Mỗi lần bạn mở một trang web là một cuộc hỏi đáp. Hiểu cuộc hỏi đáp đó, bạn tự đọc được phần lớn lỗi web.',
   src: ['mdn', 'rfc', 'query'],
+  tu: [
+    { t: 'Bất biến khi lặp (idempotent)', n: 'Gửi một lần hay gửi nhiều lần giống nhau thì kết quả mong muốn trên máy chủ vẫn như nhau.', dung: 'Mất mạng giữa chừng: phương thức idempotent thì gửi lại được, còn POST thì phải nghĩ trước.', vd: '`DELETE /mon/7` gọi ba lần: lần đầu trả 200, các lần sau trả 404, nhưng món 7 vẫn chỉ bị xóa. `POST /them-dong` gọi ba lần thì thêm ba dòng.', loi: 'Nghĩ idempotent là câu trả lời phải giống nhau. Chỉ kết quả trên máy chủ cần giống.', src: ['gIdem'] },
+    { t: 'Cookie', n: 'Mẩu dữ liệu nhỏ máy chủ gửi, trình duyệt giữ lại và gửi kèm ở các lần sau.', dung: 'Cookie giữ phiên đăng nhập thì đặt `HttpOnly` (JavaScript không đọc được) và `Secure` (chỉ gửi qua HTTPS).', vd: '`Set-Cookie: id=a3fWa; Secure; HttpOnly`', loi: 'Để thông tin quan trọng trong cookie mà JavaScript đọc được.', src: ['gCookie', 'cookieGuide'] },
+    { t: 'Mã trạng thái', n: 'Con số ba chữ số trong câu trả lời, cho biết yêu cầu ra sao. Chữ số đầu là nhóm.', dung: 'Đọc chữ số đầu trước: 2 là được, 3 là chuyển hướng, 4 là lỗi phía gửi, 5 là lỗi phía máy chủ.', vd: '201 là đã tạo xong, 409 là xung đột, 429 là gửi quá nhiều.', loi: 'Trả 200 cho mọi thứ rồi ghi lỗi trong nội dung.', src: ['httpStatus'] },
+    { t: 'ETag', n: 'Chuỗi do máy chủ đặt để nhận ra một phiên bản của nội dung.', dung: 'Trình duyệt gửi lại chuỗi này trong `If-None-Match`. Nội dung chưa đổi thì máy chủ trả 304, khỏi gửi lại cả file.', vd: 'Máy chủ có thể lấy mã băm của nội dung làm ETag. Sửa một chữ là chuỗi đổi.', loi: 'Nghĩ 304 là lỗi.', src: ['cacheGuide'] },
+  ],
   lecture: [
     { k: 'h', t: 'Một câu hỏi, một câu trả lời' },
     { k: 'p', t: 'Hãy tưởng tượng quán ăn: bạn (trình duyệt) ghi phiếu gọi món, người phục vụ mang vào bếp (máy chủ), rồi mang ra một món hoặc một lời xin lỗi. Phiếu gọi món là **request**, thứ mang ra là **response**. Bếp không tự mang gì ra nếu bạn không gọi.' },

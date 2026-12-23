@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'App nội bộ công ty có nhiều vai trò: chủ, kế toán, quản lý phòng, nhân viên. Mỗi người chỉ được xem đúng phần của mình. Sai ở đây là lỗ hổng nghiêm trọng nhất (A01).',
   src: ['sheets', 'nist'],
+  tu: [
+    { t: 'Xác thực và phân quyền', n: 'Xác thực là kiểm tra bạn là ai. Phân quyền là kiểm tra bạn có được làm việc này không.', dung: 'Kiểm tra theo thứ tự: chưa biết là ai thì trả 401, biết rồi mà không được phép thì trả 403.', vd: 'Khách thường và quản trị viên đều đăng nhập được, nhưng chỉ quản trị viên được xóa sách.', loi: 'Nghĩ đăng nhập rồi là được làm mọi việc.', src: ['owAuthn', 'owAuthz'] },
+    { t: 'Muối (salt) và băm mật khẩu', n: 'Băm là đổi mật khẩu thành chuỗi không dịch ngược được. Muối là dữ liệu ngẫu nhiên thêm vào mỗi mật khẩu trước khi băm.', dung: 'Dùng Argon2id, bcrypt hoặc PBKDF2 có sẵn trong thư viện. Chúng cố tình chậm.', vd: 'Hai người cùng đặt `123456`, nhờ muối khác nhau nên hai chuỗi lưu lại khác nhau.', loi: 'Dùng SHA-256 vì nó nhanh. Nhanh cho bạn thì cũng nhanh cho kẻ dò.', src: ['gSalt', 'owPass'] },
+    { t: 'JWT', n: 'Chuỗi gồm ba phần nối bằng dấu chấm: phần đầu, nội dung, chữ ký. Máy chủ xem chữ ký là biết có bị sửa không.', dung: 'Đặt hạn ngắn, và quy định trước thuật toán chữ ký được chấp nhận.', vd: 'Nội dung chỉ được mã hóa base64url, ai cầm cũng đọc được. Đừng để bí mật trong đó.', loi: 'Nghĩ thu hồi được ngay. Muốn thu hồi sớm thì phải tra thêm một nơi lưu.', src: ['wJwt'] },
+    { t: 'Xác thực nhiều lớp (MFA)', n: 'Đòi ít nhất hai loại bằng chứng khác nhau: điều bạn biết, thứ bạn có, đặc điểm của bạn.', dung: 'Bật cho tài khoản quản trị trước tiên.', vd: 'Mật khẩu cộng mã trên điện thoại là hai loại. Mật khẩu cộng mã PIN vẫn chỉ là một loại.', loi: 'Coi câu hỏi bí mật là lớp thứ hai.', src: ['owMfa'] },
+  ],
   lecture: [
     { k: 'h', t: 'Phân biệt' },
     { k: 'list', items: [

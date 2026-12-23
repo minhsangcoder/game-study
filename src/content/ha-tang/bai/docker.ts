@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: '“Trên máy em vẫn chạy mà!” Docker sinh ra để kết thúc câu nói đó: đóng gói app cùng mọi thứ nó cần. Bài này giúp gói hàng nhỏ và an toàn hơn.',
   src: ['docker'],
+  tu: [
+    { t: 'Ảnh (image) và container', n: 'Ảnh là gói chứa phần mềm và mọi thứ nó cần. Container là một bản đang chạy từ ảnh đó.', dung: 'Sửa app thì build ảnh mới rồi chạy container mới, đừng sửa bên trong container.', vd: 'Từ một ảnh `nginx` có thể chạy ba container cùng lúc.', loi: 'Lưu dữ liệu trong container rồi xóa mất.', src: ['k8sImage', 'k8sCont'] },
+    { t: 'Lớp (layer) và bộ nhớ đệm khi build', n: 'Mỗi lệnh trong Dockerfile tạo một lớp chồng lên lớp trước. Lớp nào đổi thì các lớp sau phải làm lại.', dung: 'Chép file ít đổi trước (danh sách thư viện), chép mã nguồn sau.', vd: '`COPY package.json` rồi `RUN npm ci` rồi mới `COPY . .`: sửa code mà không phải cài lại thư viện.', loi: 'Để `COPY . .` lên đầu.', src: ['dkLayer', 'dkCache'] },
+    { t: 'Build nhiều giai đoạn', n: 'Dockerfile có nhiều `FROM`. Giai đoạn sau chỉ chép thứ cần từ giai đoạn trước.', dung: 'Dùng ảnh đủ công cụ để build, ảnh gọn để chạy.', vd: 'Tài liệu Docker build một chương trình Go ở giai đoạn đầu, rồi chỉ chép file chạy sang giai đoạn sau.', loi: 'Đưa cả công cụ build lên máy chủ.', src: ['dkMulti'] },
+    { t: 'Volume', n: 'Nơi lưu dữ liệu lâu dài do Docker quản lý, không mất khi container bị xóa.', dung: 'Dùng cho dữ liệu của database. Lúc lập trình muốn thấy ngay file vừa sửa thì dùng bind mount, tức gắn thẳng thư mục của máy.', vd: '`docker run -v du-lieu:/var/lib/postgresql/data postgres:17`', loi: 'Nghĩ volume là bản sao lưu.', src: ['dkVol'] },
+  ],
   lecture: [
     { k: 'h', t: 'Dockerfile nhiều giai đoạn' },
     { k: 'ma', l: [

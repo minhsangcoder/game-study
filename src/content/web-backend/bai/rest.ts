@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'API tốt giống một cuốn thực đơn rõ ràng: người dùng đoán được món tiếp theo nằm ở đâu. Ta sẽ thiết kế API cho một app nội bộ công ty nhỏ.',
   src: ['mdn', 'rfc'],
+  tu: [
+    { t: 'REST', n: 'Kiểu thiết kế trong đó mỗi thứ là một “tài nguyên” có địa chỉ, và được thao tác theo cách chuẩn chung.', dung: 'Đường dẫn là danh từ, việc cần làm nằm ở phương thức HTTP.', vd: 'Roy Fielding mô tả REST trong luận án tiến sĩ. Ví dụ đường dẫn: `GET /sach/12`, `DELETE /sach/12`.', loi: 'Đặt đường dẫn kiểu `/layDanhSachSach`.', src: ['gRest', 'owRest'] },
+    { t: 'JSON', n: 'Dạng chữ để trao đổi dữ liệu: số, chuỗi, đúng sai, null, mảng và đối tượng.', dung: 'Ngày giờ không có kiểu riêng, nên thống nhất viết thành chuỗi dạng `2026-12-24T09:00:00Z`.', vd: '`{ "ten": "Dế Mèn", "gia": 45000, "conHang": true }`', loi: 'Để dấu phẩy thừa ở cuối, hoặc viết ghi chú trong JSON.', src: ['gJson'] },
+    { t: 'OpenAPI', n: 'Cách chuẩn để mô tả một API HTTP, cho cả người và máy đọc được mà không cần xem mã nguồn.', dung: 'Viết file mô tả rồi dùng công cụ sinh ra trang tài liệu và trang gọi thử.', vd: 'Một file mô tả ghi: `GET /sach` nhận `trang`, trả về mảng sách.', loi: 'Viết mô tả một lần rồi để nó lệch với API thật.', src: ['openapiSpec'] },
+  ],
   lecture: [
     { k: 'h', t: 'Đường dẫn là danh từ, phương thức là động từ' },
     { k: 'p', t: 'REST xoay quanh **tài nguyên**: nhân viên, ngày công, đơn nghỉ phép. Đường dẫn gọi tên tài nguyên, còn hành động đã có phương thức HTTP lo.' },

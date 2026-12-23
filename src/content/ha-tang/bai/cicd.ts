@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Khi nhiều AI agent và bạn cùng sửa code, CI là "người gác cổng": không qua test thì không được merge. CD giúp deploy 10 lần/ngày mà không sợ, vì mỗi lần đều giống hệt nhau.',
   src: ['gha', 'dora'],
+  tu: [
+    { t: 'Tích hợp liên tục (CI)', n: 'Đẩy code lên thường xuyên, mỗi lần máy tự build và chạy test để báo lỗi sớm.', dung: 'Bắt đầu bằng ba việc: kiểm tra cú pháp, chạy test, build.', vd: 'GitHub Actions chạy khi có pull request, và hiện kết quả ngay trên trang đó.', loi: 'Để CI đỏ nhiều ngày thành quen.', src: ['ghaCi'] },
+    { t: 'Workflow, job, runner', n: 'Workflow là quy trình tự động, chạy khi có sự kiện. Nó gồm các job, mỗi job chạy trên một máy gọi là runner.', dung: 'Các job mặc định chạy song song. Cần chờ nhau thì ghi `needs`.', vd: 'Mở một pull request là sự kiện, nó kích hoạt job chạy test trên máy Linux của GitHub.', loi: 'Nghĩ hai job dùng chung ổ đĩa. Mỗi job là một máy mới.', src: ['ghaBasic'] },
+    { t: 'Triển khai xanh lam, xanh lá (blue-green)', n: 'Giữ hai môi trường giống nhau. Bản mới lên bên đang rảnh, thử xong thì chuyển khách sang.', dung: 'Hỏng thì chuyển ngược về bên cũ, vì nó vẫn đang chạy.', vd: 'Đổi hướng ở bộ định tuyến là xong, khách không thấy gián đoạn.', loi: 'Quên rằng hai bên có thể dùng chung một database.', src: ['fBlue'] },
+    { t: 'Phát hành thăm dò (canary)', n: 'Đưa bản mới cho một nhóm nhỏ trước, ổn thì mở rộng dần.', dung: 'Đặt trước số đo nào xấu đi thì dừng.', vd: 'Tên lấy từ chim hoàng yến thợ mỏ mang xuống hầm để báo khí độc. Facebook cho nhân viên nội bộ dùng bản mới trước tiên.', loi: 'Mở cho 5% khách mà không ai nhìn số đo.', src: ['fCanary'] },
+  ],
   lecture: [
     { k: 'h', t: 'Khái niệm' },
     { k: 'list', items: [

@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Trang chạy được là mới xong một nửa. Bài này là danh sách để đi từ “chạy được” tới “chạy tốt”: ai cũng dùng được, nhanh, và sửa về sau không khổ.',
   src: ['webdev', 'tshandbook'],
+  tu: [
+    { t: 'LCP', n: 'Thời điểm hiện ra ảnh hoặc khối chữ lớn nhất trong khung nhìn, tính từ lúc bắt đầu tải.', dung: 'Tìm phần tử lớn nhất đó trước, rồi mới tối ưu đúng nó.', vd: 'Ảnh bìa ở đầu trang thường là phần tử này.', loi: 'Đặt `loading="lazy"` cho chính ảnh bìa.', src: ['gLcp'] },
+    { t: 'CLS', n: 'Số đo mức độ các phần trên trang tự xê dịch ngoài ý muốn.', dung: 'Luôn ghi `width` và `height` cho ảnh và video.', vd: 'Bạn định bấm một nút, quảng cáo hiện ra đẩy nút xuống, bạn bấm nhầm.', loi: 'Chèn thông báo lên đầu trang sau khi trang đã hiện.', src: ['gCls'] },
+    { t: 'Chờ ngừng gõ (debounce)', n: 'Gom nhiều lần gọi sát nhau thành một, chỉ chạy khi đã ngừng một lúc.', dung: 'Dùng cho ô tìm kiếm. Muốn chạy đều đặn lúc đang cuộn thì dùng throttle.', vd: 'Gõ “game” là bốn lần bấm phím, nhưng chỉ gửi một lần tìm sau khi ngừng gõ.', loi: 'Đặt chờ quá lâu, người dùng tưởng máy treo.', src: ['gDeb'] },
+    { t: 'Closure', n: 'Hàm bên trong vẫn dùng được biến của hàm bên ngoài, dù hàm ngoài đã chạy xong.', dung: 'Dùng để giữ một biến riêng, người ngoài không sửa được.', vd: 'Hàm `createCounter()` của MDN trả về một hàm đếm: gọi ba lần ra 1, 2, 3.', loi: 'Trong React, giữ nhầm giá trị cũ vì hàm được tạo từ lần vẽ trước.', src: ['gClo'] },
+  ],
   lecture: [
     { k: 'h', t: 'HTML/CSS' },
     { k: 'list', items: [

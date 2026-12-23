@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Gần như mọi server (VPS, Docker container, GitHub Actions, Render, Railway) đều chạy Linux. Khi web bán hàng lỗi lúc 11 giờ đêm, bạn phải SSH vào xem log, kiểm tra tiến trình, đổi cấu hình. Vercel che giấu phần này, nhưng khi tự mở server game cho bạn bè chơi chung thì bạn phải tự làm.',
   src: ['journey', 'bandit'],
+  tu: [
+    { t: 'Quyền file', n: 'Ai được đọc, ghi, chạy một file, chia cho chủ, nhóm và mọi người khác.', dung: 'Đọc số từng chữ: đọc 4, ghi 2, chạy 1. Cộng lại cho mỗi nhóm người.', vd: '`chmod 640 cau-hinh.env`: chủ đọc và ghi, nhóm chỉ đọc, người khác không gì cả.', loi: 'Dùng `777` cho hết lỗi.', src: ['coreutils'] },
+    { t: 'Ống nối (pipe)', n: 'Dấu `|` đưa kết quả của lệnh trước làm đầu vào cho lệnh sau.', dung: 'Ghép từng lệnh một, chạy thử sau mỗi lần ghép.', vd: '`sort truy-cap.log | uniq -c | sort -rn | head` cho ra những dòng lặp nhiều nhất.', loi: 'Quên rằng mặc định mã thoát chỉ là của lệnh cuối.', src: ['bashMan'] },
+    { t: 'Mã thoát (exit status)', n: 'Con số từ 0 đến 255 mỗi lệnh trả về. 0 là thành công.', dung: 'Xem bằng `echo $?`. Nối bằng `&&` để chỉ chạy tiếp khi lệnh trước thành công.', vd: '`npm test && npm run build`: test hỏng thì không build.', loi: 'Đọc 0 là sai vì quen với lập trình.', src: ['bashMan'] },
+    { t: 'Tín hiệu (signal)', n: 'Lời nhắn hệ điều hành gửi cho chương trình. SIGTERM (15) xin dừng, SIGKILL (9) dừng ngay, không từ chối được.', dung: 'Dùng `kill <số>` trước, để chương trình kịp dọn dẹp. Không được mới tới `kill -9`.', vd: 'Theo hướng dẫn Linux, SIGKILL không thể bị bắt, chặn hay bỏ qua.', loi: 'Dùng `kill -9` ngay từ đầu với database.', src: ['manSig'] },
+  ],
   lecture: [
     { k: 'h', t: 'Mô hình tư duy: "mọi thứ là file"' },
     { k: 'p', t: 'Linux có một cây thư mục duy nhất bắt đầu từ `/` (không có ổ C:, D: như Windows). Ổ cứng, USB, thậm chí thông tin CPU đều xuất hiện như file.' },

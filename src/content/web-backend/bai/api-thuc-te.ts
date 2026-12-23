@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'API là "hợp đồng" giữa frontend, app di động, và cả các AI agent bạn nhờ code. API thiết kế tốt thì frontend viết nhanh, ít bug, dễ mở rộng. Đây cũng là phần hay bị hỏi khi đi phỏng vấn.',
   src: ['rfc9457', 'openapi'],
+  tu: [
+    { t: 'Webhook', n: 'Địa chỉ HTTP bạn đưa cho bên khác, để khi có sự kiện thì họ gọi sang.', dung: 'Trả lời thật nhanh, việc nặng làm sau. Kiểm tra chữ ký để biết đúng bên đó gọi.', vd: 'Đẩy code lên kho thì kho gọi webhook sang máy CI để bắt đầu build. Jeff Lindsay đặt ra tên này năm 2007.', loi: 'Tin mọi yêu cầu gửi tới địa chỉ webhook.', src: ['wHook'] },
+    { t: 'Giới hạn tốc độ (rate limit)', n: 'Giới hạn số lần được gọi trong một khoảng thời gian, để máy chủ không quá tải.', dung: 'Vượt mức thì trả 429 và cho biết bao lâu nữa được gọi lại.', vd: 'Mỗi khách tối đa 60 lần mỗi phút là một mức để bắt đầu (số minh họa).', loi: 'Chỉ đếm theo địa chỉ IP, khiến cả công ty dùng chung mạng bị chặn.', src: ['gRate', 'httpStatus'] },
+    { t: 'Hợp đồng (API)', n: 'API là phần một chương trình mở ra cho chương trình khác dùng, giống bản hợp đồng giữa hai bên.', dung: 'Đã có người dùng thì chỉ thêm, đừng đổi tên hay bỏ trường.', vd: 'Trình duyệt cũng cho web dùng API, ví dụ để lấy vị trí hoặc gửi thông báo.', loi: 'Đổi `gia` thành `price` rồi mới báo cho bên dùng.', src: ['gApi'] },
+  ],
   lecture: [
     { k: 'h', t: 'Định dạng phản hồi thống nhất' },
     { k: 'ma', l: [

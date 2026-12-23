@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Khi server game lỗi lúc 11 giờ đêm, bạn phải tự vào xem log và bật nó dậy. Hoặc bạn dạy máy tự làm việc đó, rồi đi ngủ.',
   src: ['journey'],
+  tu: [
+    { t: 'SSH', n: 'Giao thức vào máy từ xa an toàn qua mạng không an toàn.', dung: 'Dùng cặp khóa: khóa riêng ở máy bạn, khóa công khai để trong `~/.ssh/authorized_keys` trên máy chủ.', vd: 'Tatu Ylönen thiết kế SSH năm 1995. Cổng mặc định là 22.', loi: 'Gửi khóa riêng cho người khác qua chat.', src: ['wSsh'] },
+    { t: 'Dịch vụ (systemd service)', n: 'File mô tả cách chạy một chương trình nền, để hệ thống tự bật và tự dựng lại khi nó hỏng.', dung: 'Ghi `Restart=on-failure` để tự chạy lại khi chương trình lỗi.', vd: '`systemctl status ten-app` xem đang chạy hay không, `journalctl -u ten-app` xem nhật ký.', loi: 'Chạy app bằng tay trong cửa sổ SSH rồi đóng cửa sổ.', src: ['sysService'] },
+    { t: 'Hẹn giờ (systemd timer)', n: 'File hẹn lúc chạy một dịch vụ.', dung: 'Đặt `Persistent=true` để chạy bù nếu lúc đó máy đang tắt.', vd: 'Sao lưu lúc 2 giờ sáng, máy tắt lúc đó thì bật lên sẽ chạy ngay.', loi: 'Hẹn giờ mà không có gì báo khi việc đó hỏng.', src: ['sysTimer'] },
+    { t: 'Proxy ngược (reverse proxy)', n: 'Máy đứng trước app, nhận yêu cầu của khách rồi chuyển vào trong.', dung: 'Để nó lo HTTPS, nén, và chia tải. App chỉ nghe ở địa chỉ nội bộ.', vd: 'Nginx, Caddy, HAProxy đều làm được việc này.', loi: 'Vẫn mở cổng của app ra Internet, thành ra có hai lối vào.', src: ['wRev'] },
+  ],
   lecture: [
     { k: 'h', t: 'Quản lý dịch vụ với systemd' },
     { k: 'p', t: 'Để server game chạy mãi kể cả khi bạn tắt SSH hoặc máy khởi động lại, tạo một service:' },

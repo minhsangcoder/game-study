@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'AI viết code rất nhanh nhưng hay bỏ sót kiểm tra quyền và validate. Người review cuối cùng là bạn. Một lỗ hổng ở app nội bộ công ty có thể làm lộ lương, giấy tờ tùy thân, số tài khoản của mọi nhân viên.',
   src: ['owasp', 'sheets', 'portswigger'],
+  tu: [
+    { t: 'XSS', n: 'Kẻ tấn công chèn được mã của họ vào trang của bạn, và mã đó chạy như mã của chính bạn.', dung: 'Hiện chữ người dùng thì luôn hiện như chữ, đừng gắn thẳng vào HTML.', vd: 'Bình luận `<script>…</script>` được in nguyên ra trang thì mọi người mở trang đều chạy nó.', loi: 'Nghĩ dùng React là miễn nhiễm. `dangerouslySetInnerHTML` vẫn mở cửa.', src: ['gXss', 'owXss'] },
+    { t: 'CSP', n: 'Header dặn trình duyệt chỉ chạy mã và tải file từ những nơi bạn cho phép.', dung: 'Là lớp chắn thêm, không thay cho việc xử lý chữ người dùng. Thử ở chế độ chỉ báo cáo trước.', vd: '`Content-Security-Policy: script-src \'self\'` chặn mã viết thẳng trong trang.', loi: 'Thêm `\'unsafe-inline\'` cho hết lỗi, thế là mất tác dụng chính.', src: ['gCsp', 'owCsp'] },
+    { t: 'Chuỗi cung ứng phần mềm', n: 'Mọi bước và công cụ góp vào sản phẩm: thư viện, trình soạn thảo, hệ thống build, kho code.', dung: 'Khóa phiên bản thư viện, xem lại trước khi nâng cấp.', vd: 'Một app nhỏ có thể kéo theo hàng trăm thư viện do người khác viết.', loi: 'Chỉ kiểm tra code mình viết.', src: ['owSupply'] },
+    { t: 'SSRF', n: 'Kẻ tấn công khiến máy chủ của bạn gọi tới một địa chỉ do họ chọn, kể cả bên trong mạng nội bộ.', dung: 'Chỉ cho gọi tới danh sách địa chỉ đã duyệt.', vd: 'Ô “nhập link ảnh” nhận `http://localhost:9200`, máy chủ đi lấy hộ và trả về dữ liệu nội bộ.', loi: 'Chỉ kiểm tra chữ `http` ở đầu.', src: ['owSsrf'] },
+  ],
   lecture: [
     { k: 'h', t: 'Nguyên lý nền' },
     { k: 'list', items: [

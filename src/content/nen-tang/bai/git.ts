@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Ai dùng Git cũng có ngày lỡ tay. Biết cách quay lại thì bạn dám thử, và đỡ sợ khi giao code cho AI sửa.',
   src: ['progit'],
+  tu: [
+    { t: 'Commit và nhánh (branch)', n: 'Commit là một lần lưu lại toàn bộ dự án, kèm người viết và lời nhắn. Nhánh là một dòng phát triển, trỏ tới commit mới nhất của dòng đó.', dung: 'Mỗi commit một việc. Mỗi tính năng một nhánh.', vd: 'Tạo nhánh mới chỉ là thêm một cái nhãn, nên nhanh ngay cả với dự án rất lớn.', loi: 'Gom một tuần làm việc vào một commit “update”.', src: ['gitGloss'] },
+    { t: 'Gộp (merge)', n: 'Đưa thay đổi của nhánh khác vào nhánh hiện tại. Chỗ hai bên cùng sửa thì bạn phải tự chọn.', dung: 'Kéo nhánh chính về thường xuyên để xung đột nhỏ.', vd: 'Nhánh hiện tại chưa có gì mới thì Git chỉ dời nhãn tới trước, gọi là fast-forward.', loi: 'Xóa bừa một bên khi gặp xung đột.', src: ['gitGloss'] },
+    { t: 'Rebase', n: 'Làm lại các commit của nhánh trên một điểm bắt đầu khác.', dung: 'Dùng cho nhánh riêng của mình trước khi gửi, để lịch sử gọn.', vd: 'Nhánh tách ra từ thứ Hai, `git rebase main` làm như thể bạn mới tách ra hôm nay.', loi: 'Rebase nhánh người khác đang dùng chung.', src: ['gitGloss'] },
+    { t: 'Reflog', n: 'Nhật ký trên máy bạn, ghi lại nhãn đã từng trỏ tới đâu.', dung: 'Lỡ tay mất commit thì mở `git reflog`, tìm mã rồi lấy lại.', vd: 'Sau `git reset --hard` nhầm, `git reset --hard HEAD@{1}` đưa về chỗ trước đó.', loi: 'Nghĩ nó có trên GitHub. Nó chỉ nằm trong máy bạn, và không giữ mãi.', src: ['gitGloss'] },
+  ],
   lecture: [
     { k: 'h', t: 'Bộ lệnh cho lúc nguy cấp' },
     { k: 'ma', l: [

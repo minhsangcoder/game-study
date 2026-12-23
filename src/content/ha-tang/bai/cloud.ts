@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Vercel đủ cho frontend, nhưng web có xử lý file nặng, game server WebSocket chạy lâu, hay lưu hàng nghìn ảnh sách thì cần hiểu cloud. Ba nhà lớn có dịch vụ tương đương nhau, học một cái là đọc được cả ba.',
   src: ['aws'],
+  tu: [
+    { t: 'IaaS, PaaS, SaaS', n: 'Thuê máy và mạng (IaaS), thuê nền chạy app (PaaS), hoặc dùng luôn phần mềm có sẵn (SaaS).', dung: 'Càng về cuối càng ít việc phải lo, và càng ít quyền tùy chỉnh.', vd: 'Máy ảo là IaaS. Google Docs và thư trên web là SaaS.', loi: 'Chọn IaaS vì rẻ mà không tính công chăm máy.', src: ['wCloud'] },
+    { t: 'Co giãn (elasticity)', n: 'Thêm hoặc bớt tài nguyên nhanh theo nhu cầu.', dung: 'Đặt cả mức tối đa để hóa đơn không chạy theo lỗi.', vd: 'Nhân thêm máy ảo khi đông khách, bộ cân bằng tải chia việc cho các máy.', loi: 'Chỉ đặt luật tăng, quên luật giảm.', src: ['wCloud'] },
+    { t: 'Chia sẻ trách nhiệm', n: 'Nhà cung cấp lo an toàn cho hạ tầng. Bạn lo cho app, tài khoản và cấu hình của mình.', dung: 'Với mỗi dịch vụ, viết ra: phần nào vẫn là việc của mình?', vd: 'Kho file để công khai do bạn cấu hình sai là lỗi của bạn, dù máy là của họ (ví dụ minh họa).', loi: 'Nghĩ lên cloud là an toàn sẵn.', src: ['wShared'] },
+    { t: 'RPO và RTO', n: 'RPO là chấp nhận mất tối đa bao nhiêu thời gian dữ liệu. RTO là phải chạy lại trong bao lâu.', dung: 'Hỏi chủ sản phẩm hai con số này trước, rồi mới chọn cách sao lưu.', vd: 'Sao lưu mỗi ngày một lần thì RPO là một ngày. Muốn tính bằng phút thì phải sao chép liên tục.', loi: 'Có sao lưu nhưng chưa đo thời gian khôi phục.', src: ['wDr'] },
+  ],
   lecture: [
     { k: 'h', t: 'Mô hình dịch vụ' },
     { k: 'bang', head: ['Mô hình', 'Bạn quản lý', 'Ví dụ'], rows: [

@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Truy vấn chạy 5 ms trên máy bạn với 100 dòng, rồi mất 8 giây khi có một triệu dòng. Bài này là những thứ quyết định khoảng cách đó (con số chỉ để minh họa).',
   src: ['pg'],
+  tu: [
+    { t: 'Chỉ mục (index)', n: 'Cấu trúc giúp tìm hàng nhanh mà không phải đọc cả bảng.', dung: 'Tạo cho cột hay dùng để lọc hoặc ghép bảng. Mỗi chỉ mục làm việc ghi chậm đi một chút.', vd: 'Giống mục lục tra từ ở cuối sách: tìm chữ, lật tới trang. `CREATE INDEX ON sach (tac_gia);`', loi: 'Tạo chỉ mục cho mọi cột.', src: ['pgIdx'] },
+    { t: 'Giao dịch (transaction)', n: 'Nhóm lệnh cùng thành công hoặc cùng thất bại.', dung: 'Các bước phải đi cùng nhau thì đặt giữa `BEGIN` và `COMMIT`.', vd: 'Chuyển 100 đô từ Alice sang Bob: trừ bên này và cộng bên kia phải cùng xảy ra, hoặc cùng không.', loi: 'Gọi dịch vụ bên ngoài ngay giữa giao dịch, làm người khác phải chờ.', src: ['pgGloss', 'pgTut'] },
+    { t: 'Khóa chết (deadlock)', n: 'Hai giao dịch, mỗi bên giữ một khóa và chờ khóa của bên kia.', dung: 'Luôn khóa các hàng theo cùng một thứ tự. Bị hủy thì thử lại.', vd: 'PostgreSQL tự phát hiện và hủy một trong hai để bên còn lại chạy tiếp.', loi: 'Tăng thời gian chờ để “chữa”.', src: ['pgMvcc'] },
+    { t: 'Hàm cửa sổ (window function)', n: 'Tính trên một nhóm hàng liên quan mà vẫn giữ nguyên từng hàng, không gộp lại như `GROUP BY`.', dung: 'Dùng khi cần xếp hạng, cộng dồn, hoặc so với hàng trước.', vd: '`avg(luong) OVER (PARTITION BY phong)` ghi lương trung bình của phòng cạnh từng người.', loi: 'Lọc kết quả của nó ngay trong `WHERE`. Phải bọc thêm một lớp truy vấn.', src: ['pgTut'] },
+  ],
   lecture: [
     { k: 'h', t: 'Index: vì sao truy vấn chậm' },
     { k: 'ma', l: [

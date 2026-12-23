@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Lỗi CORS, cookie không lưu, web chậm, WebSocket rớt trong game online, tên miền chưa trỏ đúng... đều là lỗi mạng. Hiểu đường đi của một request giúp bạn sửa trong 5 phút thay vì 5 giờ.',
   src: ['mdn', 'hanchungchi'],
+  tu: [
+    { t: 'DNS', n: 'Hệ thống đổi tên miền dễ nhớ thành địa chỉ IP bằng số.', dung: 'Web không vào được thì hỏi DNS trước: tên miền có trỏ đúng địa chỉ không?', vd: '`mozilla.org` được đổi thành một địa chỉ dạng `192.0.2.172`.', loi: 'Đổi bản ghi rồi mong cả thế giới thấy ngay. Nhiều nơi còn nhớ bản cũ một lúc.', src: ['gDns'] },
+    { t: 'Cổng (port)', n: 'Số chỉ một điểm nhận kết nối trên máy có địa chỉ IP.', dung: 'Hai chương trình không dùng chung một cổng được. Báo “address in use” là cổng đã có người dùng.', vd: 'HTTP mặc định ở cổng 80, HTTPS ở cổng 443, gửi thư SMTP ở cổng 25.', loi: 'Mở mọi cổng ra Internet cho tiện.', src: ['gPort'] },
+    { t: 'TCP', n: 'Giao thức bảo đảm dữ liệu tới đủ và đúng thứ tự.', dung: 'Trước khi gửi, hai bên bắt tay ba bước: SYN, SYN-ACK, ACK. Nên mỗi kết nối mới đều tốn thêm một lượt đi về.', vd: 'Vint Cerf và Bob Kahn thiết kế TCP trong thập niên 1970. HTTP/3 thì chạy trên QUIC, dựng trên UDP.', loi: 'Mở kết nối mới cho từng yêu cầu nhỏ.', src: ['gTcp', 'gHand'] },
+    { t: 'CORS', n: 'Cách máy chủ cho phép JavaScript từ một nguồn khác đọc câu trả lời của mình. Nguồn gồm giao thức, tên miền và cổng.', dung: 'Lỗi CORS thì sửa ở máy chủ, bằng header `Access-Control-Allow-Origin`.', vd: 'Trang ở `http://localhost:5173` gọi API ở `http://localhost:3000` là khác nguồn, vì khác cổng.', loi: 'Nghĩ CORS chặn được kẻ tấn công. Nó chỉ dặn trình duyệt.', src: ['gCors', 'gOrigin'] },
+  ],
   lecture: [
     { k: 'h', t: 'Điều gì xảy ra khi gõ shop.example vào trình duyệt?' },
     { k: 'list', num: true, items: [

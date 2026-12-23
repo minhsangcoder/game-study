@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Click chuột trên giao diện cloud thì không ai nhớ đã cấu hình gì, không tái tạo được. IaC biến hạ tầng thành code có trong Git. Kubernetes thì là tiêu chuẩn chạy container ở quy mô lớn. Thật lòng: dự án nhỏ **chưa cần K8s**, nhưng nhà tuyển dụng backend/DevOps rất hay hỏi.',
   src: ['terraform', 'k8s', 's3state', 'ingress'],
+  tu: [
+    { t: 'Hạ tầng viết bằng code (IaC)', n: 'Tạo và quản lý máy chủ, mạng, database bằng file, không bấm tay trên trang quản trị.', dung: 'Để file trong Git, thay đổi gì cũng xem lại như code.', vd: 'Terraform ra đời năm 2014. OpenTofu là nhánh tách ra năm 2023.', loi: 'Sửa tay trên trang quản trị rồi quên ghi lại vào file.', src: ['wIac'] },
+    { t: 'Tệp trạng thái (state)', n: 'File Terraform dùng để nhớ tài nguyên thật nào ứng với dòng cấu hình nào.', dung: 'Làm nhóm thì lưu ở nơi chung, có khóa. Đừng sửa tay file này.', vd: 'Mặc định nó nằm ở `terraform.tfstate` trong máy bạn.', loi: 'Đẩy file này lên Git. Nó có thể chứa mật khẩu.', src: ['tfState'] },
+    { t: 'Pod', n: 'Đơn vị nhỏ nhất trong Kubernetes: một hoặc vài container chạy cùng nhau.', dung: 'Hiếm khi tạo Pod trực tiếp. Viết Deployment để nó giữ đủ số Pod.', vd: 'Deployment ghi 3 bản, một Pod chết thì Kubernetes tạo Pod khác thay vào.', loi: 'Coi Pod như máy chủ sống mãi.', src: ['k8sPod'] },
+    { t: 'Trạng thái mong muốn', n: 'Bạn khai báo muốn có gì, Kubernetes liên tục so với thực tế rồi chỉnh cho khớp.', dung: 'Sửa file rồi áp dụng lại, đừng ra lệnh từng bước.', vd: 'Tài liệu Kubernetes ví với máy điều nhiệt: bạn đặt nhiệt độ, máy tự bật tắt để đạt tới.', loi: 'Xóa Pod bằng tay rồi ngạc nhiên vì nó mọc lại.', src: ['k8sCtl'] },
+  ],
   lecture: [
     { k: 'h', t: 'Terraform (IaC phổ biến nhất)' },
     { k: 'ma', l: [

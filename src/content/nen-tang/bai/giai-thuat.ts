@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Trong game, tìm đường cho quái, kiểm tra va chạm, xếp hạng người chơi đều là giải thuật. Trên web, tìm kiếm sách trong cửa hàng hay tính lương cho 200 nhân viên chậm hay nhanh phụ thuộc vào chọn đúng cấu trúc dữ liệu.',
   src: ['neetcode', 'vnoi'],
+  tu: [
+    { t: 'Big-O', n: 'Cách nói thời gian hoặc bộ nhớ tăng ra sao khi dữ liệu tăng.', dung: 'Đếm vòng lặp lồng nhau. Bỏ hằng số, giữ phần tăng nhanh nhất.', vd: 'Tìm nhị phân là O(log n), tìm lần lượt là O(n), sắp xếp trộn là O(n log n), sắp xếp nổi bọt là O(n²).', loi: 'Nghĩ O nhỏ hơn thì luôn nhanh hơn. Với dữ liệu ít có thể ngược lại.', src: ['wBigO'] },
+    { t: 'Bảng băm', n: 'Cấu trúc tìm giá trị theo khóa rất nhanh: trung bình O(1), xấu nhất O(n).', dung: 'Thấy hai vòng lặp chỉ để tìm “đã gặp chưa” thì thay vòng trong bằng bảng băm.', vd: '`dict` trong Python, `Map` trong JavaScript, `HashMap` trong Java.', loi: 'Trông chờ thứ tự các phần tử theo giá trị.', src: ['wHash'] },
+    { t: 'Ghi nhớ kết quả (memoization)', n: 'Lưu lại kết quả đã tính, lần sau gặp cùng đầu vào thì lấy ra dùng.', dung: 'Chỉ dùng cho hàm cùng đầu vào luôn ra cùng kết quả.', vd: 'Đã tính 5 giai thừa thì tính 7 giai thừa chỉ cần thêm hai bước.', loi: 'Lưu mãi không xóa, bộ nhớ phình ra.', src: ['wMemo'] },
+  ],
   lecture: [
     { k: 'h', t: 'Big-O: đo độ "nở" của thuật toán' },
     { k: 'bang', head: ['Độ phức tạp', 'Ví dụ', '1.000 phần tử', '1.000.000 phần tử'], rows: [

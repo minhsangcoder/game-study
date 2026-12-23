@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Trang danh mục sách được xem 10.000 lần/ngày nhưng chỉ đổi vài lần/tuần. Cache làm nó nhanh gấp chục lần và giảm tải database. Game online cần lưu phiên, bảng xếp hạng, trạng thái phòng chơi cực nhanh, đó là việc của Redis.',
   src: ['redis'],
+  tu: [
+    { t: 'Bộ nhớ đệm (cache)', n: 'Bản sao tạm của dữ liệu, để lần sau lấy nhanh hơn.', dung: 'Chỉ cache thứ được đọc nhiều và chấp nhận cũ một chút.', vd: 'Redis hay được dùng làm cache đặt trước một cơ sở dữ liệu chậm hơn.', loi: 'Coi cache là nơi lưu chính. Mất cache mà mất dữ liệu là thiết kế sai.', src: ['gCache', 'redisEv'] },
+    { t: 'Thời gian sống (TTL)', n: 'Thời hạn của một khóa. Hết hạn thì khóa tự bị xóa.', dung: 'Đặt theo câu hỏi: dữ liệu này cũ bao lâu thì còn chấp nhận được?', vd: '`EXPIRE gia:12 60` khiến khóa `gia:12` tự mất sau 60 giây.', loi: 'Đặt mọi khóa hết hạn cùng một lúc.', src: ['redisTtl'] },
+    { t: 'Dồn cục (cache stampede)', n: 'Một khóa nóng hết hạn, nhiều tiến trình cùng lao đi tính lại, hệ thống quá tải.', dung: 'Cho một tiến trình tính, những người khác chờ hoặc dùng tạm bản cũ.', vd: 'Trang mất 3 giây để dựng, nhận 10 yêu cầu mỗi giây. Hết hạn là có khoảng 30 tiến trình cùng dựng một trang.', loi: 'Chỉ phát hiện khi có đợt khách đông.', src: ['wStamp'] },
+    { t: 'Định lý CAP', n: 'Khi mạng giữa các máy đứt, hệ thống phải chọn: hoặc luôn trả dữ liệu mới nhất, hoặc luôn trả lời.', dung: 'Hỏi: sai lệch vài giây có hại không? Số dư tiền thì có, lượt thích thì không.', vd: 'Theo Wikipedia, MongoDB và Redis nghiêng về nhất quán, Cassandra và CouchDB nghiêng về luôn trả lời. Eric Brewer trình bày ý này năm 2000.', loi: 'Nói “chọn hai trong ba” lúc mạng bình thường. Chỉ khi đứt mạng mới phải chọn.', src: ['wCap'] },
+  ],
   lecture: [
     { k: 'h', t: 'Bốn họ NoSQL' },
     { k: 'bang', head: ['Loại', 'Ví dụ', 'Mạnh ở', 'Dùng khi nào'], rows: [

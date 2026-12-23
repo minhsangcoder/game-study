@@ -4,6 +4,11 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'App trên điện thoại sống trong điều kiện khó hơn web: mạng chập chờn, pin có hạn, và người dùng xóa app chỉ bằng một cú giữ tay.',
   src: ['pwa', 'expo'],
+  tu: [
+    { t: 'Web cài được (PWA)', n: 'Trang web cài được như app, có thể mở khi mất mạng và nhận thông báo.', dung: 'Hợp khi muốn một bản dùng cho mọi máy mà không qua cửa hàng.', vd: 'Theo MDN, PWA vẫn giữ cái hay của web: tìm được trên máy tìm kiếm, gửi được bằng link.', loi: 'Nghĩ PWA làm được mọi thứ của app cài từ cửa hàng.', src: ['gPwa'] },
+    { t: 'Service worker', n: 'Đoạn mã đứng giữa trang web, trình duyệt và mạng. Nó chặn yêu cầu và quyết định lấy từ mạng hay từ bản đã lưu.', dung: 'Lưu sẵn khung trang, dữ liệu thì hỏi mạng trước.', vd: 'Nhờ nó mà trang vẫn mở được khi điện thoại không có sóng.', loi: 'Lưu chặt quá, người dùng mãi thấy bản cũ.', src: ['swApi'] },
+    { t: 'Giảm dần cho máy yếu (graceful degradation)', n: 'Làm cho máy mới đủ tính năng, còn máy cũ vẫn dùng được phần cốt lõi.', dung: 'Viết ra việc nào bắt buộc phải chạy ở mọi máy.', vd: 'Máy không hỗ trợ thông báo thì vẫn xem được danh sách trong app (ví dụ minh họa).', loi: 'Máy cũ mở lên chỉ thấy trang trắng.', src: ['gGrace'] },
+  ],
   lecture: [
     { k: 'h', t: 'Năm việc phải nghĩ trước khi làm app' },
     { k: 'list', items: [

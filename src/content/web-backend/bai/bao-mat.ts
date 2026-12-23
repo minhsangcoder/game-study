@@ -4,6 +4,12 @@ import type { Unit } from '../../types';
 const unit: Unit = {
   intro: 'Web nhỏ vẫn bị tấn công, vì phần lớn là máy tự quét. Bốn thói quen dưới đây chặn được những lỗi hay gặp nhất.',
   src: ['owasp', 'sheets'],
+  tu: [
+    { t: 'Chèn SQL (SQL injection)', n: 'Dữ liệu người dùng gửi lên lọt vào câu lệnh SQL và làm đổi ý của câu lệnh.', dung: 'Luôn dùng câu lệnh có tham số, không nối chuỗi.', vd: 'Gõ `\' OR \'1\'=\'1` vào ô tên, câu lệnh nối chuỗi sẽ trả về mọi người dùng.', loi: 'Chỉ lọc dấu nháy rồi yên tâm.', src: ['owSqli'] },
+    { t: 'CSRF', n: 'Trang độc hại lừa trình duyệt đang đăng nhập của bạn gửi một yêu cầu bạn không muốn.', dung: 'Thêm mã CSRF hoặc đặt cookie `SameSite`. Đừng dùng GET để thay đổi dữ liệu.', vd: 'Trang lạ có sẵn một form tự gửi sang trang ngân hàng bạn đang mở.', loi: 'Nhầm với XSS. CSRF không cần chạy mã trên trang của bạn.', src: ['owCsrf', 'gCsrf'] },
+    { t: 'Gán thừa trường (mass assignment)', n: 'Khung lập trình tự chép mọi trường người dùng gửi vào đối tượng, kể cả trường họ không được đụng tới.', dung: 'Liệt kê rõ các trường được nhận, bỏ hết phần còn lại.', vd: 'Form sửa hồ sơ chỉ có `ten`, nhưng kẻ xấu gửi thêm `"laQuanTri": true`.', loi: 'Dùng `{...req.body}` để lưu thẳng.', src: ['owMass'] },
+    { t: 'Đổi mã để xem của người khác (IDOR)', n: 'Lỗi thiếu kiểm quyền: đổi số trong địa chỉ là xem được dữ liệu của người khác.', dung: 'Mỗi lần lấy dữ liệu, hỏi luôn: món này có thuộc về người đang đăng nhập không?', vd: 'Đang xem `/don-hang/1001`, đổi thành `1002` thì hiện đơn của người lạ.', loi: 'Tin rằng đổi sang mã dài khó đoán là đủ.', src: ['owIdor'] },
+  ],
   lecture: [
     { k: 'h', t: 'Quy tắc gốc: đừng tin trình duyệt' },
     { k: 'p', t: 'Mọi thứ chạy trên máy người dùng đều sửa được: nút bị ẩn, ô bị khóa, giá tiền trong form. Ai cũng gửi được request tùy ý mà không cần mở trang của bạn. Vì vậy **mọi kiểm tra quan trọng phải nằm ở máy chủ**. Kiểm tra ở giao diện chỉ để người dùng tiện hơn.' },
