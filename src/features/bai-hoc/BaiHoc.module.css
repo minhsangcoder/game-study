@@ -23,10 +23,13 @@
 .terms summary::after { content: ''; position: absolute; right: 20px; top: 21px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .terms details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 .terms b { color: var(--ink); overflow-wrap: anywhere; }
-.terms dl { margin: 0; padding: 0 16px 16px; display: grid; gap: 10px; }
-.terms dt { font-weight: 600; font-size: 14px; color: var(--muted); }
+/* Phần mở ra (thuật ngữ, hỏi đáp, thẻ ghi nhớ, đáp án) mang màu của môn để tách khỏi dòng tiêu đề */
+.terms, .note { --opened: color-mix(in srgb, var(--tint) 70%, var(--card)); }
+.terms details:last-child { border-radius: 0 0 var(--r-card) var(--r-card); overflow: clip; }
+.terms dl { margin: 0; padding: 14px 16px 16px; display: grid; gap: 10px; background: var(--opened); }
+.terms dt { font-weight: 700; font-size: 14px; color: var(--tint-ink); }
 .terms dd { margin: 0; }
-.answer { padding: 4px 16px 16px; }
+.answer { padding: 14px 16px 16px; background: var(--opened); }
 .answer .blocks { font-size: 16px; line-height: 1.65; gap: 14px; }
 .blocks { display: grid; gap: 18px; font-size: 17px; line-height: 1.7; }
 .blocks > h2 { font-size: 25px; margin-top: 18px; }
@@ -67,7 +70,8 @@
 .task h3 svg { width: 22px; height: 22px; color: var(--solid); flex: none; }
 .note summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; list-style: none; }
 .note summary::-webkit-details-marker { display: none; }
-.note[open] summary { margin-bottom: 12px; }
+.note[open] summary { margin-bottom: 16px; }
+.note > :not(summary) { margin: 0 -20px -20px; padding: 16px 20px 20px; background: var(--opened); border-radius: 0 0 var(--r-card) var(--r-card); }
 .tip { background: var(--surface); border-radius: var(--r); padding: 10px 14px; font-size: 15px; }
 .end { display: grid; gap: 14px; }
 .end :global(.btn) { color: inherit; border-color: currentColor; }
