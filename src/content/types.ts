@@ -19,7 +19,12 @@ export interface ArrayView { k: 'mang'; t?: string; a: (string | number)[]; ids?
 export interface GridView { k: 'luoi'; a: (string | number)[][]; tone: (Tone | undefined)[][] }
 export interface GraphView { k: 'do-thi'; h: number; r?: number; nodes: { id: string; x: number; y: number; t: string | number; sub?: string; tone?: Tone }[]; edges: { a: string; b: string; t?: string | number; tone?: Tone; mui?: boolean }[] }  // khung rộng 360
 export interface ChipView { k: 'hang'; t: string; a: (string | number)[]; tone?: Record<number, Tone> }
-export type View = ArrayView | GridView | GraphView | ChipView;
+/** Các hộp lớp và đối tượng (môn oop). doc: xếp dọc, chữ này nằm trên mũi tên nối hộp dưới lên hộp trên. */
+export interface ObjectView { k: 'vat'; doc?: string; o: ObjectBox[] }
+export interface ObjectBox { t: string; sub?: string; rows: [ten: string, gt: string | number][]; moi?: string[]; tone?: Tone; tro?: string[] }  // moi: dòng vừa đổi, tro: biến đang trỏ tới
+/** Những dòng console.log đã in ra, n: tổng số dòng để chừa sẵn chỗ. */
+export interface LogView { k: 'in'; a: string[]; n: number }
+export type View = ArrayView | GridView | GraphView | ChipView | ObjectView | LogView;
 /** Một bước: dòng code đang sáng, lời giải thích, hình và các biến lúc đó. */
 export interface Step { line: number; note: string; views: View[]; vars: Record<string, string | number> }
 export interface Algo {
@@ -27,6 +32,7 @@ export interface Algo {
   data: { t: string; args: unknown[] }[];                       // các bộ dữ liệu để chạy thử
   run: (...args: never[]) => { steps: Step[]; kq: unknown };    // kq phải bằng kết quả chạy code thật, npm run check sẽ so
   goi?: (f: never, ...args: never[]) => unknown;                // cách gọi code thật khi tham số không phải dữ liệu thường
+  inRa?: boolean;                                               // code không có hàm chính, kết quả là những dòng console.log in ra (kq: string[])
 }
 
 /** Một khối trong bài giảng. */

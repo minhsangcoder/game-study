@@ -1,5 +1,5 @@
 // Chạy một thuật toán từng bước: hình ở trên, dòng code tương ứng sáng ở dưới.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconBack, IconNext } from '../../components/Icons';
 import type { Algo, Step } from '../../content/types';
 import { rich, useT } from '../../lib/text';
@@ -11,7 +11,7 @@ const SPEEDS = [[2600, 'Chậm', 'Slow'], [1500, 'Vừa', 'Normal'], [650, 'Nhan
 export default function AlgoPlayer({ algo }: { algo: Algo }) {
   const t = useT();
   const [set, setSet] = useState(0), [at, setAt] = useState(0), [on, setOn] = useState(false), [speed, setSpeed] = useState(1);
-  const code = useRef<HTMLOListElement>(null);
+  const code = useRef<HTMLOListElement>(null), stage = useRef<HTMLDivElement>(null);
   const steps = useMemo(() => (algo.run as unknown as (...a: unknown[]) => { steps: Step[] })(...structuredClone(algo.data[set].args)).steps, [algo, set]);
   const end = steps.length - 1, s = steps[at], vars = Object.entries(s.vars), chips = s.views.filter(v => v.k === 'hang');
   // Chừa sẵn chỗ cho nhiều con trỏ nhất, để khung không nhảy lên xuống giữa các bước.
@@ -30,6 +30,12 @@ export default function AlgoPlayer({ algo }: { algo: Algo }) {
     if (top < box.scrollTop) box.scrollTop = top; else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
   }, [s.line]);
 
+  // Khung hình chỉ cao lên chứ không thấp xuống, để phần dưới không nhảy khi thêm bớt đối tượng.
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (el && steps.some(x => x.views.some(v => v.k === 'vat'))) el.style.minHeight = `${el.offsetHeight}px`;
+  }, [at, steps]);
+
   const jump = (i: number) => { setOn(false); setAt(Math.max(0, Math.min(end, i))); };
   const play = () => { if (at >= end) setAt(0); setOn(!on); };
   return (
@@ -37,7 +43,7 @@ export default function AlgoPlayer({ algo }: { algo: Algo }) {
       {algo.data.length > 1 && <div className={css.sets} role="group" aria-label={t(['Dữ liệu', 'Input'])}>
         {algo.data.map((d, i) => <button key={i} aria-pressed={i === set} onClick={() => { setOn(false); setAt(0); setSet(i); }}>{d.t}</button>)}
       </div>}
-      <div className={css.stage}>
+      <div className={css.stage} ref={stage}>
         {s.views.filter(v => v.k !== 'hang').map((v, i) => <AlgoView key={i} v={v} rows={rows} />)}
         {chips.length > 0 && <div className={css.lists}>{chips.map((v, i) => <AlgoView key={i} v={v} rows={rows} />)}</div>}
         {vars.length > 0 && <div className={css.vars}>{vars.map(([k, v]) => <span key={k}>{k} = <b>{v}</b></span>)}</div>}

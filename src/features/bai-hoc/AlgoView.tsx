@@ -1,5 +1,6 @@
-// Vẽ một hình của bước đang chạy: mảng, lưới ô, đồ thị (cả cây và danh sách liên kết), hoặc hàng phần tử.
-import type { ArrayView, ChipView, GraphView, GridView, View } from '../../content/types';
+// Vẽ một hình của bước đang chạy: mảng, lưới ô, đồ thị (cả cây và danh sách liên kết), hàng phần tử, hoặc các hộp lớp và đối tượng.
+import { Fragment } from 'react';
+import type { ArrayView, ChipView, GraphView, GridView, LogView, ObjectView, View } from '../../content/types';
 import css from './AlgoPlayer.module.css';
 
 function Cells({ v, rows }: { v: ArrayView; rows: number }) {
@@ -61,11 +62,36 @@ function Chips({ v }: { v: ChipView }) {
   return <div className={css.chips}><b className={css.label}>{v.t}</b><div>{v.a.length ? v.a.map((x, i) => <span key={i} data-tone={v.tone?.[i]}>{x}</span>) : <em>trống</em>}</div></div>;
 }
 
+function Objects({ v }: { v: ObjectView }) {
+  return (
+    <div className={v.doc ? css.tower : css.objs}>
+      {v.o.map((o, i) => (
+        <Fragment key={o.t}>
+          {v.doc && i > 0 && <span className={css.up}><b aria-hidden="true">↑</b> {v.doc}</span>}
+          <div className={css.obj} data-tone={o.tone}>
+            {o.tro && <div className={css.tro}>{o.tro.map(x => <i key={x}>{x}</i>)}</div>}
+            <div className={css.box2}>
+              <p><b>{o.t}</b>{o.sub && <small>{o.sub}</small>}</p>
+              {o.rows.length > 0 && <dl>{o.rows.map(([k, x]) => <div key={k} data-new={o.moi?.includes(k) || undefined}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+            </div>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+function Log({ v }: { v: LogView }) {
+  return <div className={css.log}><b className={css.label}>In ra</b><ul style={{ minHeight: `${v.n * 1.6}em` }}>{v.a.map((x, i) => <li key={i}>{x}</li>)}</ul></div>;
+}
+
 export default function AlgoView({ v, rows }: { v: View; rows: number }) {
   switch (v.k) {
     case 'mang': return <Cells v={v} rows={rows} />;
     case 'luoi': return <Grid v={v} />;
     case 'do-thi': return <Graph v={v} />;
     case 'hang': return <Chips v={v} />;
+    case 'vat': return <Objects v={v} />;
+    case 'in': return <Log v={v} />;
   }
 }

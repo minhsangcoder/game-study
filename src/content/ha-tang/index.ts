@@ -3,7 +3,7 @@ import type { Course } from '../types';
 
 const course: Course = {
   id: 'ha-tang',
-  order: 6,
+  order: 7,
   title: ['Hạ tầng và Cloud', 'Infrastructure and cloud'],
   short: ['Đóng gói, tự động kiểm tra và deploy, chọn dịch vụ cloud, biết lỗi trước khi khách báo.', 'Packaging, automated testing and deploys, cloud choices, and spotting failures first.'],
   tint: 'peach',

@@ -3,7 +3,7 @@ import type { Course } from '../types';
 
 const course: Course = {
   id: 'du-lieu-ai',
-  order: 5,
+  order: 6,
   title: ['Dữ liệu và AI', 'Data and AI'],
   short: ['Làm sạch dữ liệu, vẽ biểu đồ, đọc số không bị lừa, rồi tới học máy và LLM.', 'Clean data, chart it, read numbers honestly, then machine learning and LLMs.'],
   tint: 'lavender',

@@ -18,6 +18,33 @@ const checkText = (v, where, viOnly) => {
   if (!Array.isArray(v) || v.length !== 2 || v.some(x => typeof x !== 'string')) errors.push(`${where}: chữ phải là 'việt' hoặc ['việt', 'anh']`);
 };
 
+// Bài OOP: chạy code thật, so những dòng in ra, rồi cài dấu vào từng dòng để xem các bước có đi đúng thứ tự code chạy không.
+const chayInRa = (algo, w) => {
+  const chay = lines => {
+    const out = [], vet = [];
+    new Function('console', '__l', lines.join('\n'))({ log: (...a) => out.push(a.map(String).join(' ')) }, i => { vet.push(i); });
+    return { out, vet };
+  };
+  const { steps, kq } = algo.run(), real = chay(algo.code).out;
+  if (JSON.stringify(kq) !== JSON.stringify(real)) errors.push(`${w}: hình in ${JSON.stringify(kq)}, code in ${JSON.stringify(real)}`);
+  if (steps.length < 4) errors.push(`${w}: chỉ có ${steps.length} bước`);
+  let code = [...algo.code]; const theo = new Set();
+  for (const i of new Set(steps.map(s => s.line))) {
+    for (const thu of [/^\s*for .*\{$/.test(code[i]) ? `${code[i]} __l(${i});` : code[i], `__l(${i}); ${code[i]}`, code[i].replace(/\) \{/, `) { __l(${i});`), code[i].replace(/\{/, `{ __l(${i});`), code[i].replace(/= (.+);$/, `= (__l(${i}), $1);`)]) {
+      if (thu === code[i]) continue;
+      const moi = code.with(i, thu);
+      try { if (JSON.stringify(chay(moi).out) !== JSON.stringify(real)) continue; } catch { continue; }
+      code = moi; theo.add(i); break;
+    }
+  }
+  const { vet } = chay(code); let p = 0;
+  for (const s of steps) {
+    if (!theo.has(s.line)) { errors.push(`${w}: không theo dõi được dòng ${s.line + 1} "${algo.code[s.line].trim()}"`); continue; }
+    while (p < vet.length && vet[p] !== s.line) p++;
+    if (p++ >= vet.length) { errors.push(`${w}: bước "${s.note.slice(0, 50)}" sáng dòng ${s.line + 1}, nhưng lúc đó code không chạy qua dòng này`); break; }
+  }
+};
+
 for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
   const c = await load(`${root}/${dir.name}/index.ts`);
   if (c.id !== dir.name) errors.push(`${dir.name}: id "${c.id}" phải trùng tên thư mục`);
@@ -54,6 +81,7 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
       if (b.k === 'ma' && !b.l.length) errors.push(`${w}: đoạn mã trống`);
       if (b.k === 'chay') {
         // Chạy code hiện trên trang rồi so với kết quả của phần hình, để hình và code không lệch nhau.
+        if (b.algo.inRa) { chayInRa(b.algo, w); algos++; return; }
         const { algo } = b, f = new Function(`${algo.code.join('\n')}\nreturn ${algo.fn}`)(); algos++;
         for (const d of algo.data) {
           const { steps, kq } = algo.run(...copy(d.args)), real = algo.goi ? algo.goi(f, ...copy(d.args)) : f(...copy(d.args));
@@ -78,5 +106,5 @@ const { PATHWAY } = await server.ssrLoadModule(`${root}/lo-trinh.ts`);
 for (const k of PATHWAY.flatMap(s => s.keys)) if (!existsSync(`${root}/${k.replace('/', '/bai/')}.ts`)) errors.push(`lo-trinh: không có bài ${k}`);
 await server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${terms} thuật ngữ, ${faqs} câu hỏi thường gặp, ${algos} thuật toán chạy đúng, ${TEMPLATES.length} mẫu tài liệu.`);
+console.log(`Nội dung ổn: ${units} bài, ${questions} câu bài tập, ${terms} thuật ngữ, ${faqs} câu hỏi thường gặp, ${algos} đoạn code chạy đúng, ${TEMPLATES.length} mẫu tài liệu.`);
 if (noTerms.length) console.log(`${noTerms.length} bài chưa có thuật ngữ: ${noTerms.join(', ')}`);

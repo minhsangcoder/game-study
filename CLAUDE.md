@@ -7,6 +7,7 @@ Web tự học nhiều môn. React 19 + Vite + TypeScript, HashRouter. Đẩy l�
   - `<mon>/index.ts`: tên môn, chương, danh sách bài, nguồn. `<mon>/bai/<ma-bai>.ts`: nội dung một bài, chỉ tải khi mở.
   - Môn `game-design` để bài giảng riêng ở `bai-giang/<ma-bai>.ts`; môn mới viết gộp trong một file như `web-backend/bai/http.ts`.
   - Bài thuật toán (môn `thuat-toan`, ví dụ `bai/tim-nhi-phan.ts`) dựng bằng `thuat-toan/dung-bai.ts`: cuối dòng code ghi `@nhãn`, hàm `run` ghi từng bước theo nhãn đó để hình và dòng code sáng khớp nhau. `npm run check` chạy code thật rồi so kết quả với `run`. `features/bai-hoc/AlgoPlayer.tsx` là khung chạy.
+  - Bài hướng đối tượng (môn `oop`, ví dụ `bai/da-hinh.ts`) dựng bằng `oop/dung-bai.ts` (`baiOop`), dùng chung khung chạy với bài thuật toán nhưng hình là các ô đối tượng (`vat`) và dòng in ra (`in`). `npm run check` chạy code thật, so chữ in ra và kiểm tra thứ tự dòng sáng đúng với thứ tự code chạy. Bản Java trong bài phải tự biên dịch và chạy thử bằng `javac` trước khi đẩy.
   - `lo-trinh.ts`: lộ trình 8 tuần ở trang Môn học, ghi theo khóa `<mon>/<bai>`.
 - `src/sections.tsx`: mục trên menu và đường dẫn. Điện thoại chỉ đủ 5 nút: mục có `more: true` nằm trong nút Thêm. `src/App.tsx`: khung web.
 - `src/features/`: `trang-chu` (`JourneyMap.tsx` là bản đồ bài học, tự chạy theo môn), `mon-hoc` (danh sách, trang môn), `bai-hoc` (bài giảng, `Blocks.tsx` hiện từng loại khối), `bai-tap` (`QuizRunner` dùng chung), `on-tap`, `ca-nhan` (Hồ sơ, đường dẫn `/toi`), `xep-hang`, `cai-dat`.
