@@ -1,0 +1,153 @@
+// EQ: vùng tần số, các loại bộ lọc, cách cắt và tăng.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Giọng hát rõ khi nghe riêng, bật nhạc lên thì chìm. Chưa chắc giọng nhỏ. Có thể cả dàn nhạc đang đứng đúng chỗ của nó.',
+  src: ['wEq', 'wEqual', 'wDeess'],
+  tu: [
+    { t: 'EQ (equalizer)', n: 'Chỉnh to nhỏ riêng cho từng vùng tần số của một tiếng.', dung: 'Dọn vùng chồng lấn, sửa tiếng đục hoặc chói.', vd: 'Nút bass và treble trên loa cũng là một kiểu EQ đơn giản.', loi: 'Tăng khắp nơi. Tăng mọi vùng thì chỉ là làm to lên.', src: ['wEq'] },
+    { t: 'Cắt thấp, cắt cao (high-pass, low-pass)', n: 'High-pass cho phần cao đi qua, bỏ phần trầm. Low-pass thì ngược lại.', dung: 'High-pass bỏ tiếng ù ở những thứ không cần trầm.', vd: 'Thu giọng trong phòng có tiếng ù quạt, cắt thấp là sạch hơn nhiều.', loi: 'Nhầm tên: high-pass là **giữ** phần cao.', src: ['wEq'] },
+    { t: 'Q (độ hẹp)', n: 'Vùng tác động rộng hay hẹp quanh tần số chọn. Q cao thì hẹp.', dung: 'Sửa một tần số khó chịu thì hẹp, làm sáng nhẹ thì rộng.', vd: 'Một tiếng ù ở đúng 200 Hz thì cắt hẹp quanh đó.', loi: 'Tăng mạnh với Q hẹp, tiếng nghe huýt sáo.', src: ['wEq'] },
+    { t: 'Tiếng xì (sibilance)', n: 'Âm “s”, “x”, “ch” nổi quá mức khi thu giọng.', dung: 'Dùng de-esser, tức là nén riêng vùng đó.', vd: 'Tiếng xì thường nằm đâu đó giữa 2 và 10 kHz, mỗi giọng một khác.', loi: 'Cắt cả vùng cao bằng EQ, giọng mất độ sáng.', src: ['wDeess'] },
+  ],
+  lecture: [
+    { k: 'h', t: 'EQ làm gì?' },
+    { k: 'p', t: 'Âm lượng làm **cả tiếng** to hay nhỏ. EQ chỉ làm **một vùng** của tiếng đó to hay nhỏ. Mục tiêu khi mix: mỗi nhạc cụ có chỗ đứng riêng, không giẫm lên nhau.' },
+    { k: 'vd', h: 'Dễ hình dung', t: [
+      'Chụp ảnh nhóm mà ai cũng đứng hàng giữa thì chỉ thấy vai với đầu. EQ là người bảo: anh lùi xuống, chị bước sang trái. Không ai biến mất, nhưng ai cũng thấy mặt.',
+    ] },
+    { k: 'h', t: 'Bản đồ vùng và triệu chứng' },
+    {
+      k: 'bang',
+      head: ['Vùng', 'Tần số', 'Nghe như', 'Quá nhiều', 'Quá ít'],
+      rows: [
+        ['Sub-bass', '20–60 Hz', 'Cảm nhận bằng cơ thể, rung', 'Ù, chiếm headroom', 'Thiếu lực ở club'],
+        ['Bass', '60–250 Hz', 'Độ dày, ấm, lực kick', 'Đục, ồm (boomy)', 'Mỏng'],
+        ['Trung trầm (Low-mid)', '250–500 Hz', 'Thân âm', 'Bùn (muddy), “trong hộp” (boxy)', 'Rỗng'],
+        ['Trung (Mid)', '500 Hz–2 kHz', 'Lõi của hầu hết nhạc cụ và giọng', 'Mũi (nasal), như điện thoại', 'Xa, chìm'],
+        ['Trung cao (Upper-mid)', '2–4 kHz', 'Độ rõ, tấn công, tai nhạy nhất ở đây', 'Gắt, chói, mệt tai', 'Thiếu rõ'],
+        ['Presence', '4–6 kHz', 'Gần, nổi bật', 'Sắc, xì', 'Xa'],
+        ['Brilliance / Air', '6–20 kHz', 'Lấp lánh, không khí, độ “đắt”', 'Xì (sibilance 5–8 kHz), rít', 'Tối, đục'],
+      ],
+    },
+    { k: 'nho', kind: 'luu-y', t: 'Các con số trong bảng là điểm khởi đầu do bài tự tổng hợp, không có nguồn. Tai bạn và cả bài mới là chỗ quyết định.' },
+    { k: 'lab', id: 'tan-so' },
+    { k: 'h', t: 'Bốn loại bộ lọc' },
+    { k: 'list', items: [
+      '**High-pass (cắt thấp)**: bỏ phần trầm dưới điểm cắt.',
+      '**Low-pass (cắt cao)**: bỏ phần cao trên điểm cắt. Làm tiếng tối và lùi xa.',
+      '**Shelf (kệ)**: nâng hoặc hạ cả một phía của điểm cắt. Nút bass và treble là loại này.',
+      '**Bell (chuông)**: tăng hoặc giảm quanh một tần số, Q quyết định rộng hẹp.',
+    ] },
+    {
+      k: 'phoi',
+      items: [
+        { t: 'Sáng đầy đủ', bpm: 92, prog: 'Am F C G', minor: true, bars: 2, voices: [['chord', 'piano', 'phach', { vol: 66, rev: 15, tone: 100 }]] },
+        { t: 'Cắt cao, tối đi', bpm: 92, prog: 'Am F C G', minor: true, bars: 2, voices: [['chord', 'piano', 'phach', { vol: 74, rev: 15, tone: 35 }]] },
+      ],
+      note: 'Cùng một tiếng piano, bản sau bị cắt bớt phần cao.',
+    },
+    { k: 'h', t: 'Bốn nguyên tắc' },
+    { k: 'list', items: [
+      '**Cắt trước, tăng sau.** Dọn chỗ đục rồi mới tính làm sáng.',
+      '**Cắt hẹp, tăng rộng.**',
+      '**Nghe trong cả bài**, đừng chỉnh lúc nghe riêng quá lâu.',
+      '**So bật và tắt ở cùng độ to.** Bản to hơn thường nghe hay hơn, dù EQ dở.',
+    ] },
+    { k: 'h', t: 'Cắt đối xứng' },
+    { k: 'p', t: 'Hai nhạc cụ giành nhau thì chia vùng: chỗ này cho bass nhô lên thì giảm kick ở đó một chút, chỗ khác thì ngược lại. Cả hai cùng rõ mà không cái nào to thêm.' },
+    {
+      k: 'hoi',
+      q: 'Guitar mộc và giọng hát giành nhau. Cách nào nên thử trước?',
+      o: ['Cắt nhẹ guitar ở vùng lời hát cần rõ', 'Tăng giọng thật mạnh ở mọi vùng', 'Thêm vang cho guitar và giọng', 'Cắt hết phần cao của giọng'],
+      a: 0,
+      e: 'Nhường chỗ bằng cách giảm thứ đang che, giống bước cân âm lượng.',
+    },
+    { k: 'lam', h: 'Tìm tần số khó chịu', steps: [
+      'Chọn một track nghe đục hoặc chói, bật EQ có dạng chuông.',
+      'Đặt Q hẹp, tăng khoảng 10 dB, **vặn nhỏ loa trước** để khỏi giật mình.',
+      'Kéo chậm từ trái sang phải. Chỗ nào nghe tệ hẳn lên là thủ phạm.',
+      'Đổi từ tăng sang giảm 3 đến 5 dB ở đúng chỗ đó.',
+      'Bật tắt EQ, chỉnh âm lượng cho hai bên bằng nhau rồi mới quyết định giữ hay bỏ.',
+    ] },
+    { k: 'them', b: [
+      { k: 'h', t: 'Điểm khởi đầu theo nhạc cụ' },
+      {
+        k: 'bang',
+        head: ['Nhạc cụ', 'Cắt thấp (HPF)', 'Điểm cần biết'],
+        rows: [
+          ['Kick', '~30 Hz (bỏ rung vô ích)', '50–80 Hz: lực (thump). 250–400 Hz: boxy, thường cắt. 2–5 kHz: tiếng “click” giúp kick xuyên mix'],
+          ['Snare', '~80–100 Hz', '150–250 Hz: thân. 400–900 Hz: boxy. 5–8 kHz: độ giòn (snap)'],
+          ['Hi-hat / Cymbal', '300–500 Hz', '8–12 kHz: sáng. Cẩn thận 3–5 kHz gắt'],
+          ['Bass / 808', '~30 Hz', '40–100 Hz: nốt gốc. 700 Hz–1,5 kHz: độ “gằn” để nghe được trên loa điện thoại'],
+          [
+            'Giọng hát',
+            '80–100 Hz (nam), 100–150 Hz (nữ)',
+            '200–400 Hz: đục. 1–2 kHz: mũi. 3–5 kHz: rõ lời. 5–8 kHz: xì, dùng de-esser. 10–12 kHz: air',
+          ],
+          ['Guitar mộc', '80–100 Hz', '100–250 Hz: boom. 2–5 kHz: tiếng gảy. 8–10 kHz: lấp lánh'],
+          ['Guitar điện', '80–100 Hz', '200–400 Hz: dày. 1–3 kHz: lực. Cắt từ 8–10 kHz nếu gắt'],
+          ['Piano / Keys', '60–100 Hz (khi có bass)', '200–500 Hz: đục. 2–5 kHz: tấn công'],
+          ['Pad / Synth nền', '150–300 Hz', 'Cắt mạnh low để nhường bass, cắt bớt 2–5 kHz để nhường giọng'],
+        ],
+      },
+      { k: 'nho', kind: 'luu-y', t: 'Các con số trong bảng là điểm khởi đầu do bài tự tổng hợp, không có nguồn. Tai bạn và cả bài mới là chỗ quyết định.' },
+      { k: 'h', t: 'Tên gọi các vùng hay gặp' },
+      {
+        k: 'bang',
+        head: ['Tên', 'Tần số', 'Nghĩa'],
+        rows: [
+          ['Rumble', '25–40 Hz', 'Rung, ầm: thường cắt trừ kick/sub'],
+          ['Bottom', '60–90 Hz', 'Đáy, lực của kick và bass'],
+          ['Boom', '100–170 Hz', 'Tiếng “bùm”, độ dày'],
+          ['Warmth', '130–220 Hz', 'Ấm'],
+          ['Mud', '250–450 Hz', 'Đục, bùn: vùng hay phải cắt'],
+          ['Honk', '450 Hz–1 kHz', 'Mũi, “tù và”'],
+          ['Whack', '1–2 kHz', 'Tiếng đập, độ “đánh”'],
+          ['Crunch', '2–4 kHz', 'Giòn, gắt nếu nhiều'],
+          ['Edge', '3,5–6 kHz', 'Cạnh sắc, độ nổi'],
+          ['Sibilance', '4–10 kHz', 'Tiếng xì “s”, “x”'],
+          ['Definition', '6–10 kHz', 'Độ rõ nét'],
+          ['Piercing', '8–12,5 kHz', 'Chói, đâm tai'],
+          ['Air', '15–20 kHz', 'Không khí, độ “thoáng”'],
+        ],
+      },
+      { k: 'nho', kind: 'luu-y', t: 'Các con số trong bảng là điểm khởi đầu do bài tự tổng hợp, không có nguồn. Tai bạn và cả bài mới là chỗ quyết định.' },
+      { k: 'h', t: 'Bass trên loa nhỏ' },
+      { k: 'p', t: 'Loa nhỏ không phát nổi 50 Hz, nhưng tai vẫn đoán ra nốt nhờ các bồi âm phía trên. Cho bass có thêm chút bồi âm ở vài trăm Hz thì trên điện thoại vẫn nhận ra đường bass.' },
+      { k: 'h', t: 'Vì sao tai mệt vì vùng 2 đến 5 kHz?' },
+      { k: 'p', t: 'Tai nhạy nhất ở đó. Lời rõ nhờ vùng này, mà bài chói cũng vì vùng này. Tăng ở đây thì tăng ít, và chỉ cho một hai thứ quan trọng nhất.' },
+    ] },
+  ],
+  nho: [
+    'EQ chỉnh to nhỏ **từng vùng** tần số.',
+    'High-pass bỏ phần trầm, low-pass bỏ phần cao.',
+    '**Cắt trước, tăng sau. Cắt hẹp, tăng rộng.**',
+    'Đục thường ở 250 đến 500 Hz, chói thường ở 2 đến 5 kHz.',
+    'So bật và tắt ở cùng độ to.',
+  ],
+  hoiDap: [
+    { q: 'Có cần EQ mọi track không?', b: [
+      { k: 'p', t: 'Không. Chọn tiếng tốt và phối thoáng thì nhiều track để nguyên. Chỉ mở EQ khi nói được thành câu mình muốn sửa gì, ví dụ “guitar đang đục”.' },
+    ] },
+  ],
+  notes: [
+    { h: 'High-pass giữ phần cao', tag: 'Dễ nhầm', p: 'Tên nói cái được đi qua.' },
+    { h: 'Tăng, quét, cắt', tag: 'Tìm thủ phạm', p: 'Vặn nhỏ loa trước khi quét.' },
+    { h: 'Cùng độ to', tag: 'So công bằng', p: 'Không thì lúc nào bật cũng thấy hay.' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Vùng 250–500 Hz quá nhiều thì nghe thế nào?', o: ['Đục, bùn (muddy), “trong hộp”', 'Chói, gắt', 'Xì', 'Thiếu lực'], a: 0, e: 'Low-mid là vùng hay phải cắt bớt.' },
+    { t: 'mc', q: 'High-pass (low-cut) nên dùng cho track nào?', o: ['Gần như mọi track trừ kick và bass', 'Chỉ kick và bass', 'Chỉ master', 'Không bao giờ dùng'], a: 0, e: 'Bỏ phần trầm thừa để nhường chỗ cho kick và bass.' },
+    { t: 'mc', q: 'Nguyên tắc EQ nào đúng?', o: ['Cắt hẹp, tăng rộng; cắt trước, tăng sau', 'Tăng hẹp, cắt rộng', 'Luôn tăng thật nhiều', 'Chỉ EQ khi solo track'], a: 0, e: 'Q cao = vùng hẹp, dùng khi cắt tần số xấu.' },
+    { t: 'mc', q: 'Kỹ thuật “boost and sweep” là gì?', o: ['Tăng một bell hẹp, quét tìm tần số xấu rồi cắt nó xuống', 'Tăng toàn bộ treble', 'Cắt hết phần bass', 'Bật/tắt EQ liên tục'], a: 0, e: 'Tìm chỗ chói bằng cách tăng mạnh rồi quét, sau đó cắt.' },
+    { t: 'mc', q: 'High-pass filter làm gì?', o: ['Cho phần trầm đi qua', 'Cho phần cao đi qua, giảm phần trầm', 'Tăng âm lượng tổng', 'Thêm vang'], a: 1, e: 'Tên bộ lọc nói phần được đi qua.' },
+    { t: 'mc', q: 'Q cao nghĩa là gì?', o: ['Vùng tác động rộng', 'Vùng tác động hẹp', 'Tăng nhiều dB', 'Tần số cao'], a: 1, e: 'Q và độ rộng ngược nhau.' },
+    { t: 'mc', q: 'Nút bass và treble trên loa thuộc loại nào?', o: ['Bell', 'Shelf', 'De-esser', 'Limiter'], a: 1, e: 'Nâng hoặc hạ cả một phía của điểm cắt.' },
+    { t: 'mc', q: 'De-esser xử lý tiếng gì?', o: ['Tiếng ù quạt', 'Âm xì “s”, “x”', 'Tiếng bass', 'Tiếng vỗ tay'], a: 1, e: 'Nó giảm riêng vùng tiếng xì khi tiếng xì nổi lên.' },
+    { t: 'mc', q: 'Vì sao phải so bật và tắt EQ ở cùng độ to?', o: ['Để file nhẹ', 'Bản to hơn dễ bị tưởng là hay hơn', 'Để EQ chạy nhanh', 'Để tránh trễ tiếng'], a: 1, e: 'Tai dễ thích bản to hơn.' },
+    { t: 'mc', q: 'Kick và bass giành nhau. “Cắt đối xứng” là gì?', o: ['Cắt cả hai ở mọi vùng', 'Đặt một cái bên trái, một cái bên phải', 'Tắt luân phiên từng cái', 'Tăng cái này ở vùng nào thì giảm cái kia ở vùng đó'], a: 3, e: 'Mỗi cái có một vùng nổi riêng.' },
+  ],
+};
+
+export default unit;

@@ -1,0 +1,128 @@
+// Trống cái, trống lẫy, chập và năm mẫu trống nền tảng.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Bùm, chát, bùm, chát. Hai tiếng đó cộng thêm một tiếng “xì” chạy đều là đủ khung cho rất nhiều bài bạn từng nghe.',
+  src: ['wBackbeat', 'wFour', 'w808', 'wTrap', 'wHouse', 'wSync', 'wBoom'],
+  tu: [
+    { t: 'Trống cái, trống lẫy, chập (kick, snare, hi-hat)', n: 'Ba tiếng chính của bộ trống: “bùm” trầm, “chát” đanh, “xì” ngắn.', dung: 'Dựng ba tiếng này trước rồi mới thêm thứ khác.', vd: 'Tên boom bap là tiếng nhại: “boom” của kick, “bap” của snare.', loi: 'Để chập to bằng kick và snare, nghe chói.', src: ['wBoom'] },
+    { t: 'Backbeat', n: 'Nhấn vào phách hai và bốn, thường bằng snare hoặc vỗ tay.', dung: 'Chỗ khán giả vỗ tay theo.', vd: '“Good Rockin’ Tonight” do Wynonie Harris thu năm 1948 là một ví dụ sớm.', loi: 'Vỗ tay vào phách một và ba rồi thấy ngược với ban nhạc.', src: ['wBackbeat'] },
+    { t: 'Four on the floor', n: 'Trống cái đánh đều cả bốn phách.', dung: 'Nền của disco, house và nhiều nhạc nhảy.', vd: 'Carlton Barrett chơi kiểu này trong “Is This Love” và “Exodus” của Bob Marley and the Wailers.', loi: 'Thêm kick lắt léo vào house làm mất lực đều.', src: ['wFour'] },
+    { t: 'Đảo phách (syncopation)', n: 'Nhấn vào chỗ người nghe không chờ, thường là ngoài phách chính.', dung: 'Dời một tiếng kick sang bước bên cạnh là có.', vd: 'Kick ở bước 11 rơi vào giữa phách ba, làm người nghe muốn nhún.', loi: 'Đảo mọi thứ cùng lúc. Phải có thứ giữ phách thì chỗ lệch mới thấy lệch.', src: ['wSync'] },
+  ],
+  lecture: [
+    { k: 'h', t: 'Ba tiếng, ba việc' },
+    { k: 'list', items: [
+      '**Trống cái (kick)**: “bùm” trầm, hay nằm ở **phách một** và **phách ba**.',
+      '**Trống lẫy (snare)** hoặc **vỗ tay (clap)**: “chát”, nằm ở **phách hai và bốn**. Chỗ này gọi là **backbeat**.',
+      '**Chập (hi-hat)**: “xì” ngắn, chạy đều phía trên. Chập đóng thì ngắn, chập mở ngân dài hơn.',
+    ] },
+    { k: 'p', t: 'Còn lại là gia vị: **crash** đánh dấu đầu đoạn mới, **ride** thay chập khi muốn rộng hơn, **tom** để dồn trống, **gõ vành (rim)** thay snare khi muốn nhẹ, **shaker, conga** thêm chuyển động.' },
+    { k: 'h', t: 'Đặt nhịp trống đầu tiên' },
+    { k: 'p', t: 'Bước một: kick ở ô 1 và ô 9. Nghe mới chỉ “bùm … bùm …”.' },
+    { k: 'cuon', song: 'kick', kind: 'drum', bars: 1 },
+    { k: 'p', t: 'Bước hai: snare ở ô 5 và ô 13. Thành “bùm, chát, bùm, chát”.' },
+    { k: 'cuon', song: 'snare', kind: 'drum', bars: 1 },
+    { k: 'p', t: 'Bước ba: chập cách một ô, tám tiếng, gõ nhẹ hơn kick và snare.' },
+    { k: 'cuon', song: 'hat', kind: 'drum', bars: 1, note: 'Nhịp trống hoàn chỉnh đầu tiên: 2 kick, 2 snare, 8 chập.' },
+    { k: 'h', t: 'Mẫu 1: khung xương' },
+    { k: 'p', t: 'Chính là nhịp bạn vừa ghép. Phần lớn mẫu khác là biến thể của nó. Bấm sửa ngay trong lưới, mỗi lần đổi **một thứ** rồi nghe.' },
+    {
+      k: 'trong',
+      bpm: 92,
+      kit: 'trong-that',
+      rows: [['hat', 'x.x.x.x.x.x.x.x.'], ['snare', '....X.......X...'], ['kick', 'X.......X.......']],
+      note: 'Thử bỏ một tiếng kick, hoặc dời nó sang ô bên cạnh, rồi nghe khác đi ra sao.',
+    },
+    { k: 'h', t: 'Mẫu 2: pop' },
+    { k: 'p', t: 'Thêm một tiếng kick ngay trước phách ba và một tiếng sau nó. Hai tiếng lệch phách làm nhịp nhún.' },
+    { k: 'trong', bpm: 100, kit: 'trong-dance', rows: [['hat', 'x.o.x.o.x.o.x.o.'], ['snare', '....X.......X...'], ['kick', 'X......xX.x.....']] },
+    { k: 'h', t: 'Mẫu 3: four on the floor' },
+    { k: 'p', t: 'Kick cả bốn phách, chập mở ở giữa phách, vỗ tay ở hai và bốn. Đây là khung của house và disco.' },
+    { k: 'trong', bpm: 124, kit: 'trong-dance', rows: [['ohat', '..x...x...x...x.'], ['clap', '....X.......X...'], ['kick', 'X...X...X...X...']] },
+    { k: 'h', t: 'Mẫu 4: trap' },
+    { k: 'p', t: 'Vỗ tay chỉ ở phách ba, kick thưa và lệch, chập chạy liên tục, thỉnh thoảng **rền**: gõ dồn 2, 3, 4 tiếng trong một ô. Ô có số là chỗ rền.' },
+    {
+      k: 'trong',
+      bpm: 140,
+      kit: 'trong-808',
+      rows: [['hat', 'x.x.x.x.x.x.2.x.x.x.x.3.x.x.x.4.'], ['clap', '........X...............X.......'], ['kick', 'X.....x...x.....X..x......x.....']],
+      note: 'Mẫu này dài hai ô nhịp để đỡ lặp.',
+    },
+    { k: 'h', t: 'Mẫu 5: ballad' },
+    { k: 'p', t: 'Đoạn lời chỉ cần gõ vành ở phách ba. Vào điệp khúc mới đổi sang snare đầy đủ. Chênh lệch nhẹ và đầy làm điệp khúc nổi lên.' },
+    { k: 'phoi', items: [
+      { t: 'Lời: trống nhẹ', bpm: 72, prog: 'C G Am F', lv: 1, voices: [['drum', 'trong-that', 'ballad', { vol: 66, rev: 22 }], ['chord', 'piano', 'ballad', { vol: 62, rev: 24 }]] },
+      { t: 'Điệp khúc: trống đầy', bpm: 72, prog: 'C G Am F', lv: 2, voices: [['drum', 'trong-that', 'ballad', { vol: 66, rev: 22 }], ['chord', 'piano', 'ballad', { vol: 62, rev: 24 }]] },
+    ] },
+    {
+      k: 'hoi',
+      q: 'Bạn muốn đổi một nhịp pop thành house. Việc đầu tiên là gì?',
+      o: ['Đặt kick ở cả bốn phách', 'Bỏ hết chập', 'Dời snare sang phách một', 'Giảm BPM xuống 70'],
+      a: 0,
+      e: 'House có kick đều bốn phách, chập ở giữa phách, tốc độ khoảng 115 đến 130.',
+    },
+    { k: 'lam', h: 'Năm mẫu, năm ngày', steps: [
+      'Mỗi ngày đặt một mẫu ở trên vào phần mềm của bạn, không nhìn hình.',
+      'Đổi bộ trống (acoustic, 808, dance) mà giữ nguyên nốt, nghe xem thể loại đổi thế nào.',
+      'Dời đúng một tiếng kick sang ô bên cạnh, lưu thành bản thứ hai.',
+      'So hai bản, ghi một câu: bản nào làm bạn nhún hơn?',
+    ] },
+    { k: 'them', b: [
+      { k: 'h', t: 'Lỗi người mới hay gặp' },
+      { k: 'list', items: [
+        '**Nhồi quá nhiều tiếng.** Bắt đầu với ba tiếng, thấy thiếu mới thêm. Tắt một tiếng mà không thấy thiếu thì bỏ hẳn.',
+        '**Chọn tiếng dở rồi chữa bằng hiệu ứng.** Đổi bộ trống khác hợp hơn thì nhanh hơn nhiều.',
+        '**Kick và bass đánh hai kiểu khác nhau.** Bài Bass nói cách khóa hai cái lại.',
+        '**Mọi tiếng to bằng nhau.** Bài sau nói cách sửa.',
+      ] },
+      { k: 'h', t: 'Bảng mẫu theo thể loại' },
+      {
+        k: 'bang',
+        head: ['Thể loại', 'Kick', 'Snare / Clap', 'Hi-hat'],
+        rows: [
+          ['House / EDM', 'Mỗi phách (four-on-the-floor)', 'Phách 2, 4', 'Open hat ở giữa phách (“&”)'],
+          ['Pop / Ballad', 'Phách 1, 3 (+ nốt móc trước phách 3)', 'Phách 2, 4', 'Móc đơn đều'],
+          ['Hip-hop boom bap', '1, “&” của 2, 3 lệch', '2, 4', 'Móc đơn có swing'],
+          ['Trap', 'Thưa, theo 808', 'Phách 3 (half-time)', '1/16, cuộn 1/32, liên ba'],
+          ['Drum & Bass', '1, “&” của 3', '2, 4', 'Móc đơn nhanh, break'],
+        ],
+      },
+      { k: 'nho', kind: 'luu-y', t: 'Bảng này là gợi ý do bài tự tổng hợp, không có nguồn. Dùng làm điểm bắt đầu rồi chỉnh theo tai.' },
+      { k: 'h', t: 'Vì sao tên trống hay có số 808?' },
+      { k: 'p', t: 'Roland TR-808 là trống máy sản xuất từ 1980 đến 1983. Tiếng kick của nó có thể kéo rất dài và trầm. “Planet Rock” (1982) của Afrika Bambaataa và “Sexual Healing” (1982) của Marvin Gaye đều dùng máy này. Ngày nay “bộ 808” trong phần mềm là bộ tiếng lấy từ nó.' },
+    ] },
+  ],
+  nho: [
+    'Kick ở phách một và ba, snare ở **hai và bốn**, chập chạy đều.',
+    'Four on the floor: kick cả bốn phách.',
+    'Trap: vỗ tay chỉ ở **phách ba**, chập có rền.',
+    'Dời một tiếng kick ra khỏi phách là có đảo phách.',
+    'Bắt đầu với ba tiếng, thấy thiếu mới thêm.',
+  ],
+  hoiDap: [
+    { q: 'Snare với clap khác nhau thế nào, dùng cái nào?', b: [
+      { k: 'p', t: 'Snare là trống có dây lò xo ở mặt dưới, tiếng đanh. Clap là tiếng vỗ tay. Cả hai đứng cùng chỗ trong nhịp. Nhạc nhảy và trap hay dùng clap, rock dùng snare, và nhiều beat chồng cả hai lên nhau.' },
+    ] },
+  ],
+  notes: [
+    { h: 'Phách hai và bốn', tag: 'Vị trí', p: 'Snare hoặc vỗ tay, chỗ khán giả vỗ theo.' },
+    { h: 'Mỗi lần đổi một thứ', tag: 'Cách học', p: 'Đổi hai thứ thì không biết cái nào làm nhịp hay lên.' },
+    { h: 'Tắt thử', tag: 'Mẹo', p: 'Tắt mà không thấy thiếu thì bỏ.' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Backbeat, chỗ khán giả vỗ tay theo, nằm ở đâu?', o: ['Phách hai và bốn', 'Phách một và ba', 'Chỉ phách một', 'Giữa các phách'], a: 0, e: 'Snare hoặc clap ở phách hai và bốn.' },
+    { t: 'mc', q: '“Four on the floor” nghĩa là gì?', o: ['Kick ở cả bốn phách', 'Bốn nhạc cụ', 'Bốn tiếng chập', 'Nhịp 3/4'], a: 0, e: 'Nền của house, disco và nhạc nhảy.' },
+    { t: 'mc', q: 'Muốn trống nhẹ hơn ở đoạn lời thì thay snare bằng gì?', o: ['Gõ vành (rim)', 'Crash', 'Tom trầm', 'Thêm một kick nữa'], a: 0, e: 'Tiếng gõ vành nhỏ gọn, vẫn giữ nhịp mà không lấn lời.' },
+    { t: 'mc', q: 'Crash thường dùng lúc nào?', o: ['Đánh dấu đầu một đoạn mới', 'Mọi phách', 'Thay cho bass', 'Chỉ ở cuối bài'], a: 0, e: 'Crash báo cho người nghe biết vừa sang đoạn mới.' },
+    { t: 'mc', q: 'Kick rơi lệch khỏi phách chính gọi là gì?', o: ['Đảo phách', 'Half-time', 'Chuyển tông', 'Vang'], a: 0, e: 'Syncopation, thứ làm người ta muốn nhún.' },
+    { t: 'mc', q: 'Phách 2 và 4 là ô lưới thứ mấy?', o: ['5 và 13', '2 và 4', '1 và 9', '3 và 7'], a: 0, e: 'Mỗi phách cách nhau 4 ô.' },
+    { t: 'mc', q: 'Vì sao đặt chập nhỏ hơn trống cái và trống lẫy?', o: ['Chập chỉ giữ nhịp đều, to quá sẽ chói', 'Vì web không cho to', 'Vì chập hỏng', 'Để nhịp nhanh hơn'], a: 0, e: 'Chọn Vừa hoặc Nhẹ trước khi bấm.' },
+    { t: 'mc', q: 'Snare trong trap thường ở đâu?', o: ['Phách 3 (cảm giác half-time)', 'Phách 2 và 4', 'Mọi phách', 'Không có snare'], a: 0, e: 'Trap: snare ở phách 3, hi-hat 1/16 có cuộn 1/32.' },
+    { t: 'mc', q: 'Ở lưới 16 bước, kick phách một và ba nằm ở ô nào?', o: ['1 và 3', '1 và 9', '5 và 13', '1 và 8'], a: 1, e: 'Mỗi phách bốn ô: 1, 5, 9, 13.' },
+    { t: 'mc', q: 'Chập trong house hay nằm ở đâu?', o: ['Trùng với kick', 'Chỉ ở phách một', 'Giữa các phách', 'Không dùng chập'], a: 2, e: 'Kick giữ phách, chập mở trả lời ở giữa phách.' },
+    { t: 'mc', q: 'Tên “boom bap” đến từ đâu?', o: ['Tên một ban nhạc', 'Tiếng nhại của kick và snare', 'Tên một loại bass', 'Một điệu nhảy'], a: 1, e: '“Boom” là kick, “bap” là snare.' },
+  ],
+};
+
+export default unit;
