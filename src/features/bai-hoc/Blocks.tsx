@@ -10,7 +10,11 @@ import { rich, useT } from '../../lib/text';
 import css from './BaiHoc.module.css';
 
 const AlgoPlayer = lazy(() => import('./AlgoPlayer'));
+const MusicBlock = lazy(() => import('../../nhac/Khoi'));
+const RowPlay = lazy(() => import('../../nhac/Khoi').then(m => ({ default: m.RowPlay })));
 const SampleBlock = lazy(() => import('../cong-cu/SampleBlock'));
+
+const bare = (s: string) => s.replace(/\*\*|`/g, '');
 
 function QuickCheck({ b }: { b: Extract<Block, { k: 'hoi' }> }) {
   const t = useT();
@@ -44,7 +48,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
               <div className={css.yes}><b><IconCheck />{t(b.goodH ?? ['Nên', 'Better'])}</b><p>{rich(t(b.good))}</p></div>
             </div>
           );
-          case 'bang': return <div key={i} className={`${css.table} ${b.head.length > 3 ? css.wide : ''}`} tabIndex={0}><table><thead><tr>{b.head.map((x, j) => <th key={j}>{t(x)}</th>)}</tr></thead><tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k}>{rich(t(x))}</td>)}</tr>)}</tbody></table></div>;
+          case 'bang': return <div key={i} className={`${css.table} ${b.head.length > 3 ? css.wide : ''}`} tabIndex={0}><table><thead><tr>{b.play && <th aria-label="Nghe" />}{b.head.map((x, j) => <th key={j}>{t(x)}</th>)}</tr></thead><tbody>{b.rows.map((r, j) => <tr key={j}>{b.play && <td><Suspense fallback={null}><RowPlay seq={b.play[j]} name={bare(t(r[0]))} /></Suspense></td>}{r.map((x, k) => <td key={k}>{rich(t(x))}</td>)}</tr>)}</tbody></table></div>;
           case 'doc': return <DocBlock key={i} doc={b.doc} />;
           case 'ma': return <CodeBlock key={i} name={b.n} lines={b.l} />;
           case 'dap': return <details key={i} className={`card ${css.note}`}><summary><h3>{t(b.h)}</h3><span className="tag">{t(['Bấm để mở', 'Tap to open'])}</span></summary><Blocks blocks={b.b} /></details>;
@@ -53,6 +57,8 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
           case 'chay': return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><AlgoPlayer algo={b.algo} /></Suspense>;
           case 'dong': return <dl key={i} className={css.lines}>{b.rows.map(([code, y], j) => <div key={j}><dt><code>{code.trim()}</code></dt><dd>{rich(t(y))}</dd></div>)}</dl>;
           case 'them': return <Blocks key={i} blocks={b.b} />;
+          case 'nghe': case 'dan': case 'khuong': case 'nhip': case 'doc-not': case 'trong': case 'phoi': case 'cuon':
+            return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><MusicBlock b={b} /></Suspense>;
           case 'lab': return <Lab key={i} id={b.id} />;
           case 'mau': return <Suspense key={i} fallback={<p className="muted">{t(['Đang tải…', 'Loading…'])}</p>}><SampleBlock id={b.id} /></Suspense>;
           case 'lam': return <section key={i} className={`card ${css.task}`}><h3><IconPencil />{t(b.h)}</h3><ol>{b.steps.map((x, j) => <li key={j}>{rich(t(x))}</li>)}</ol></section>;

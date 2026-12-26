@@ -11,7 +11,7 @@ export function shuffle<T>(a: readonly T[]): T[] {
 }
 
 export function toQuestion(id: string, ex: Exercise): Question {
-  const idx = (ex.t === 'order' ? ex.items : ex.o).map((_, i) => i);
+  const idx = (ex.t === 'order' ? ex.items : ex.t === 'dan' ? [] : ex.o).map((_, i) => i);
   let order = shuffle(idx);
   // Câu sắp xếp mà xáo ra đúng thứ tự thì lộ đáp án: xoay đi một nhịp.
   if (ex.t === 'order' && order.every((v, i) => v === i)) order = [...idx.slice(1), idx[0]];

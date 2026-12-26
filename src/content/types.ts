@@ -1,5 +1,7 @@
 // Kiểu dữ liệu của nội dung học. Mọi môn đều viết theo các kiểu này, giao diện tự hiện đúng.
 
+import type { Kind, LaneId, Level, Track } from '../nhac/bai';
+
 /** Chữ hiện trên trang: một chuỗi (chỉ tiếng Việt) hoặc cặp [tiếng Việt, tiếng Anh]. Viết **đậm** và `mã` được. */
 export type Text = string | readonly [vi: string, en: string];
 
@@ -7,7 +9,7 @@ export type Text = string | readonly [vi: string, en: string];
 export type Tint = 'peach' | 'rose' | 'mint' | 'lavender' | 'sky' | 'yellow';
 
 /** Các ô thử nghiệm tương tác có trong src/labs/. */
-export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'kinh-te' | 'http';
+export type LabId = 'nhay' | 'do-kho' | 'gacha' | 'can-bang' | 'kinh-te' | 'http' | 'tan-so' | 'nhip-do' | 'vong-quang-5' | 'luyen-tai';
 
 /** Khung tài liệu/mã: tên file và từng dòng. */
 export interface Doc { n: string; l: Text[]; mark?: number; from?: number }  // mark: dòng được tô sáng (từ 0), from: số của dòng đầu (mặc định 1)
@@ -35,6 +37,28 @@ export interface Algo {
   inRa?: boolean;                                               // code không có hàm chính, kết quả là những dòng console.log in ra (kq: string[])
 }
 
+// --- Nhạc (môn nhac-ly, lam-beat). Nốt ghi bằng số MIDI: 60 là Đô giữa C4, mảng con là các nốt kêu cùng lúc ---
+export type Seq = (number | number[])[];
+/** sol: khóa Sol, fa: khóa Fa, alto và tenor: khóa Đô dòng 3 và dòng 4. */
+export type Clef = 'sol' | 'fa' | 'alto' | 'tenor';
+/** Một đoạn bản nhạc. Cách viết chuỗi `v` xem ở src/nhac/khuong/parse.ts. */
+export interface ScoreSpec {
+  v: string;
+  clef?: Clef;        // mặc định khóa Sol
+  time?: string;      // số chỉ nhịp, ví dụ '3/4'
+  key?: number;       // hóa biểu: số dấu thăng (dương) hoặc giáng (âm)
+  bpm?: number;       // số nốt đen mỗi phút khi nghe, mặc định 90
+  click?: boolean;    // gõ nhịp kèm lúc nghe
+  heads?: boolean;    // chỉ vẽ đầu nốt, không đuôi (bài chưa học trường độ)
+  names?: boolean;    // ghi tên nốt bên dưới
+}
+/** Lưới trống: mỗi hàng một tiếng, mỗi ký tự một bước 1/16. X mạnh, x vừa, o nhẹ, - rất nhẹ, 2 3 4 rền mấy tiếng, . nghỉ. */
+export type DrumRows = [LaneId, string][];
+/** Nhạc cụ trong đoạn phối: [loại, mã nhạc cụ, mã kiểu chơi, chỉnh tiếng]. Mã nhạc cụ ở src/nhac/nhac-cu.ts, mã kiểu chơi ở src/nhac/kieu.ts. */
+export type Voice = [Kind, string, string, Partial<Track>?];
+/** Đoạn phối ngắn. prog: vòng hợp âm viết ở Đô trưởng hoặc La thứ, mỗi từ một ô nhịp, 'C~G' là hai hợp âm một ô. */
+export interface Clip { t: string; bpm: number; prog: string; minor?: boolean; bars?: number; lv?: Level; swing?: number; spb?: 16 | 12; vinyl?: number; voices: Voice[] }
+
 /** Một khối trong bài giảng. */
 export type Block =
   | { k: 'h'; t: Text }                                         // tiêu đề phần, tự vào mục lục
@@ -42,7 +66,7 @@ export type Block =
   | { k: 'list'; items: Text[]; num?: boolean }                 // danh sách, num: đánh số
   | { k: 'vd'; h: Text; t: Text[] }                             // ví dụ, phân tích một trường hợp
   | { k: 'so'; bad: Text; good: Text; badH?: Text; goodH?: Text } // so sánh nên / không nên
-  | { k: 'bang'; head: Text[]; rows: Text[][] }                 // bảng
+  | { k: 'bang'; head: Text[]; rows: Text[][]; play?: Seq[] }   // bảng, play[i]: tiếng của dòng i (có thì mỗi dòng có nút nghe)
   | { k: 'doc'; doc: Doc }                                      // khung tài liệu, đoạn mã, công thức
   | { k: 'ma'; n?: string; l: string[] }                        // đoạn mã nhiều dòng: giữ thụt lề, cuộn ngang, có nút chép
   | { k: 'dap'; h: Text; b: Block[] }                           // đáp án hoặc gợi ý, bấm mới mở
@@ -51,12 +75,23 @@ export type Block =
   | { k: 'chay'; algo: Algo }                                   // thuật toán chạy từng bước cùng code
   | { k: 'dong'; rows: [code: string, y: Text][] }              // giải thích từng dòng code
   | { k: 'them'; b: Block[] }                                    // phần chỉ hiện khi chọn “Tất cả kiến thức”
+  | { k: 'nghe'; items: { t: Text; seq: Seq; gap?: number }[]; note?: Text }                  // các nút bấm để nghe
+  | { k: 'dan'; from: number; to: number; hl?: number[]; note?: Text }                       // bàn phím đàn, hl: phím tô sáng
+  | { k: 'khuong'; items: { t?: Text; s: ScoreSpec }[]; note?: Text }                        // bản nhạc có nút nghe, nốt sáng theo tiếng
+  | { k: 'nhip'; meters: string[]; note?: Text }                                             // nghe phách mạnh nhẹ (mã ở src/nhac/khuong/meters.ts)
+  | { k: 'doc-not'; clefs: Clef[]; note?: Text }                                             // luyện đọc nốt ngẫu nhiên
+  | { k: 'trong'; bpm: number; kit: string; swing?: number; rows: DrumRows; note?: Text }     // lưới trống bấm sửa được
+  | { k: 'phoi'; items: Clip[]; note?: Text }                                                // các đoạn phối ngắn để nghe so sánh
+  | { k: 'cuon'; song: string; kind: Kind; bars?: number; note?: Text }                      // bảng nốt của một nhạc cụ (mã ở src/nhac/bai-mau.ts)
   | { k: 'lab'; id: LabId }                                     // ô thử nghiệm tương tác
   | { k: 'mau'; id: string }                                    // tài liệu mẫu kèm công cụ format (id: tên file trong src/mau/)
   | { k: 'lam'; h: Text; steps: Text[] };                       // bài thực hành tự làm
 
+/** Phần nghe nhìn kèm câu hỏi nhạc: nút nghe và khuông nhạc (trả lời xong mới bấm nghe được khuông). */
+interface Sound { play?: Seq; gap?: number; score?: ScoreSpec }
 export type Exercise =
-  | { t: 'mc'; q: Text; doc?: Doc; o: Text[]; a: number; e: Text } // chọn đáp án, doc: đoạn mã đang hỏi
+  | ({ t: 'mc'; q: Text; doc?: Doc; o: Text[]; a: number; e: Text } & Sound) // chọn đáp án, doc: đoạn mã đang hỏi
+  | ({ t: 'dan'; q: Text; from: number; to: number; a: number[]; e: Text } & Sound) // bấm phím đàn, a: các tên nốt đúng (0 là Đô … 11 là Si, quãng tám nào cũng được)
   | { t: 'fill'; q: Text; doc: Doc; o: Text[]; a: number; e: Text } // điền chỗ trống: doc có một dòng chứa ___
   | { t: 'order'; q: Text; items: Text[]; e: Text };               // sắp xếp: items viết theo thứ tự đúng
 
@@ -100,7 +135,7 @@ export interface Course {
   title: Text;
   short: Text;                      // một câu giới thiệu
   tint: Tint;
-  icon: 'gamepad' | 'server' | 'book' | 'code' | 'palette' | 'chart' | 'globe';
+  icon: 'gamepad' | 'server' | 'book' | 'code' | 'palette' | 'chart' | 'globe' | 'music' | 'drum';
   viOnly?: boolean;                 // nội dung chỉ có tiếng Việt
   legacyKeys?: boolean;             // chỉ môn Game Design: tiến độ lưu theo mã bài trần như bản cũ
   chapters: Chapter[];

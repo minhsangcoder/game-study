@@ -1,0 +1,116 @@
+// Tempo, đảo phách, nghịch phách, dấu nhắc lại.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Hát đúng từng nốt mà nghe vẫn “đơ”? Thường là vì bạn kéo hết các chữ về đúng phách, trong khi ca sĩ vào sớm hơn một chút.',
+  src: ['wTempo', 'wSync', 'wRep', 'aBeat'],
+  tu: [
+    { t: 'Tempo', n: 'Tốc độ của phách, đo bằng BPM, số phách mỗi phút.', dung: 'Đặt máy gõ nhịp hoặc dự án làm nhạc theo số này.', vd: 'Largo khoảng 40 đến 66 BPM, moderato 108 đến 120, presto 168 đến 200.', loi: 'Lẫn tempo với nhịp. 3/4 không nói gì về nhanh chậm.', src: ['wTempo'] },
+    { t: 'Đảo phách (syncopation)', n: 'Nhấn vào chỗ yếu, làm lệch so với phách đều.', dung: 'Cho chữ vào sớm nửa phách rồi ngân qua phách mạnh.', vd: 'Đoạn guitar mở đầu “Satisfaction” của The Rolling Stones có nốt vào trước phách.', loi: 'Vào sớm mà tăng tốc luôn. Phách phải đứng yên, chỉ có nốt lệch.', src: ['wSync'] },
+    { t: 'Dấu nhắc lại (repeat sign)', n: 'Vạch đậm có hai chấm, nghĩa là chơi lại đoạn đó.', dung: 'Kèm khung số 1, số 2 khi hai lần kết khác nhau. D.C. là về đầu, Fine là kết.', vd: 'Bản nhạc có một trang mà hát ba phút là nhờ các dấu này.', loi: 'Hát xong khung 1 lần thứ hai thay vì nhảy sang khung 2.', src: ['wRep'] },
+  ],
+  lecture: [
+    { k: 'h', t: 'Tempo' },
+    { k: 'p', t: '**Tempo** là tốc độ của phách, đo bằng **BPM**, số phách mỗi phút. 60 BPM là mỗi giây một phách. 120 BPM nhanh gấp đôi.' },
+    { k: 'p', t: 'Bản nhạc cổ điển hay ghi bằng tiếng Ý. Con số dưới đây chỉ là khoảng thường dùng, mỗi tài liệu lệch nhau một chút.' },
+    {
+      k: 'bang',
+      head: ['Chữ', 'Nghĩa', 'Khoảng BPM', 'Cảm giác'],
+      rows: [
+        ['Largo', 'rất chậm, rộng', '40 – 60', 'trang nghiêm'],
+        ['Adagio', 'chậm', '60 – 76', 'ballad chậm'],
+        ['Andante', 'thong thả', '76 – 108', 'như đi bộ'],
+        ['Moderato', 'vừa phải', '108 – 120', 'pop vừa'],
+        ['Allegro', 'nhanh', '120 – 168', 'nhạc nhảy'],
+        ['Presto', 'rất nhanh', '168 – 200', 'gấp gáp'],
+      ],
+    },
+    { k: 'h', t: 'Đổi tốc độ giữa bài' },
+    { k: 'list', items: ['**rit.** (ritardando): chậm dần, hay gặp ở cuối bài.', '**accel.** (accelerando): nhanh dần.', '**a tempo**: trở về tốc độ cũ.'] },
+    { k: 'nho', kind: 'luu-y', t: 'Cùng một bài có thể đếm 70 hoặc 140 BPM, tùy bạn đếm phách lớn hay phách nhỏ. App dò BPM vì thế đôi khi báo gấp đôi hoặc bằng một nửa.' },
+    { k: 'h', t: 'Nhấn lệch' },
+    { k: 'p', t: '**Đảo phách**: một nốt bắt đầu ở phách nhẹ (hoặc phần nhẹ của phách) rồi **ngân lấn qua** phách mạnh. Trọng âm bị kéo lên sớm, nghe thúc và “chất” hơn.' },
+    { k: 'p', t: '**Nghịch phách**: phách mạnh là **dấu lặng**, tiếng chỉ vang ở phách nhẹ.' },
+    {
+      k: 'khuong',
+      items: [
+        { t: 'Đều, không đảo', s: { v: 'C4 E4 G4 E4 | C4 E4 G4:2 |', time: '4/4', click: true, bpm: 100 } },
+        { t: 'Đảo phách', s: { v: 'C4:8 E4:4 G4:8~ G4:8 E4:4 C4:8~ | C4:8 E4:4 G4:8~ G4:2 |', time: '4/4', click: true, bpm: 100 } },
+        { t: 'Nghịch phách', s: { v: 'r:8 E4:8 r:8 G4:8 r:8 E4:8 r:8 C4:8 | r:8 E4:8 r:8 G4:8 r:2 |', time: '4/4', click: true, bpm: 100 } },
+      ],
+      note: 'Nghe tiếng gõ đều. Ở câu đảo phách, nốt hát chen vào giữa các tiếng gõ.',
+    },
+    { k: 'nho', t: '**Đảo** là lấn qua phách mạnh. **Nghịch** là bỏ trống phách mạnh.' },
+    { k: 'h', t: 'Vì sao người hát nên biết' },
+    { k: 'p', t: 'Nhạc trẻ dùng đảo phách rất nhiều. Đó là lý do hát đúng nốt mà vẫn nghe “đơ”: bạn đang dời các chữ về đúng phách thay vì để chúng vào sớm như ca sĩ.' },
+    { k: 'h', t: 'Dấu nhắc lại' },
+    { k: 'p', t: 'Bản nhạc không chép lại đoạn hát hai lần mà dùng ký hiệu:' },
+    { k: 'list', items: [
+      '**Vạch có hai chấm**: quay lại vạch hai chấm trước đó (hoặc đầu bài), chơi thêm một lần.',
+      '**Khung số 1, số 2**: lần đầu chơi khung 1, lần sau bỏ khung 1, chơi khung 2.',
+      '**D.C.** (Da Capo): quay về đầu bài.',
+      '**D.S.** (Dal Segno): quay về chỗ có dấu 𝄋 (segno).',
+      '**Fine**: kết thúc ở đây. **Coda**: nhảy tới đoạn kết.',
+    ] },
+    {
+      k: 'khuong',
+      items: [{ t: 'Nghe nhắc lại', s: { v: '|: C4 D4 E4 G4 | E4 D4 C4:2 :|', time: '4/4', bpm: 120 } }],
+      note: 'Hai ô nhịp, có dấu nhắc lại nên vang lên hai lần. Để ý các nốt sáng lại từ đầu.',
+    },
+    { k: 'hoi', q: 'Bài 80 BPM. Một phách dài bao lâu?', o: ['0,8 giây', '1 giây', '0,5 giây', '0,75 giây'], a: 3, e: '60 chia 80 bằng 0,75.' },
+    { k: 'lam', h: 'Làm thử', steps: [
+      'Nghe “Đảo phách” ở trên, gõ chân theo tiếng gõ và hát “ta” theo nốt.',
+      'Nếu chân bị kéo theo giọng thì hạ tốc độ, tập tới khi chân và miệng độc lập nhau.',
+    ] },
+    { k: 'them', b: [
+      { k: 'h', t: 'Đổi tempo ra thời gian' },
+      { k: 'p', t: 'Kéo thanh tempo để xem mỗi loại nốt dài bao nhiêu mili giây và cả bài dài mấy phút.' },
+      { k: 'lab', id: 'nhip-do' },
+      { k: 'h', t: 'BPM hay gặp theo thể loại' },
+      {
+        k: 'bang',
+        head: ['Thể loại', 'BPM thường gặp'],
+        rows: [
+          ['Ballad', '60–80'],
+          ['Hip-hop / Boom bap', '85–95'],
+          ['R&B, Lo-fi', '70–95'],
+          ['Pop', '95–125'],
+          ['Deep house / House', '118–128'],
+          ['Progressive house', '126–130'],
+          ['Trap', '130–160 (cảm giác half-time 65–80)'],
+          ['Dubstep', '140 (half-time)'],
+          ['Drum & Bass', '170–176'],
+        ],
+      },
+      { k: 'nho', kind: 'luu-y', t: 'Bảng này là gợi ý do người làm nhạc tự tổng hợp, không có nguồn chuẩn. Dùng để chọn nhanh điểm bắt đầu, rồi chỉnh theo tai.' },
+      { k: 'h', t: 'Công thức tính nhanh' },
+      { k: 'p', t: 'Một phách dài **60.000 chia BPM** mili giây. Ở 120 BPM: 500 ms mỗi phách, 250 ms mỗi móc đơn, 125 ms mỗi móc kép. Người phối nhạc dùng số này để đặt tiếng vang lặp lại đúng nhịp.' },
+      { k: 'h', t: 'Swing: lệch có quy luật' },
+      { k: 'p', t: 'Trong jazz và nhiều beat hip-hop, hai móc đơn không đều nhau: nốt đầu dài hơn, nốt sau ngắn lại. Đó là **swing**. Tỉ lệ thay đổi tùy người chơi, thường nằm giữa đều (1:1) và dài gấp ba (3:1).' },
+    ] },
+  ],
+  nho: [
+    '**BPM**: số phách mỗi phút. rit. chậm dần, accel. nhanh dần, a tempo về tốc độ cũ.',
+    '**Đảo phách**: nốt vào ở phần nhẹ, ngân lấn phần mạnh. **Nghịch phách**: phần mạnh là lặng.',
+    'Hai chấm: nhắc lại. D.C. về đầu, D.S. về dấu segno, Fine kết, Coda đoạn đuôi.',
+  ],
+  notes: [
+    { h: '60.000 chia BPM', tag: 'Công thức', p: 'Ra số mili giây của một phách. 120 BPM là 500 ms.' },
+    { h: 'Đảo và nghịch', tag: 'Phân biệt', p: 'Đảo là ngân lấn qua phách mạnh. Nghịch là để trống phách mạnh.' },
+    { h: 'Nốt lệch, phách đứng yên', tag: 'Hay nhầm', p: 'Đảo phách không phải là nhanh lên.' },
+  ],
+  ex: [
+    { t: 'mc', q: '60 BPM nghĩa là gì?', o: ['Mỗi giây một phách', 'Mỗi phút một phách', 'Bài dài 60 giây', 'Mỗi giây 60 phách'], a: 0, e: '60 phách trong 60 giây.' },
+    { t: 'mc', q: 'Đảo phách là gì?', o: ['Nốt vào ở phách nhẹ rồi ngân qua phách mạnh', 'Đổi thứ tự các ô nhịp', 'Hát ngược giai điệu', 'Tăng tốc độ đột ngột'], a: 0, e: 'Trọng âm bị kéo lên sớm hơn phách mạnh.' },
+    { t: 'mc', q: 'Đoạn này dùng kiểu nhấn nào?', o: ['Nghịch phách', 'Đảo phách', 'Không nhấn lệch', 'Chùm ba'], a: 0, e: 'Đầu mỗi phách là dấu lặng, nốt chỉ vang ở nửa sau.', score: { v: 'r:8 G4:8 r:8 G4:8 r:8 G4:8 r:8 G4:8 |', time: '4/4' } },
+    { t: 'mc', q: '“rit.” cuối bài nghĩa là gì?', o: ['Chậm dần', 'Nhanh dần', 'To dần', 'Lặp lại'], a: 0, e: 'Viết tắt của ritardando, chậm dần.' },
+    { t: 'mc', q: 'Vạch đậm có hai chấm báo điều gì?', o: ['Nhắc lại đoạn vừa chơi', 'Hết bài', 'Đổi nhịp', 'Nghỉ hai phách'], a: 0, e: 'Quay lại dấu hai chấm trước đó hoặc đầu bài.' },
+    { t: 'mc', q: 'D.C. nghĩa là gì?', o: ['Quay về đầu bài', 'Quay về dấu segno', 'Nhảy tới đoạn kết', 'Đổi hợp âm'], a: 0, e: 'Da Capo: từ đầu. Dal Segno mới là về dấu segno.' },
+    { t: 'mc', q: 'App báo bài hát 140 BPM nhưng bạn gõ chân thấy khoảng 70. Vì sao?', o: ['App đếm phách nhỏ, bạn đếm phách lớn', 'Bạn gõ sai nhịp', 'Bài bị chỉnh tốc độ', 'Bài không có nhịp'], a: 0, e: '140 đúng gấp đôi 70, cùng một bài nhưng đếm ở hai cấp khác nhau.' },
+    { t: 'mc', q: 'Ở 120 BPM, một phách dài bao nhiêu?', o: ['500 ms', '120 ms', '250 ms', '1000 ms'], a: 0, e: '60.000 ÷ 120 = 500 ms.' },
+    { t: 'mc', q: 'Swing nghĩa là gì?', o: ['Chơi nhanh gấp đôi', 'Hai móc đơn liền nhau: nốt đầu dài hơn nốt sau', 'Bỏ phách 1', 'Chỉ dùng nốt đen'], a: 1, e: 'Dài ngắn luân phiên, tỉ lệ tùy phong cách.' },
+    { t: 'mc', q: 'Đoạn này nhắc lại mấy lần tất cả?', o: ['Vang lên 1 lần', 'Vang lên 2 lần', 'Vang lên 4 lần', 'Lặp mãi'], a: 1, e: 'Dấu nhắc lại nghĩa là chơi thêm một lần.', score: { v: '|: C4 E4 G4 E4 :|', time: '4/4' } },
+  ],
+};
+
+export default unit;

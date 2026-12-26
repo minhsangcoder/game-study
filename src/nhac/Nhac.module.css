@@ -1,0 +1,33 @@
+/* Khối nhạc trong bài giảng: khung, phím đàn, lưới trống, bảng nốt */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.box > p { margin: 0; }
+.box button svg, .rowPlay svg { width: 20px; height: 20px; flex: none; }
+.box button[aria-busy=true] { opacity: 0.6; }
+.scroll { overflow-x: auto; min-width: 0; padding-bottom: 4px; }
+
+.piano { position: relative; display: flex; height: 168px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.white, .black { min-height: 0; padding: 0; border: 0; border-radius: 0 0 6px 6px; box-shadow: none; }
+.white { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: flex-end; gap: 0; padding-bottom: 10px; background: var(--key-w); color: var(--key-w-ink); border: 1px solid var(--key-line); border-left-width: 0; font: 600 12px/1.3 var(--font); }
+.white:first-child { border-left-width: 1px; }
+.white span { font-weight: 400; font-size: 11px; }
+.black { position: absolute; top: 0; height: 60%; z-index: 1; background: var(--key-b); }
+.white:active, .black:active { transform: translateY(2px); }
+.piano .white:hover:not([data-hl], [data-mark]) { background: var(--key-w); }
+.piano .black:hover:not([data-hl], [data-mark]) { background: var(--key-b); }
+.piano .white[data-hl], .piano .black[data-hl] { background: var(--key-hl); color: var(--key-hl-ink); }
+.piano .black[data-hl] { box-shadow: inset 0 0 0 2px var(--key-b); }
+.piano .white[data-mark=chon], .piano .black[data-mark=chon] { background: var(--primary); color: var(--on-primary); }
+.piano .white[data-mark=dung], .piano .black[data-mark=dung] { background: var(--ok); color: var(--bg); }
+.piano .white[data-mark=sai], .piano .black[data-mark=sai] { background: var(--bad); color: var(--bg); }
+
+.grid { display: grid; grid-template-columns: 76px repeat(16, minmax(26px, 1fr)); gap: 4px; min-width: 556px; align-items: center; }
+.lane { font-size: 12px; line-height: 1.3; font-weight: 700; color: var(--muted); position: sticky; left: 0; background: var(--surface); z-index: 1; padding: 6px 4px 6px 0; }
+.cell { position: relative; min-height: 34px; height: 34px; padding: 0; border-radius: 7px; border-color: var(--line); background: var(--card); overflow: hidden; }
+.cell[data-beat="1"] { background: var(--bar); }
+.cell i { position: absolute; inset: 0; border-radius: 6px; background: var(--primary); color: var(--on-primary); font: 800 12px/32px var(--font); text-align: center; }
+.cell[data-now] { box-shadow: inset 0 0 0 2px var(--fire); border-color: var(--fire); }
+
+.board { border-radius: var(--r); border: 1px solid var(--line); background: var(--card); padding: 0; }
+.board canvas { display: block; font-family: var(--font); }
+
+.rowPlay { width: 40px; min-height: 40px; padding: 0; border-radius: var(--pill); }

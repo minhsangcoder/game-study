@@ -1,0 +1,160 @@
+// Bảy hợp âm trong giọng, số La Mã, vai trò và các vòng quen.
+import type { Unit } from '../../types';
+
+const unit: Unit = {
+  intro: 'Hàng trăm bài hát dùng chung bốn hợp âm. Biết số La Mã là bạn thấy ngay chúng giống nhau, và đổi được sang tông của mình.',
+  src: ['omtRN', 'wRN', 'wIV', 'w50s', 'wRoyal', 'wCad', 'wBor', 'wSec', 'hac'],
+  tu: [
+    { t: 'Số La Mã (Roman numerals)', n: 'Cách ghi hợp âm theo bậc trong giọng: hoa là trưởng, thường là thứ.', dung: 'Đổi tông nhanh, so sánh hai bài khác giọng.', vd: 'vi – ii – V – I ở Đô trưởng là Am, Dm, G, C.', loi: 'Ghi số mà quên nói giọng. V của Đô là G, V của Sol là D.', src: ['omtRN', 'wRN'] },
+    { t: 'Vòng hợp âm (chord progression)', n: 'Chuỗi hợp âm lặp lại trong một đoạn.', dung: 'Nền cho giai điệu. Nhiều bài dùng một vòng suốt cả bài.', vd: 'I – V – vi – IV: “With or Without You” của U2, “Someone Like You” của Adele.', loi: 'Nghĩ trùng vòng là đạo nhạc. Rất nhiều bài dùng chung, nhóm Axis of Awesome từng ghép hàng chục bài trên một vòng.', src: ['wIV'] },
+    { t: 'Kết (cadence)', n: 'Hai hợp âm cuối câu, cho biết câu đã xong hay chưa.', dung: 'V – I nghe xong. Dừng ở V nghe còn dang dở.', vd: 'IV – I ở chữ “Amen” cuối thánh ca là kết biến cách (plagal).', loi: 'Câu nào cũng V – I, nghe như bài kết nhiều lần.', src: ['wCad'] },
+    { t: 'Hợp âm mượn (borrowed chord)', n: 'Hợp âm lấy từ giọng cùng tên (parallel).', dung: 'Trong giọng trưởng, mượn iv thứ để câu nhạc da diết hơn.', vd: 'Ở Đô trưởng, Fm lấy từ Đô thứ: C – F – Fm – C.', loi: 'Nói mượn từ giọng song song. La thứ không có Fm, Đô thứ mới có.', src: ['wBor'] },
+    { t: 'Át phụ (secondary dominant)', n: 'Hợp âm V của một hợp âm khác, không phải của chủ âm.', dung: 'Chèn trước hợp âm muốn nhấn. Muốn tới Am thì chơi E7.', vd: 'Bob Dylan dùng V của V trong “Don’t Think Twice, It’s All Right”.', loi: 'Chơi E7 rồi không tới Am, khiến lực kéo bị bỏ lửng.', src: ['wSec'] },
+  ],
+  lecture: [
+    { k: 'h', t: 'Bảy hợp âm của một giọng' },
+    { k: 'p', t: 'Lấy 7 nốt của gam Đô trưởng, dựng hợp âm ba trên từng nốt, chỉ dùng nốt trong gam. Được **7 hợp âm** hợp nhau sẵn. Phần lớn bài hát chỉ dùng 3 tới 6 cái trong số này.' },
+    {
+      k: 'bang',
+      head: ['Bậc', 'I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'],
+      rows: [
+        ['Đô trưởng', 'C', 'Dm', 'Em', 'F', 'G', 'Am', 'Bdim'],
+        ['Sol trưởng', 'G', 'Am', 'Bm', 'C', 'D', 'Em', 'F♯dim'],
+        ['Rê trưởng', 'D', 'Em', 'F♯m', 'G', 'A', 'Bm', 'C♯dim'],
+        ['Fa trưởng', 'F', 'Gm', 'Am', 'B♭', 'C', 'Dm', 'Edim'],
+      ],
+    },
+    { k: 'nghe', items: [
+      {
+        t: 'Bảy hợp âm của Đô trưởng',
+        seq: [[60, 64, 67], [62, 65, 69], [64, 67, 71], [65, 69, 72], [67, 71, 74], [69, 72, 76], [71, 74, 77], [72, 76, 79]],
+        gap: 0.8,
+      },
+    ] },
+    { k: 'h', t: 'Vì sao dùng số La Mã?' },
+    { k: 'p', t: 'Người ta đánh số hợp âm bằng **số La Mã**: chữ hoa là trưởng, chữ thường là thứ, thêm ° là giảm. Có số thì chuyển giọng rất nhanh: vòng **I V vi IV** ở Đô là C G Am F, ở Sol là G D Em C.' },
+    { k: 'nho', t: 'Giọng trưởng nào cũng vậy: **I, IV, V là trưởng**, **ii, iii, vi là thứ**, **vii là giảm**.' },
+    { k: 'h', t: 'Ba vai trò' },
+    { k: 'list', items: ['**Chủ (I, vi, iii)**: yên, là nhà.', '**Hạ át (IV, ii)**: rời nhà, mở ra.', '**Át (V, vii°)**: căng, kéo về nhà.'] },
+    { k: 'p', t: 'Vòng cơ bản nhất là **nhà → đi → căng → về**: I, IV, V, I.' },
+    {
+      k: 'nghe',
+      items: [
+        { t: 'C F G C', seq: [[48, 60, 64, 67], [53, 60, 65, 69], [55, 59, 62, 67], [48, 60, 64, 67]], gap: 1.1 },
+        { t: 'Dừng ở G', seq: [[48, 60, 64, 67], [53, 60, 65, 69], [55, 59, 62, 67]], gap: 1.1 },
+      ],
+      note: 'Nút thứ hai dừng ở hợp âm át, nghe chưa xong.',
+    },
+    { k: 'vd', h: 'Dễ hình dung', t: ['Như một câu chuyện: ở nhà, ra ngoài, gặp chuyện, trở về. Mỗi bài kể câu chuyện đó theo thứ tự khác nhau.'] },
+    { k: 'h', t: 'Những vòng quen thuộc' },
+    { k: 'p', t: 'Bấm để nghe từng vòng ở giọng Đô trưởng.' },
+    {
+      k: 'bang',
+      head: ['Vòng', 'Ở giọng Đô', 'Màu'],
+      rows: [
+        ['I – V – vi – IV', 'C – G – Am – F', 'pop, dễ hát theo'],
+        ['vi – IV – I – V', 'Am – F – C – G', 'tâm trạng, mạnh ở điệp khúc'],
+        ['I – vi – IV – V', 'C – Am – F – G', 'hoài cổ, ngọt'],
+        ['IV – V – iii – vi', 'F – G – Em – Am', 'nhạc Nhật, nhạc Hoa, V-pop'],
+        ['ii – V – I', 'Dm – G – C', 'jazz, chuyển đoạn mượt'],
+      ],
+      play: [
+        [[48, 60, 64, 67], [43, 59, 62, 67], [45, 60, 64, 69], [41, 60, 65, 69]],
+        [[45, 60, 64, 69], [41, 60, 65, 69], [48, 60, 64, 67], [43, 59, 62, 67]],
+        [[48, 60, 64, 67], [45, 60, 64, 69], [41, 60, 65, 69], [43, 59, 62, 67]],
+        [[41, 60, 65, 69], [43, 59, 62, 67], [40, 59, 64, 67], [45, 60, 64, 69]],
+        [[50, 62, 65, 69], [43, 59, 62, 67], [48, 60, 64, 67]],
+      ],
+    },
+    { k: 'h', t: 'Giọng thứ thì sao?' },
+    { k: 'p', t: 'Giọng thứ có bộ hợp âm của giọng trưởng song song. La thứ: Am, Bdim, C, Dm, Em, F, G. Riêng hợp âm bậc 5 hay đổi từ **Em** thành **E** hoặc **E7** để kéo về Am mạnh hơn (đó là gam thứ hòa thanh ở chương Gam).' },
+    { k: 'nho', kind: 'luu-y', t: 'Gặp hợp âm **ngoài bảy cái** của giọng thì chưa chắc là ghi sai. Tác giả hay mượn hợp âm để tạo bất ngờ, ví dụ Fm trong bài giọng Đô trưởng.' },
+    { k: 'h', t: 'Ghép tất cả lại' },
+    { k: 'p', t: 'Bạn đã đi gần hết môn này. Thử áp dụng cho một bài thật:' },
+    { k: 'list', items: [
+      'Tìm **nhịp** (chương Nhịp) bằng cách đếm phách mạnh.',
+      'Tìm **giọng** (chương Gam) từ hóa biểu hoặc hợp âm kết.',
+      'Viết các hợp âm thành **số La Mã**.',
+      'Xem câu hát **bắt đầu và kết** ở bậc nào, có **quãng nhảy** nào khó (chương Quãng).',
+      'Cao hoặc thấp quá thì **dịch giọng** cho vừa.',
+    ] },
+    {
+      k: 'hoi',
+      q: 'Vòng vi – IV – I – V ở giọng Đô trưởng là gì?',
+      o: ['Am – F – C – G', 'Am – G – C – F', 'Dm – F – C – G', 'Em – F – C – G'],
+      a: 0,
+      e: 'vi là Am, IV là F, I là C, V là G.',
+    },
+    { k: 'lam', h: 'Làm thử', steps: ['Mở trang hợp âm của một bài bạn thích.', 'Ghi lại tông và vòng hợp âm của điệp khúc.', 'Tự đổi ra số La Mã.', 'So với bảng vòng quen ở trên.'] },
+    { k: 'them', b: [
+      { k: 'h', t: 'Mượn và dẫn: hai cách làm vòng bớt nhàm' },
+      { k: 'nghe', items: [
+        { t: 'C – F – C (thường)', seq: [[48, 60, 64, 67], [53, 60, 65, 69], [53, 60, 65, 69], [48, 60, 64, 67]], gap: 0.9 },
+        { t: 'C – F – Fm – C (mượn)', seq: [[48, 60, 64, 67], [53, 60, 65, 69], [53, 60, 65, 68], [48, 60, 64, 67]], gap: 0.9 },
+        { t: 'C – E7 – Am – F (át phụ)', seq: [[48, 60, 64, 67], [52, 59, 62, 68], [57, 60, 64, 69], [53, 60, 65, 69]], gap: 0.9 },
+      ] },
+      { k: 'p', t: 'Fm mượn từ **Đô thứ**, giọng cùng tên với Đô trưởng. E7 là hợp âm át của La, nên kéo mạnh vào Am.' },
+      { k: 'h', t: 'Vòng hợp âm trong bài Việt' },
+      {
+        k: 'bang',
+        head: ['Bài', 'Vòng (điệp khúc hoặc đoạn chính)', 'Số La Mã'],
+        rows: [
+          ['Hơn cả yêu', 'G – Em7 – Cadd9 – D', 'I – vi – IV – V'],
+          ['Nơi này có anh', 'F – G – Am – Em', 'IV – V – vi – iii'],
+          ['Ngày đầu tiên', 'Dm7 – G – C – Am7', 'ii – V – I – vi'],
+          ['Lạc trôi, Waiting for you', 'Am – Em – F – G', 'i – v – VI – VII'],
+          ['Bạc phận', 'Am – G – F – E7', 'i – VII – VI – V7'],
+          ['Ánh nắng của anh', 'F – C – Fm – G', 'IV – I – iv – V'],
+        ],
+        play: [
+          [[55, 59, 62], [52, 59, 62, 67], [48, 62, 64, 67], [50, 57, 62, 66]],
+          [[53, 57, 60], [55, 59, 62], [57, 60, 64], [52, 59, 64, 67]],
+          [[50, 57, 60, 65], [55, 59, 62, 67], [48, 60, 64, 67], [57, 60, 64, 67]],
+          [[57, 60, 64], [52, 59, 64, 67], [53, 57, 60, 65], [55, 59, 62, 67]],
+          [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59, 62]],
+          [[53, 57, 60, 65], [48, 60, 64, 67], [53, 56, 60, 65], [55, 59, 62, 67]],
+        ],
+      },
+      { k: 'p', t: 'Nút nghe phát hợp âm, không phát bài hát. Tông và hợp âm ghi theo sheet phổ biến trên Hợp Âm Chuẩn. Bản thu gốc có thể khác tông, và người soạn sheet cũng có thể ghi khác nhau.' },
+      { k: 'h', t: 'Vòng quen trong nhạc nước ngoài' },
+      { k: 'list', items: [
+        '**I – vi – IV – V**, hay gọi là vòng thập niên 50: “Stand by Me”, “Earth Angel”.',
+        '**IV – V – iii – vi**, người Nhật gọi là “đường hoàng gia”: “Yoru ni Kakeru” của YOASOBI, “Mirai e” của Kiroro.',
+        '**vi – IV – I – V**: “Despacito” ở Si thứ.',
+      ] },
+      { k: 'nho', kind: 'luu-y', t: 'Vòng hợp âm giống nhau không làm hai bài giống nhau. Giai điệu, nhịp và lời mới làm nên bài.' },
+    ] },
+  ],
+  nho: [
+    'Chủ: I, vi, iii. Hạ át: IV, ii. Át: V, vii°.',
+    'Giọng trưởng: I, IV, V trưởng; ii, iii, vi thứ; vii giảm.',
+    'Vòng quen: I – V – vi – IV, vi – IV – I – V, I – vi – IV – V, ii – V – I.',
+    'Mượn iv thứ từ giọng **cùng tên**. Át phụ là V của hợp âm sắp tới.',
+  ],
+  hoiDap: [
+    { q: 'Dùng chung vòng hợp âm có vi phạm bản quyền không?', b: [
+      { k: 'p', t: 'Vòng hợp âm quen như I – V – vi – IV có trong rất nhiều bài, nên bản thân vòng đó thường không được coi là của riêng ai. Thứ dễ sinh tranh chấp là giai điệu và lời. Chuyện bản quyền có bài riêng trong môn Làm beat; khi có tiền hoặc hợp đồng thì nên hỏi luật sư.' },
+    ] },
+  ],
+  notes: [
+    { h: 'I IV V trưởng, ii iii vi thứ', tag: 'Phải thuộc', p: 'vii là giảm. Đúng cho mọi giọng trưởng.' },
+    { h: 'Nhà, đi, căng, về', tag: 'Cốt lõi', p: 'I là nhà, IV và ii là đi, V là căng rồi về I.' },
+    { h: 'Fm trong Đô trưởng', tag: 'Hay nhầm', p: 'Mượn từ Đô thứ (cùng tên), không phải La thứ (song song).' },
+  ],
+  ex: [
+    { t: 'mc', q: 'Trong giọng Đô trưởng, hợp âm bậc V là gì?', o: ['G', 'F', 'Am', 'Em'], a: 0, e: 'Bậc 5 của gam là Sol, dựng được Sol Si Rê.' },
+    { t: 'mc', q: 'Trong giọng trưởng, những bậc nào cho hợp âm trưởng?', o: ['I, IV, V', 'ii, iii, vi', 'I, ii, iii', 'Tất cả'], a: 0, e: 'ii, iii, vi là thứ, vii là giảm.' },
+    { t: 'mc', q: 'Vòng I – V – vi – IV ở giọng Sol trưởng là gì?', o: ['G – D – Em – C', 'G – C – Em – D', 'C – G – Am – F', 'G – D – Am – C'], a: 0, e: 'Sol trưởng: I là G, V là D, vi là Em, IV là C.' },
+    { t: 'mc', q: 'Hợp âm nào kéo về C mạnh nhất?', o: ['G7', 'Am', 'Em', 'F'], a: 0, e: 'G7 là hợp âm át, có cảm âm Si.' },
+    { t: 'mc', q: 'Hợp âm nào KHÔNG nằm trong giọng Đô trưởng?', o: ['Fm', 'Dm', 'Em', 'G'], a: 0, e: 'Trong giọng Đô trưởng, bậc IV là F trưởng.' },
+    { t: 'mc', q: 'Bài giọng La thứ hay dùng E7 thay cho Em. Vì sao?', o: ['Có Sol♯ kéo về La mạnh hơn', 'Vì E7 dễ bấm hơn', 'Vì Em không thuộc La thứ', 'Để đổi sang giọng Mi'], a: 0, e: 'Sol♯ là cảm âm của La, lấy từ gam thứ hòa thanh.' },
+    { t: 'mc', q: 'Nghe đoạn này. Hợp âm cuối đã về nhà chưa?', o: ['Chưa, đang ở hợp âm át', 'Rồi, đã về hợp âm chủ'], a: 0, e: 'C – F – G: dừng ở G nên nghe lửng.', play: [[48, 60, 64, 67], [53, 60, 65, 69], [55, 59, 62, 67]], gap: 1.1 },
+    { t: 'mc', q: 'Bài giọng C có vòng C – G – Am – F. Hạ xuống 2 nửa cung thì vòng mới là gì?', o: ['B♭ – F – Gm – E♭', 'A – E – F♯m – D', 'B – F♯ – G♯m – E', 'D – A – Bm – G'], a: 0, e: 'Mỗi hợp âm cùng xuống 2 nửa cung, trưởng vẫn trưởng, thứ vẫn thứ.' },
+    { t: 'mc', q: 'Trong giọng trưởng, hợp âm bậc vi là loại gì?', o: ['Thứ', 'Trưởng', 'Giảm', 'Tăng'], a: 0, e: 'Giọng trưởng: I ii iii IV V vi vii°. Chữ thường là thứ.' },
+    { t: 'mc', q: 'Những hợp âm nào có chức năng Át (căng, muốn về I)?', o: ['V và vii°', 'I và vi', 'IV và ii', 'iii'], a: 0, e: 'Chủ: I, vi, iii. Hạ át: IV, ii. Át: V, vii°.' },
+    { t: 'mc', q: 'Muốn dẫn mạnh tới Am, nên chơi hợp âm nào ngay trước?', o: ['E hoặc E7 (át phụ)', 'G', 'D', 'F'], a: 0, e: 'Át phụ: chơi V của hợp âm đích. V của Am là E.' },
+    { t: 'mc', q: 'Trong vòng C – F – Fm – C, hợp âm Fm lấy từ đâu?', o: ['Giọng Đô thứ, cùng tên với Đô trưởng', 'Giọng La thứ, song song với Đô trưởng', 'Hợp âm át của Đô', 'Bấm nhầm F'], a: 0, e: 'La thứ không có La♭, nên không có Fm. Đô thứ mới có.' },
+  ],
+};
+
+export default unit;

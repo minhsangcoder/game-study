@@ -24,6 +24,10 @@ export const IconGear = () => <I><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circl
 export const IconMore = () => <I><path d="M5 12v.01M12 12v.01M19 12v.01" strokeWidth="3.4" /></I>;
 export const IconFire = () => <I><path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-3.5 2.5-4.5.2 1.5 1 2.5 2 3C11.5 8.5 11 6 12 3z" /></I>;
 
+export const IconPlay = () => <I><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></I>;
+export const IconPause = () => <I><path d="M8.5 6v12M15.5 6v12" strokeWidth="3.4" /></I>;
+export const IconEar = () => <I><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z" /></I>;
+
 const COURSE: Record<Course['icon'], ReactNode> = {
   gamepad: <I><path d="M7 7h10a5 5 0 0 1 4.8 6.2l-.9 3.2a2.3 2.3 0 0 1-4 .8L15 15H9l-1.9 2.2a2.3 2.3 0 0 1-4-.8l-.9-3.2A5 5 0 0 1 7 7zM8 10v3M6.5 11.5h3M15.5 10.5v.01M17.5 12.5v.01" /></I>,
   server: <I><rect x="4" y="4" width="16" height="7" rx="1.5" /><rect x="4" y="13" width="16" height="7" rx="1.5" /><path d="M8 7.5v.01M8 16.5v.01M12 7.5h4M12 16.5h4" /></I>,
@@ -31,6 +35,8 @@ const COURSE: Record<Course['icon'], ReactNode> = {
   code: <I><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></I>,
   palette: <I><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.7-1.5.2-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11v.01M10 7.5v.01M14.5 7.5v.01M17 11v.01" /></I>,
   chart: <I><path d="M4 20h16M7 16v-5M12 16V5M17 16V9" /></I>,
+  music: <I><path d="M9 18V6l11-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></I>,
+  drum: <I><ellipse cx="12" cy="10" rx="8" ry="3" /><path d="M4 10v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7M12 10l6-7M9 9L4 3" /></I>,
   globe: <I><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></I>,
 };
 export const CourseIcon = ({ name }: { name: Course['icon'] }) => COURSE[name];

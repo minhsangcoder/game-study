@@ -24,6 +24,9 @@
   --frost: #6db8ff;      /* chấm trên đường đi */
   /* Trạng thái phần tử trong hình chạy thuật toán: đang xét, đang giữ, đã chốt, không hợp lệ; chữ luôn sẫm */
   --algo-now: #f5d75e; --algo-keep: #b3a7ff; --algo-done: #7fd99d; --algo-bad: #ff9d9d; --algo-ink: #171a24;
+  /* Phím đàn, và bảng nốt: nền hàng, hàng có nốt của hợp âm, vạch nhịp */
+  --key-w: #ffffff; --key-w-ink: #37352f; --key-b: #23252d; --key-line: #bdb9b2; --key-hl: #f5d75e; --key-hl-ink: #3d2f00;
+  --roll-a: #ffffff; --roll-b: #efedea; --roll-chord: #e6e1fb; --roll-line: #dedad5; --roll-bar: #9b968e;
   --ok: #12803a;
   --ok-bg: #d9f3e1;
   --bad: #c92a2a;
@@ -56,6 +59,8 @@
   --link: #6db8ff;
   --navy: #070f24;
   --navy-2: #1a2a52;
+  --key-w: #e9e7e3; --key-w-ink: #26282f; --key-b: #0c0e13; --key-line: #8d8a84; --key-hl: #f5d75e; --key-hl-ink: #3d2f00;
+  --roll-a: #232833; --roll-b: #1a1e27; --roll-chord: #363161; --roll-line: #343a49; --roll-bar: #69718a;
   --ok: #5fd487;
   --ok-bg: #15321f;
   --bad: #ff8f8f;

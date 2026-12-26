@@ -8,6 +8,9 @@ const root = resolve('src/content');
 const errors = [];
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const load = async f => (await server.ssrLoadModule(pathToFileURL(f).pathname)).default;
+// Phần nhạc: dựng thử mọi bản nhạc, lưới trống và đoạn phối để mã nốt, mã nhạc cụ hay kiểu chơi viết sai là báo ngay.
+const nhac = f => server.ssrLoadModule(resolve(`src/nhac/${f}`));
+const [{ parseScore }, { METERS }, doan, { INSTRUMENTS }, kieu, { BAI_MAU }] = await Promise.all(['khuong/parse.ts', 'khuong/meters.ts', 'doan.ts', 'nhac-cu.ts', 'kieu.ts', 'bai-mau.ts'].map(nhac));
 const { TEMPLATES } = await server.ssrLoadModule(resolve('src/tool/mau.ts'));
 let units = 0, questions = 0, algos = 0, terms = 0, faqs = 0;
 const noTerms = [];
@@ -45,6 +48,28 @@ const chayInRa = (algo, w) => {
   }
 };
 
+const thu = (w, f) => { try { f(); } catch (e) { errors.push(`${w}: ${e.message}`); } };
+const checkSeq = (seq, w) => { if (!seq.length || seq.flat().some(m => !Number.isInteger(m) || m < 21 || m > 108)) errors.push(`${w}: nốt phải là số MIDI từ 21 đến 108`); };
+const checkScore = (s, w) => thu(w, () => { if (!parseScore(s).length) throw new Error('bản nhạc trống'); if (s.time && !METERS[s.time]) throw new Error(`không có nhịp ${s.time}`); });
+const checkSound = (e, w) => { if (e.play) checkSeq(e.play, w); if (e.score) checkScore(e.score, w); };
+const checkMusic = (b, w) => {
+  if (b.k === 'nghe') for (const x of b.items) checkSeq(x.seq, w);
+  if (b.k === 'bang' && b.play) { if (b.play.length !== b.rows.length) errors.push(`${w}: số tiếng khác số hàng`); for (const x of b.play) checkSeq(x, w); }
+  if (b.k === 'dan' && !(b.from < b.to)) errors.push(`${w}: đoạn phím đàn sai`);
+  if (b.k === 'khuong') for (const x of b.items) checkScore(x.s, `${w} "${x.t ?? ''}"`);
+  if (b.k === 'nhip') for (const m of b.meters) if (!METERS[m]) errors.push(`${w}: không có nhịp ${m}`);
+  if (b.k === 'trong') {
+    for (const [ten, r] of b.rows) if (!r.length || r.length % 16 || /[^Xxo\-.234]/.test(r)) errors.push(`${w}: hàng ${ten} phải dài bội số của 16, chỉ gồm X x o - . 2 3 4`);
+    if (!INSTRUMENTS[b.kit]) errors.push(`${w}: không có bộ trống ${b.kit}`);
+    thu(w, () => doan.gridSong(w, b, b.rows));
+  }
+  if (b.k === 'phoi') for (const x of b.items) {
+    for (const [loai, inst, play] of x.voices) { if (!INSTRUMENTS[inst]) errors.push(`${w} "${x.t}": không có nhạc cụ ${inst}`); if (!kieu.PLAYS[loai]?.some(p => p.id === play)) errors.push(`${w} "${x.t}": không có kiểu chơi ${loai}/${play}`); }
+    thu(`${w} "${x.t}"`, () => doan.clipSong(w, x));
+  }
+  if (b.k === 'cuon' && !BAI_MAU[b.song]) errors.push(`${w}: không có bài mẫu ${b.song}`);
+};
+
 for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
   const c = await load(`${root}/${dir.name}/index.ts`);
   if (c.id !== dir.name) errors.push(`${dir.name}: id "${c.id}" phải trùng tên thư mục`);
@@ -63,7 +88,15 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
     for (const x of u.tu ?? []) for (const s of x.src) if (!c.sources[s]) errors.push(`${at} thuật ngữ "${[x.t].flat()[0]}": nguồn "${s}" chưa có trong sources`);
     if (!u.tu) noTerms.push(at);
     u.ex.forEach((e, i) => {
-      const w = `${at} câu ${i + 1}`, n = (e.t === 'order' ? e.items : e.o).length;
+      const w = `${at} câu ${i + 1}`;
+      checkSound(e, w);
+      if (e.t === 'dan') {
+        checkText(e.q, w, c.viOnly); checkText(e.e, w, c.viOnly);
+        const keys = Array.from({ length: e.to - e.from + 1 }, (_, k) => (e.from + k) % 12);
+        if (!e.a.length || e.a.some(x => !keys.includes(x))) errors.push(`${w}: đáp án ${e.a} không có trên đoạn phím`);
+        return;
+      }
+      const n = (e.t === 'order' ? e.items : e.o).length;
       checkText(e.q, w, c.viOnly); checkText(e.e, w, c.viOnly);
       if (n < 2 || n > 9) errors.push(`${w}: cần 2 đến 9 lựa chọn`);
       if (e.t !== 'order' && new Set(e.o.map(o => [o].flat()[0])).size !== n) errors.push(`${w}: có hai lựa chọn giống nhau`);
@@ -76,6 +109,7 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
     for (const x of u.hoiDap ?? []) { faqs++; checkText(x.q, `${at} hỏi đáp`, c.viOnly); if (!x.b.length || x.b.some(b => b.k === 'h' || b.k === 'them')) errors.push(`${at} hỏi đáp "${[x.q].flat()[0]}": cần có câu trả lời, không dùng khối h và them`); }
     flat([...u.lecture, ...(u.hoiDap ?? []).flatMap(x => x.b)]).forEach((b, i) => {
       const w = `${at} khối ${i + 1} (${b.k})`;
+      checkMusic(b, w);
       if (b.k === 'hoi' && !(b.a >= 0 && b.a < b.o.length)) errors.push(`${w}: vị trí đáp án không có`);
       if (b.k === 'bang' && b.rows.some(r => r.length !== b.head.length)) errors.push(`${w}: có hàng khác số cột`);
       if (b.k === 'ma' && !b.l.length) errors.push(`${w}: đoạn mã trống`);
